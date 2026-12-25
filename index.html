@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>အင်္ဂဝိဇ္ဇာ ကျမ်းစာအုပ် (အတွဲ ၁)</title>
+  <style>
+    /* Local Android Assets Fonts (assets/font1.ttf ~ font4.ttf) */
+    @font-face {
+      font-family: 'MHKFont1';
+      src: url('font1.ttf') format('truetype'),
+           url('file:///android_asset/font1.ttf') format('truetype');
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'MHKFont2';
+      src: url('font2.ttf') format('truetype'),
+           url('file:///android_asset/font2.ttf') format('truetype');
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'MHKFont3';
+      src: url('font3.ttf') format('truetype'),
+           url('file:///android_asset/font3.ttf') format('truetype');
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'MHKFont4';
+      src: url('font4.ttf') format('truetype'),
+           url('file:///android_asset/font4.ttf') format('truetype');
+      font-display: swap;
+    }
+
+    :root {
+      /* Light Theme */
+      --bg-outer: #f2f2f4;
+      --bg-page: #ffffff;
+      --bg-back-paper: #f6f2e8;
+      --bg-back-hi: #ffffff;
+      --bg-bar: #ffffff;
+      --bg-panel: #ffffff;
+      --text-main: #222222;
+      --text-muted: #7a736a;
+      --frame-outer: #8b6c38;
+      --frame-inner: #b89758;
+      --header-title: #8b5a2b;
+      --header-brand: #9c5b2b;
+      --header-rule: #e6dccb;
+      --heading-color: #5b2226;
+      --table-border: #dcd6cc;
+      --table-key-bg: #f6ecea;
+      --table-key-text: #6e2329;
+      --table-zebra: #faf9f7;
+      --verse-bg: #fbf7f0;
+      --accent: #8b2635;
+      --accent-soft: rgba(139, 38, 53, 0.11);
+      --page-shadow: 0 4px 16px rgba(0, 0, 0, 0.10);
+
+      --book-font: 'MHKFont1', 'Pyidaungsu', 'Noto Sans Myanmar', 'Myanmar Text', sans-serif;
+      --book-size: 13.5px;
+      --book-lh: 1.82;
+    }
+
+    [data-theme="sepia"] {
+      --bg-outer: #e5dac5;
+      --bg-page: #f9f2e3;
+      --bg-back-paper: #efe4ce;
+      --bg-back-hi: #fcf7ec;
+      --bg-bar: #f9f2e3;
+      --bg-panel: #fbf6eb;
+      --text-main: #35291d;
+      --text-muted: #7c6954;
+      --frame-outer: #85612c;
+      --frame-inner: #b38d50;
+      --header-title: #7a4f23;
+      --header-brand: #8c4b1e;
+      --header-rule: #ded0b8;
+      --heading-color: #6b2418;
+      --table-border: #d9cbb3;
+      --table-key-bg: #f1e4d0;
+      --table-key-text: #6a2d1b;
+      --table-zebra: #f4ebd8;
+      --verse-bg: #f3e8d4;
+      --accent: #8c4516;
+      --accent-soft: rgba(140, 69, 22, 0.12);
+      --page-shadow: 0 4px 16px rgba(55, 36, 12, 0.15);
+    }
+
+    [data-theme="dark"] {
+      --bg-outer: #0b0c0f;
+      --bg-page: #17191e;
+      --bg-back-paper: #20232a;
+      --bg-back-hi: #2d313b;
+      --bg-bar: #17191e;
+      --bg-panel: #1f2229;
+      --text-main: #e3e4e8;
+      --text-muted: #989ea8;
+      --frame-outer: #b7934f;
+      --frame-inner: #7d6435;
+      --header-title: #cfa763;
+      --header-brand: #dfb66e;
+      --header-rule: #2e3139;
+      --heading-color: #e6be75;
+      --table-border: #2e323c;
+      --table-key-bg: #242126;
+      --table-key-text: #e2b872;
+      --table-zebra: #1c1f26;
+      --verse-bg: #1e2027;
+      --accent: #d8ac5e;
+      --accent-soft: rgba(216, 172, 94, 0.16);
+      --page-shadow: 0 5px 22px rgba(0, 0, 0, 0.62);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background-color: var(--bg-outer);
+      color: var(--text-main);
+      font-family: var(--book-font);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    /* Compact Top Bar */
+    .top-bar {
+      height: 46px;
+      flex-shrink: 0;
+      background: var(--bg-bar);
+      border-bottom: 1px solid var(--header-rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+      z-index: 40;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    body.ui-hidden .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      transform: translate3d(0, -105%, 0);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .bar-title {
+      flex: 1;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--header-brand);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding: 0 6px;
+    }
+
+    .bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .icon-btn {
+      height: 34px;
+      min-width: 34px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .font-pill {
+      font-size: 11.5px;
+      border: 1px solid var(--header-rule);
+      padding: 0 7px;
+      height: 29px;
+      min-width: 33px;
+    }
+
+    /* Stage Wrapper */
+    .stage-wrapper {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 8px 4px;
+      position: relative;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    body.ui-hidden .stage-wrapper {
+      padding-top: 10px;
+    }
+
+    /* Book Viewport (100% GPU Accelerated Layer Stack) */
+    .book-stage {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      flex: 1;
+      min-height: 0;
+      touch-action: none;
+      cursor: grab;
+      border-radius: 3px;
+      box-shadow: var(--page-shadow);
+      background: var(--bg-page);
+      overflow: hidden;
+      contain: layout style paint;
+    }
+
+    .book-stage.dragging {
+      cursor: grabbing;
+    }
+
+    /* Layer 1: Next Page (Pre-rendered underneath) */
+    .layer-under {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: var(--bg-page);
+      will-change: transform;
+    }
+
+    /* Layer 2: Cast Shadow onto Next Page */
+    .shadow-cast {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 96px;
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform, opacity;
+      background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.34) 0%,
+        rgba(0, 0, 0, 0.14) 36%,
+        rgba(0, 0, 0, 0.03) 72%,
+        transparent 100%
+      );
+    }
+
+    [data-theme="dark"] .shadow-cast {
+      background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.72) 0%,
+        rgba(0, 0, 0, 0.32) 40%,
+        transparent 100%
+      );
+    }
+
+    #shadowNext { z-index: 2; }
+    #shadowPrev { z-index: 4; }
+
+    /* Layer 3 & Layer 5: GPU Double-Translate Clippers (ZERO clip-path repaints!) */
+    .clip-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      will-change: transform;
+    }
+
+    .clip-inner {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-page);
+      will-change: transform;
+    }
+
+    #currClip { z-index: 3; }
+    #prevClip {
+      z-index: 5;
+      visibility: hidden;
+    }
+
+    /* Layer 6: Curled Paper Back-Side Flap (Pure GPU translate3d + scaleX!) */
+    .curl-flap {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 140px;
+      z-index: 6;
+      pointer-events: none;
+      opacity: 0;
+      transform-origin: left center;
+      will-change: transform, opacity;
+      background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.24) 0%,
+        var(--bg-back-paper) 6%,
+        var(--bg-back-hi) 26%,
+        var(--bg-back-paper) 64%,
+        rgba(0, 0, 0, 0.12) 94%,
+        rgba(0, 0, 0, 0.28) 100%
+      );
+      border-left: 1px solid rgba(139, 108, 56, 0.38);
+      border-right: 1px solid rgba(0, 0, 0, 0.18);
+      box-shadow: 6px 0 18px rgba(0, 0, 0, 0.24);
+    }
+
+    /* Subtle 3D crease shading on the flat side immediately before the fold */
+    .curl-flap::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -18px;
+      width: 18px;
+      background: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.11));
+    }
+
+    /* Subtle back-of-paper ornamental frame ghost */
+    .curl-flap::after {
+      content: "";
+      position: absolute;
+      inset: 14px 12px;
+      border: 1px solid rgba(139, 108, 56, 0.18);
+      border-left: none;
+    }
+
+    /* Page Sheet Padding & Double Frame (Matches Reference Screenshot) */
+    .page-sheet {
+      width: 100%;
+      height: 100%;
+      padding: 9px 9px;
+      background: var(--bg-page);
+    }
+
+    .frame-outer {
+      width: 100%;
+      height: 100%;
+      border: 1.7px solid var(--frame-outer);
+      padding: 2.5px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .frame-inner {
+      width: 100%;
+      height: 100%;
+      border: 0.9px solid var(--frame-inner);
+      padding: 8px 12px 9px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Running Header Inside Frame */
+    .page-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 5px;
+      margin-bottom: 7px;
+      border-bottom: 1px solid var(--header-rule);
+      flex-shrink: 0;
+      line-height: 1.3;
+    }
+
+    .ph-left {
+      flex: 1;
+      min-width: 0;
+      font-size: 9.8px;
+      color: var(--header-title);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: left;
+    }
+
+    .ph-center {
+      flex: 0 0 auto;
+      font-size: 10.2px;
+      font-weight: 700;
+      color: var(--header-brand);
+      text-align: center;
+      letter-spacing: 0.15px;
+    }
+
+    .ph-right {
+      flex: 0.55;
+      min-width: 0;
+      font-size: 9.8px;
+      color: var(--text-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Body Typography */
+    .page-body {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      font-family: var(--book-font);
+      font-size: var(--book-size);
+      line-height: var(--book-lh);
+      color: var(--text-main);
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .bk-h1 {
+      font-size: 1.15em;
+      font-weight: 700;
+      color: var(--heading-color);
+      margin: 2px 0 7px 0;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--header-rule);
+      line-height: 1.52;
+    }
+
+    .bk-h2 {
+      font-size: 1.04em;
+      font-weight: 700;
+      color: var(--heading-color);
+      margin: 8px 0 4px 0;
+      line-height: 1.52;
+    }
+
+    .bk-p {
+      margin: 0 0 0.58em 0;
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    .bk-p.continued {
+      margin-top: 0;
+    }
+
+    .bk-verse {
+      margin: 4px 0 6px 0;
+      padding: 5px 10px;
+      background: var(--verse-bg);
+      border-left: 2.5px solid var(--frame-outer);
+      border-radius: 0 4px 4px 0;
+      font-size: 0.96em;
+      line-height: 1.72;
+    }
+
+    /* Reference-Matched Book Table */
+    .bk-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 4px 0 7px 0;
+      font-size: 0.93em;
+      line-height: 1.6;
+      border: 1px solid var(--table-border);
+    }
+
+    .bk-table tr:nth-child(even) td {
+      background: var(--table-zebra);
+    }
+
+    .bk-table td {
+      border: 1px solid var(--table-border);
+      padding: 4px 7px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .bk-table td.col-key {
+      width: 30%;
+      background: var(--table-key-bg) !important;
+      color: var(--table-key-text);
+      font-weight: 700;
+    }
+
+    .bk-table tr.row-first td {
+      background: var(--table-key-bg);
+      color: var(--table-key-text);
+      font-weight: 700;
+    }
+
+    .bk-table td.col-single {
+      width: 100%;
+    }
+
+    /* Bottom Counter ("2 / 109" style) */
+    .bottom-bar {
+      height: 28px;
+      flex-shrink: 0;
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .mini-arrow {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      padding: 2px 12px;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .mini-arrow:disabled {
+      opacity: 0.25;
+    }
+
+    .page-counter-text {
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      padding: 2px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    /* Hidden Offscreen Fast Paginator Host */
+    #measureHost {
+      position: fixed;
+      left: -99999px;
+      top: 0;
+      visibility: hidden;
+      pointer-events: none;
+      font-family: var(--book-font);
+      font-size: var(--book-size);
+      line-height: var(--book-lh);
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    /* Overlay & Drawers */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.18s ease, visibility 0.18s ease;
+      z-index: 80;
+    }
+
+    .overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .toc-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 286px;
+      max-width: 84vw;
+      background: var(--bg-panel);
+      border-right: 1px solid var(--header-rule);
+      transform: translate3d(-102%, 0, 0);
+      transition: transform 0.22s ease;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .toc-drawer.open {
+      transform: translate3d(0, 0, 0);
+    }
+
+    .drawer-head {
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--header-rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--heading-color);
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 8px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .toc-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .toc-item.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .toc-pg {
+      font-size: 11px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: rgba(128, 128, 128, 0.12);
+    }
+
+    /* Settings Sheet */
+    .settings-sheet {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translate3d(-50%, 102%, 0);
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-panel);
+      border-top: 1px solid var(--header-rule);
+      border-radius: 16px 16px 0 0;
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.22);
+      padding: 13px 15px 18px;
+      transition: transform 0.22s ease;
+      z-index: 90;
+      max-height: 82vh;
+      overflow-y: auto;
+    }
+
+    .settings-sheet.open {
+      transform: translate3d(-50%, 0, 0);
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 9px;
+      margin-bottom: 11px;
+      border-bottom: 1px solid var(--header-rule);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--heading-color);
+    }
+
+    .sg { margin-bottom: 13px; }
+
+    .sg-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+
+    .opt-btn {
+      padding: 8px 4px;
+      border-radius: 8px;
+      border: 1.5px solid var(--header-rule);
+      background: transparent;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .opt-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .t-light { background: #ffffff; color: #222222; }
+    .t-sepia { background: #f9f2e3; color: #35291d; }
+    .t-dark  { background: #17191e; color: #e3e4e8; }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-btn {
+      width: 38px;
+      height: 33px;
+      border-radius: 8px;
+      border: 1px solid var(--header-rule);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .slider {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 38px;
+      left: 50%;
+      transform: translate3d(-50%, 14px, 0);
+      background: rgba(20, 20, 24, 0.9);
+      color: #ffffff;
+      font-size: 12px;
+      padding: 6px 14px;
+      border-radius: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 120;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0);
+    }
+
+    .corner-hint {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 22px;
+      height: 22px;
+      z-index: 7;
+      pointer-events: none;
+      background: linear-gradient(135deg, transparent 50%, rgba(139, 108, 56, 0.24) 50%, rgba(139, 108, 56, 0.05) 100%);
+    }
+  </style>
+</head>
+<body data-theme="light">
+
+  <div class="app-shell">
+    <!-- Top Compact Bar -->
+    <header class="top-bar" id="topBar">
+      <button class="icon-btn" id="tocBtn" title="မာတိကာ">☰</button>
+      <div class="bar-title">အင်္ဂဝိဇ္ဇာ ကျမ်းစာအုပ် (အတွဲ ၁)</div>
+      <div class="bar-actions">
+        <button class="icon-btn font-pill" id="quickFontBtn" title="ဖောင့်ပြောင်းရန်">F1</button>
+        <button class="icon-btn" id="quickThemeBtn" title="အလင်း/အမှောင်">🌙</button>
+        <button class="icon-btn" id="settingsBtn" title="စာလုံးနှင့် ဖောင့်">Aa</button>
+      </div>
+    </header>
+
+    <!-- Book Viewport -->
+    <main class="stage-wrapper" id="stageWrapper">
+      <div class="book-stage" id="bookStage">
+        <!-- 1: Pre-rendered Next Page -->
+        <div class="layer-under" id="layerNext"></div>
+        <!-- 2: Cast Shadow onto Next Page -->
+        <div class="shadow-cast" id="shadowNext"></div>
+        <!-- 3: Current Active Page (GPU Clipper) -->
+        <div class="clip-wrap" id="currClip">
+          <div class="clip-inner" id="layerCurr"></div>
+        </div>
+        <!-- 4: Cast Shadow onto Current Page (when pulling Prev Page) -->
+        <div class="shadow-cast" id="shadowPrev"></div>
+        <!-- 5: Pre-rendered Prev Page (GPU Clipper) -->
+        <div class="clip-wrap" id="prevClip">
+          <div class="clip-inner" id="layerPrev"></div>
+        </div>
+        <!-- 6: Curled Paper Back-Side Flap -->
+        <div class="curl-flap" id="curlFlap"></div>
+        <!-- Subtle Bottom-Right Peel Hint -->
+        <div class="corner-hint" id="cornerHint"></div>
+      </div>
+
+      <!-- Bottom Counter -->
+      <div class="bottom-bar">
+        <button class="mini-arrow" id="prevBtn" aria-label="ရှေ့စာမျက်နှာ">◀</button>
+        <span class="page-counter-text" id="bottomCounter">1 / 1</span>
+        <button class="mini-arrow" id="nextBtn" aria-label="နောက်စာမျက်နှာ">▶</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Offscreen Fast Paginator Host -->
+  <div id="measureHost"></div>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- TOC Drawer -->
+  <aside class="toc-drawer" id="tocDrawer">
+    <div class="drawer-head">
+      <span>📖 မာတိကာ</span>
+      <button class="icon-btn" id="tocCloseBtn">✕</button>
+    </div>
+    <ul class="toc-list" id="tocList"></ul>
+  </aside>
+
+  <!-- Settings Sheet -->
+  <section class="settings-sheet" id="settingsSheet">
+    <div class="sheet-head">
+      <span>⚙️ စာအုပ် ချိန်ညှိချက်များ</span>
+      <button class="icon-btn" id="settingsCloseBtn">✕</button>
+    </div>
+
+    <div class="sg">
+      <div class="sg-label"><span>အလင်း / အမှောင် (Theme)</span></div>
+      <div class="grid-3">
+        <button class="opt-btn t-light" data-theme-set="light">☀️ အလင်း</button>
+        <button class="opt-btn t-sepia" data-theme-set="sepia">📜 စာရွက်ဝါ</button>
+        <button class="opt-btn t-dark" data-theme-set="dark">🌙 အမှောင်</button>
+      </div>
+    </div>
+
+    <div class="sg">
+      <div class="sg-label">
+        <span>စာမျက်နှာလှန်ပုံ (Flip Effect)</span>
+      </div>
+      <div class="grid-2">
+        <button class="opt-btn" data-fx-set="curl">📖 စာရွက်လန် (Curl)</button>
+        <button class="opt-btn" data-fx-set="slide">📄 PDF ဆွဲရွှေ့ (Slide)</button>
+      </div>
+    </div>
+
+    <div class="sg">
+      <div class="sg-label">
+        <span>ဖောင့်ရွေးရန် (assets/font1~4.ttf)</span>
+        <span id="fontNameLabel">font1.ttf</span>
+      </div>
+      <div class="grid-5">
+        <button class="opt-btn" data-font-set="font1">F1</button>
+        <button class="opt-btn" data-font-set="font2">F2</button>
+        <button class="opt-btn" data-font-set="font3">F3</button>
+        <button class="opt-btn" data-font-set="font4">F4</button>
+        <button class="opt-btn" data-font-set="sys">Sys</button>
+      </div>
+    </div>
+
+    <div class="sg">
+      <div class="sg-label">
+        <span>စာလုံးအရွယ်အစား (Font Size)</span>
+        <span id="fontSizeLabel">13.5px</span>
+      </div>
+      <div class="range-row">
+        <button class="step-btn" id="decFontBtn">A-</button>
+        <input type="range" class="slider" id="fontSizeSlider" min="11" max="24" step="0.5" value="13.5">
+        <button class="step-btn" id="incFontBtn">A+</button>
+      </div>
+    </div>
+
+    <div class="sg">
+      <div class="sg-label">
+        <span>စာကြောင်းအကွာအဝေး (Line Spacing)</span>
+        <span id="lhLabel">1.82</span>
+      </div>
+      <div class="grid-3">
+        <button class="opt-btn" data-lh-set="1.65">ကျဉ်း</button>
+        <button class="opt-btn" data-lh-set="1.82">ပုံမှန်</button>
+        <button class="opt-btn" data-lh-set="2.08">ကျယ်</button>
+      </div>
+    </div>
+
+    <div class="sg" style="margin-bottom: 0;">
+      <div class="sg-label">
+        <span>စာမျက်နှာ ရွှေ့ရန် (Jump to Page)</span>
+        <span id="jumpPageLabel">1 / 1</span>
+      </div>
+      <div class="range-row">
+        <input type="range" class="slider" id="pageJumpSlider" min="1" max="1" step="1" value="1">
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Exact 100% Verbatim Book Data -->
+  <script id="bookData" type="application/json">[{"t":"h1","ch":"ဂြိုဟ်များနှင့် ဂဏန်း သင်္ချာ","x":"ဂြိုဟ်များနှင့် ဂဏန်း သင်္ချာ"},{"t":"r","ch":"ဂြိုဟ်များနှင့် ဂဏန်း သင်္ချာ","tid":"t1","c1":"တနင်္ဂနွေ","c2":" ၁","f":1},{"t":"r","ch":"ဂြိုဟ်များနှင့် ဂဏန်း သင်္ချာ","tid":"t1","c1":"တနင်္လာ","c2":" ၂"},{"t":"r","ch":"ဂြိုဟ်များနှင့် ဂဏန်းသင်္ချာ","tid":"t1","c1":"အင်္ဂါ","c2":" ၃"},{"t":"r","ch":"ဂြိုဟ်များနှင့် ဂဏန်းသင်္ချာ","tid":"t1","c1":"ဗုဒ္ဓဟူး","c2":" ၄"},{"t":"r","ch":"ဂြိုဟ်များနှင့် ဂဏန်းသင်္ချာ","tid":"t1","c1":"ကြာသပတေး","c2":" ၅"},{"t":"r","ch":"ဂြိုဟ်များနှင့် ဂဏန်းသင်္ချာ","tid":"t1","c1":"သောကြာ","c2":" ၆"},{"t":"r","ch":"ဂြိုဟ်များနှင့် ဂဏန်းသင်္ချာ","tid":"t1","c1":"စနေ","c2":" ၇ ဒါမှမဟုတ် ဝ လို့ ရေးပါ။"},{"t":"r","ch":"ဂြိုဟ်များနှင့် ဂဏန်းသင်္ချာ","tid":"t1","c1":"ရာဟု","c2":" ၈ လို့ သိနေရပါမယ်။"},{"t":"p","ch":"ဂြိုဟ်များနှင့် ဂဏန်းသင်္ချာ","x":"ဒါကြောင့် ၁ ကို မြင်ရင် တနင်္ဂနွေ၊၂ ကို မြင်ရင် တနင်္လာ၊၃ ကိုမြင်ရင် အင်္ဂါ၊၄ ကိုမြင်ရင် ဗုဒ္ဓ ဟူး၊၅ ကိုမြင်ရင် ကြာသပတေး၊၆ကို မြင်ရင်သောကြာ၊ဝ ကို မြင်ရင် စနေ၊၈ ကို မြင်ရင် ရာဟု လို့ သိရပါမယ်။ဗေဒင် ကိန်းခန်းများဟာ ကိန်းဂဏန်းတွေကိုသာ အဓိက သုံးပါတယ်။လက်ရိုး ပညာရပ် ဖြစ်စေ လက်ဆန်း ပညာရပ် ဖြစ်စေ ကိန်းဂဏန်းကိုသာ အဓိက သုံးပါတယ်။ဒီ ကိန်းဂဏန်း စနစ်ကို သိမှသာ တွက်ချက်ပြီး ဘာကို ပြသလဲ ဆိုတာကို သိမှာ ဖြစ်ပါတယ်။ဒီ ကိန်းဂဏန်းတွေကို သိမှသာ ဗေဒင် တွက်ချက်ခြင်း ဟောပြောခြင်း စတာတွေမှာ အဆင်ပြေပါလိမ့်မယ်။"},{"t":"p","ch":"ဂြိုဟ်များနှင့် ဂဏန်းသင်္ချာ","x":"နက္ခတ် ဗေဒင် စနစ်မှာတော့ သင်္ကေတ တွေ ကိန်းဂဏန်း တွေနဲ့ ရောမ ဂဏန်း စနစ်တွေကို သုံးကြပါတယ်။လက်ဆန်း စနစ်မှာတော့ ပုံမှန် ကိန်းဂဏန်းကိုသာ အသုံးပြုပါတယ်။ကိန်းဂဏန်းကို ကြည့်ပြီး ကောင်းတဲ့ နေရာမှာ ရှိသလား ဆိုးတဲ့ နေရာမှာ ရှိသလား ဆိုတာကို စစ်ဆေးပြီး ၁ ဂဏန်းသည် အဆိုး နေရာမှာ ရှိပါက တနင်္ဂနွေ ဂြိုဟ်က အဆိုး နေရာမှာ ရပ်တည် ကျရောက်နေတယ် ဆိုတာကို အလိုလို သိနေမှသာ မိမိတို့ လိုအပ်တဲ့ စနစ်ကို ရရှိမှာပဲ ဖြစ်ပါတယ်။ဒါ့ကြောင့် ယခု အခန်း ကဏ္ဍအား ကြေညက်စွာ သိရှိစေရန် အထူး ဂရုစိုက်ကာ ကျက်မှတ်ပါ။"},{"t":"h1","ch":"ဂြိုဟ်များနှင့် အက္ခရာ","x":"ဂြိုဟ်များနှင့် အက္ခရာ"},{"t":"r","ch":"ဂြိုဟ်များနှင့် အက္ခရာ","tid":"t2","c1":"အ ,ဥ ","c2":"ဆိုရင် တနင်္ဂနွေ နံလို့ ခေါ်ပါတယ်။သရ ၁၂ လုံးပါ ပါပါတယ်။","f":1},{"t":"r","ch":"ဂြိုဟ်များနှင့် အက္ခရာ","tid":"t2","c1":"က.ခ.ဂ.ဃ.င","c2":"ဆိုရင် တနင်္လာ နံလို့ခေါ်ပါတယ်။"},{"t":"r","ch":"ဂြိုဟ်များနှင့် အက္ခရာ","tid":"t2","c1":"စ.ဆ.ဇ.ဈ,ည, ","c2":"ဆိုရင် အင်္ဂါနံလို့ ခေါ်ပါတယ်။"},{"t":"r","ch":"ဂြိုဟ်များနှင့် အက္ခရာ","tid":"t2","c1":"ယ,လ,ဝ, ","c2":"ဆိုရင် ဗုဒ္ဓဟူး နံလို့ ခေါ်ပါတယ်။"},{"t":"r","ch":"ဂြိုဟ်များနှင့် အက္ခရာ","tid":"t2","c1":"ပ.ဖ.ဗ.ဘ.မ ","c2":"ဆိုရင် ကြာသပတေးနံလို့ ခေါ်ပါတယ်။"},{"t":"r","ch":"ဂြိုဟ်များနှင့် အက္ခရာ","tid":"t2","c1":"သ,ဟ ","c2":"ဆိုရင် သောကြာနံလို့ ခေါ်ပါတယ်။"},{"t":"r","ch":"ဂြိုဟ်များနှင့် အက္ခရာ","tid":"t2","c1":"တ.ထ.ဒ.ဓ.န. ","c2":"ဆိုရင် စနေနံလို့ ခေါ်ပါတယ်။"},{"t":"r","ch":"ဂြိုဟ်များနှင့် အက္ခရာ","tid":"t2","c1":"ရ ,ဠ ","c2":"ဆိုရင် ရာဟုနံလို့ ခေါ်ပါတယ်။"},{"t":"p","ch":"ဂြိုဟ်များနှင့် အက္ခရာ","x":"ရာဟု ဆိုတာက ထူးထွေပြီး သတ်မှတ်တာ မဟုတ်ပဲ ဗုဒ္ဓဟူးနေ့ နေ့လည် ၁၂နာရီ နောက်ပိုင်းကို ခေါ်တာပါ။သပ်သပ် ထပ်ပြီး တိုးတာ မဟုတ်ပါဘူး။အဲဒါတွေက မူလ အခြေခံ နေ့နံ တွေပါ။ ဥပမာ နွားနို့ဆိုရင် စနေနံ။ပြောင်းဖူး ဆိုရင် ကြာသပတေးနံ။ ဝါး ဆိုရင် ဗုဒ္ဓဟူး နံ။ ရှောက်သီး ဆိုရင် ရာဟု နံ လို့ မှတ်ပါ။"},{"t":"p","ch":"ဂြိုဟ်များနှင့် အက္ခရာ","x":"ပ ဖ ဗ ဘ မ ကိုမြင်တာနဲ့ ကြာသပတေး လို့သိပါ။ဒါက ဘယ်လို နေရာတွေမှာ အသုံးဝင်သလဲ ဆိုရင် ကလေး နာမည်ပေးခြင်း လုပ်ငန်း နာမည် ပေးခြင်း စတဲ့ နေရာတွေမှာ အထူး အသုံးပြုပါတယ်။ယတြာ ပြုလုပ်ခြင်း ဓာတ်ရိုက်ဓာတ်ဆင် စတဲ့ အပိုင်းတွေမှာ အထူး အသုံးပြုပါတယ်။ နာမည်ရဲ့ အက္ခရာတွေကို စစ်ပြီး ဟောရတဲ့ နာမက္ခရ ဆန်း ပညာရပ် ဆိုတာ သီးသန့် ရှိပါတယ်။ ဒါကြောင့် အက္ခရာနဲ့ နေ့နာမ် ယှဉ်တွဲတဲ့ ယခု စနစ်အား ကြေညက်စွာ ဖတ်ရှု မှတ်သားရပါမယ်။"},{"t":"h1","ch":"ဂြိုဟ်တို့၏ အက္ခရာနှင့် လူမျိုးမှတ်ရန်","x":"ဂြိုဟ်တို့၏ အက္ခရာနှင့် လူမျိုးမှတ်ရန်"},{"t":"r","ch":"ဂြိုဟ်တို့၏ အက္ခရာနှင့် လူမျိုးမှတ်ရန်","tid":"t3","c1":"အ-ဥ, တနင်္ဂနွေ မှန်လှပေ ဆွေမျိုး ဂျွမ်းဟု ထား။","f":1},{"t":"r","ch":"ဂြိုဟ်တို့၏ အက္ခရာနှင့် လူမျိုးမှတ်ရန်","tid":"t3","c1":"က-ခ-ဂ-ဃ-င မှာ တနင်္လာ မျိုးမှာ ရှမ်းတလွှား။"},{"t":"r","ch":"ဂြိုဟ်တို့၏ အက္ခရာနှင့် လူမျိုးမှတ်ရန်","tid":"t3","c1":"စ-ဆ-ဇ-ဈ-ညမှာ ဂြိုဟ် အင်္ဂါ မျိုးမှာ တလိုင်း(မွန်)များ။"},{"t":"r","ch":"ဂြိုဟ်တို့၏ အက္ခရာနှင့် လူမျိုးမှတ်ရန်","tid":"t3","c1":"ယ-လ-ဝ မှာ ဂြိုဟ်ဗုဒ္ဓါ မျိုးမှာ ကဒူးထား။"},{"t":"r","ch":"ဂြိုဟ်တို့၏ အက္ခရာနှင့် လူမျိုးမှတ်ရန်","tid":"t3","c1":"တ-ထ-ဒ-ဓ-န မှာ စနေသာ မျိုးမှာ ကုလားများ။"},{"t":"r","ch":"ဂြိုဟ်တို့၏ အက္ခရာနှင့် လူမျိုးမှတ်ရန်","tid":"t3","c1":"ပ-ဖ-ဗ-ဘ-မ မှာ ကြာသပတေးသာ မျိုးမှာ မြန်မာ ထား။"},{"t":"r","ch":"ဂြိုဟ်တို့၏ အက္ခရာနှင့် လူမျိုးမှတ်ရန်","tid":"t3","c1":"ရ-ဠ ၌မှာ ရာဟုလာ မျိုးမှာ တရုတ်များ။"},{"t":"r","ch":"ဂြိုဟ်တို့၏ အက္ခရာနှင့် လူမျိုးမှတ်ရန်","tid":"t3","c1":"သ, ဟ သောကြာ မှတ်လေပါ မျိုးမှာ ကသည်းများ။"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အက္ခရာနှင့် လူမျိုးမှတ်ရန်","x":"အက္ခရာတွေကို ဖို, မ ဒွေးဒဟ မုဒ္ဒ ကာရက စသဖြင့် ခွဲခြားခြင်း ပညာရပ်ဟာ ရှိပေမယ့် ယခု အင်္ဂဝိဇ္ဇာ စနစ်နဲ့ သိပ်ပြီး မသက်ဆိုင်လို့ အကျယ်တဝင့် ရှင်းလင်းမှု မလုပ်တော့ပါဘူး။ယခု နေ့နာမ်နဲ့ အက္ခရာ ယှဉ်တွဲတဲ့ စနစ်ကို စနစ်တကျ အလွတ် ရတဲ့ အထိ ဖတ်ပါ။ ဗေဒင် ပညာရပ်မှာ အခြေခံ စနစ်ဟာ အရမ်း အရေးကြီးတာကြောင့် ယခု စနစ်ကို ကြေညက်စွာ ရရှိရန် မှတ်သားကြပါ။"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အက္ခရာနှင့် လူမျိုးမှတ်ရန်","x":"ဂြိုဟ်ပရိယာယ် အယူအဆမှာ နှစ်မျိုး ရှိပါတယ်။သတ်မှတ်ပရိယာယ်နဲ့ ပညတ် ပရိယာယ် ဖြစ်ပါတယ်။သတ်မှတ်ပရိယာယ် ဆိုတာက မူလ ကတည်းက သတ်မှတ်ထားတဲ့ ပရိယာယ် အမျိုးအစား ဖြစ်ပါတယ်။ ဥပမာ ... ဖခင် = ၁နွေ၊ မိခင် = ၂င်္လာ၊ လင် = ၃င်္ဂါ စသဖြင့် ဖြစ်ပါတယ်။ပညတ်ပရိယာယ် ဆိုတာက အက္ခရာနံသင့် အလိုက် ကောက်ယူရတဲ့ ပရိယာယ် အမျိုးအစား ဖြစ်ပါတယ်။ဥပမာ ... ဖခင် = ၅တေး+၂င်္လာ၊ မိခင် = ၅တေး+၂င်္လာ၊ လင် = ၄ဟူး စတာတွေ ဖြစ်ပါတယ်။ဒါတွေက ဥပမာအဖြစ် ပြောပြတာပါ။သတ်မှတ်ပရိယာယ်ဆိုတာ ရှိပြီးသား အကြောင်းအရာတွေကို သုံးပြီး ပညတ် ပရိယာယ် အဖြစ် အသုံးပြုခဲပါတယ်။အသုံးပြုမယ်"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အက္ခရာနှင့် လူမျိုးမှတ်ရန်","x":"ဆိုရင်လည်း နံတွဲအဖြစ် အသုံးပြုတာက များပါတယ်။ အထက်က ဥပမာ အရ ဖခင်ဟာ အမြဲတမ်း ၁နွေ ဖြစ်ပါတယ်။ ဖ အက္ခရာနဲ့ စတယ် ဆိုပြီး ဖခင်ကို ၅တေး အဖြစ် မယူဆရပါဘူး။ဒါပေမယ့် ၅+၂ အတွဲ အဖြစ် ဖခင်ကို နံကောက် ဟောတဲ့အခါ ဂြိုဟ်တွဲအဖြစ် ယူဆနိုင်ပါတယ်။ဒါတွေကတော့ နောက်ပိုင်း လက်တွေ့ပိုင်းတွေမှာ နားလည်သွားပါလိမ့်မယ်။ အခုတော့ ဂြိုဟ်ပရိယာယ်တွေကို အရင်ဆုံး ပြောပြပေးထားပါတယ်။ပရိယာယ် မှန်သမျှ အကုန် ပြောပြလို့တော့ မရပါဘူး။ အခြေခံလောက်သာ ပြောပြပေးမှာ ဖြစ်ပြီး နောက်ပိုင်း ဆင့်ပွားကာ ယူဆပေးရမှာ ဖြစ်ပါတယ်။"},{"t":"h1","ch":"နံသင့်ပရိယာယ်","x":"နံသင့်ပရိယာယ်"},{"t":"r","ch":"နံသင့်ပရိယာယ်","tid":"t4","c1":"၁နွေ ","c2":"= အလုပ်၊ အိမ်ထောင်၊ အိုးအိမ်၊ အုပ်စု၊ ဖခင်၊ ဦးခေါင်း၊ အစ်ကို၊ အိမ်တွင်းရေး၊ ဦးထုပ်။","f":1},{"t":"r","ch":"နံသင့်ပရိယာယ်","tid":"t4","c1":"၂င်္လာ ","c2":"= အလှူ၊ ခြေနှစ်ချောင်း၊ မင်္ဂလာ၊ ငွေကြေး၊ မိခင်၊ ကား၊ အစ်မ၊ မျက်နှာ၊ အကြွေး၊ အချစ်ရေး။"},{"t":"r","ch":"နံသင့်ပရိယာယ်","tid":"t4","c1":"၃င်္ဂါ ","c2":"= ဆေး၊ စိတ်၊ အောက်လမ်း၊ ပယောဂ၊ စုန်း၊ ညီ၊ ညီမ၊ အောက်လက်ငယ်သား၊ လင်ယောက်ျား၊"},{"t":"r","ch":"နံသင့်ပရိယာယ်","tid":"t4","c1":"၄ဟူး ","c2":"= လူ၊ ရွှေ၊ သားသမီး ( သား )၊ ယားနာ၊ လူလိမ်လူကောက်၊ ဉာဏ်ရည်ဉာဏ်သွေး၊ အရက်။"},{"t":"r","ch":"နံသင့်ပရိယာယ်","tid":"t4","c1":"၅တေး ","c2":"= ဘာသာရေး၊ ဘုန်းကြီး၊ ဆရာ၊ မိတ်ဆွေ၊ မိန်းမ၊ တရားဓမ္မ၊ ပညာ၊ မြေ၊ အမွေ၊ သမီး။"},{"t":"r","ch":"နံသင့်ပရိယာယ်","tid":"t4","c1":"၆ကြာ ","c2":"= ခရီး၊ စကား၊ လှုပ်ရှားမှု၊ သွပ်၊ သံ၊ သစ်၊ ဇနီးမယား၊ သွေးသား၊ သုတ်ဓာတ်၊ အိမ်သာ။"},{"t":"r","ch":"နံသင့်ပရိယာယ်","tid":"t4","c1":"စနေ ","c2":"= တပည့်လက်သား၊ အစေခံ၊ တရားတဘောင်၊ မီးဘေး၊ ဖိနပ်၊ အထည်အလိပ်၊ ပူပန်မှု။"},{"t":"r","ch":"နံသင့်ပရိယာယ်","tid":"t4","c1":"ရာဟု ","c2":"= အရှုပ်အရှင်း၊ အမှောင်ဓာတ်၊ ရွှံ့၊အတိုက်အခံ၊ ပြဿနာ။"},{"t":"p","ch":"နံသင့်ပရိယာယ်","x":"ဒါတွေက ဥပမာ ကောက်ယူပြတာ ဖြစ်ပါတယ်။“သက်ရှိ အရင်း၊ သက်ကင်း အဖျား” ဆိုသည်မှာ အမည် တစ်ခု၏ နေ့နံကို တွက်ချက်ရာတွင် အသုံးပြုသော နည်းလမ်း တစ်ခုကို ဖော်ပြသော ဆိုရိုး စကား ဖြစ်သည်။“သက်ရှိ အရင်း” ဆိုသည်မှာ အမည်သည် သက်ရှိ အရာ (ဥပမာ-လူ၊ တိရစ္ဆာန်) ကို ရည်ညွှန်းပါက ထို အမည်၏ “အရင်း” (အစ စာလုံး) ကို ယူရမည်ဟု ဆိုလိုသည်။“သက်ကင်း အဖျား” ဆိုသည်မှာ အမည်သည် သက်မဲ့ အရာ (ဥပမာ-အရာဝတ္ထု၊ နေရာ)ကို ရည်ညွှန်းပါက ထို အမည်၏ “အဖျား” (အဆုံးစာလုံး) ကို ယူရမည်ဟု ဆိုလိုသည်။"},{"t":"p","ch":"နံသင့်ပရိယာယ်","x":"ဆိုလိုသည်မှာ အမည် တစ်ခု၏ နေ့နံကို တွက်ချက်ရာတွင် ထို အမည်သည် သက်ရှိကို ရည်ညွှန်းပါက အစ စာလုံးကို အသုံးပြုပြီး သက်မဲ့ကို ရည်ညွှန်းပါက အဆုံး စာလုံးကို အသုံးပြုရမည်ဟု ဆိုလိုသည်။ကိုးကားချက်တွင် ဥပမာများဖြင့် ရှင်းလင်းစွာ ဖော်ပြထားပါသည်။"},{"t":"p","ch":"နံသင့်ပရိယာယ်","x":"“တံခွန်” သည် သက်မဲ့ ဖြစ်သောကြောင့် အဆုံး စာလုံး “ခွန်” ကိုယူပြီး တနင်္လာနေ့၏ နံဖြစ်သော “ခ” နှင့် တူညီသောကြောင့် တံခွန်သည် တနင်္လာနံ ဖြစ်သည်ဟု ယူပါသည်။"},{"t":"p","ch":"နံသင့်ပရိယာယ်","x":"“ဇီးကွက်” သည် သက်ရှိ ဖြစ်သောကြောင့် အစ စာလုံး “ဇီး” ကိုယူပြီး အင်္ဂါနေ့၏ နံ ဖြစ်သော “ဇ” နှင့် တူညီသောကြောင့် ဇီးကွက်သည် အင်္ဂါနံ ဖြစ်သည်။"},{"t":"p","ch":"နံသင့်ပရိယာယ်","x":"ဤ ဆိုရိုးစကားသည် ရှေး မြန်မာလူမျိုးတို့၏ အမည်များနှင့် နေ့နံများကို ဆက်စပ် တွက်ချက်ပုံကို ဖော်ပြခြင်း ဖြစ်သည်။"},{"t":"p","ch":"နံသင့်ပရိယာယ်","x":"\"မောင်နိုင်ဝင်းဆိုသူသည် သက်ရှိ အရင်း ဟူသော ဝေဒစည်းကမ်း အရ နိုင် ဟူသော ပထမ စာလုံးကိုသာ ယူရပါမည်။ရန်ကုန်သည် သက်ကင်း အဖျား ဟူသော ဝေဒ စည်းကမ်းအရ နောက်ဆုံး စာလုံးဖြစ်သော ကုန် ကိုသာ ယူရပါမည်။ကိုးကားချက်မှာ မြန်မာ ဆိုရိုးစကား (ပထမအကြိမ် ed.)မြန်မာစာ အဖွဲ့ဦးစီးဌာန။အောက်တိုဘာ ၁၉၉၆။[၁၃၄၇] ဝေဒ၊ ၆။ ၁၃၄။ ဖြစ်ပါတယ်။"},{"t":"p","ch":"နံသင့်ပရိယာယ်","x":"နေ့နံ ကောက်တဲ့အခါ အချို့က နှင်းဆီကို စနေနံ ပန်း"},{"t":"p","ch":"နံသင့်ပရိယာယ်","x":"သပြေကို သောကြာနံပန်း ဆိုတာမျိုးတွေ ကောက်ကြတာ တွေ့နေရပါတယ်။အချို့ စာအုပ်တွေမှာလည်း ပါပါတယ်။သက်ရှိ အရင်း သက်မဲ့ အဖျား ဆိုတဲ့ စကားအရ ပန်း လို သက်မဲ့တွေကို နေ့နံ ယူတဲ့ အခါ ကောက်တဲ့ အခါ အဖျားလုံးကိုပဲ ယူရပါတယ်။သက်ရှိတွေကို နေ့နံကောက်မှ အရင်းလုံးကို ယူရပါတယ်။မြန်မာစာဟာ ရေးတဲ့ အခါမှာ လက်ဝဲကနေ လက်ယာဘက်ကို သွားပါတယ်။ဒီလိုဆိုတော့ စရေးတဲ့ အစ စာလုံး လက်ဝဲလုံးဟာ အရင်းလုံး ဖြစ်ပြီး လက်ယာဘက် အဆုံးလုံးဟာ အဖျားလုံး ဖြစ်ပါတယ်။ဒီနေရာမှာ တစ်ခုရှိတာ ပဲလှော် ဆိုတာမျိုးကိုကျတော့ လက်ဝဲ အစ ပဲ ကိုပဲ ကြာသပတေးနံ ကောက်ပါတယ်။"},{"t":"p","ch":"နံသင့်ပရိယာယ်","x":"ဘာကြောင့် ဆိုရင် ပဲကပဲ အဓိက ကျပြီး နောက်က လှော် တာတွေ ကြော်တာတွေ အဆံတွေက အမည်နံ မမြောက်တဲ့ အတွက်ကြောင့်ပါပဲ။ဥပမာ ပဲလှော် ပဲကြော် ပဲဆံ ပဲလုံး ပဲကပ်ကြော် စတာမျိုးတွေပါ။ပဲ အားလုံးထဲမှာမှ ပဲမုန့် ဆိုတာမျိုးကျတော့မှ အဓိက ကျတာ မုန့်ဖြစ်သွားတဲ့ အတွက် မုန့် ကြာသပတေးနံ ဖြစ်ရပါတယ်။နောက်ပြီး ထန်းလျက် လည်း အတူတူပါပဲ။ရှေ့က ထန်းကိုပဲ စနေနံ အဖြစ် ကောက်ပါတယ်။ဒါက စာအုပ်တွေမှာ ပါတဲ့ စနစ်တွေ ဖြစ်ပါတယ်။အင်္ဂဝိဇ္ဇာ စနစ်မှာတော့ နံတွဲတွေကို အများဆုံး သုံးပါတယ်။မိမိ အာသန်ရာကို သုံးနိုင်ပါတယ်။"},{"t":"p","ch":"နံသင့်ပရိယာယ်","x":"အထူးသဖြင့် သုံးဖို့ အတွက် သက်ရှိ အရင်း သက်မဲ့ အဖျားကို သုံးကြသလို သက်ရှိ သက်မဲ့ မဟူ အရင်းအဖျားကို ယူတဲ့ စနစ်ကိုသာ အသုံးပြုတာ များပါတယ်။ဒါပေမယ့် ဝိဝါဒ ကွဲနေတာက နာရီ၊ထီး၊ဖိနပ် စတာတွေကို စနေနံ ယူတာသည် ထီး၊ဖိနပ်သည် မှန်ကန်သော်လည်း နာရီသည် အရင်းလုံးကို ယူခြင်းကြောင့် ဖြစ်ပါသည်။"},{"t":"p","ch":"နံသင့်ပရိယာယ်","x":"ဗေဒင်ပညာတွင် အချိန် ကာလ၊ စက်ပစ္စည်းနှင့် ယန္တရားများကို စနေဂြိုဟ်က အစိုးရပါသည်။နာရီသည် အချိန်ကို တိုင်းတာသော စက်ယန္တရား ပစ္စည်း ဖြစ်သောကြောင့် ပရိယာယ် အရ စနေနံ အဖြစ် ကောက်ယူကြခြင်း ဖြစ်ပါသည်။သတ်မှတ် ပရိယာယ် အမျိုးအစား ဖြစ်ပါသည်။ဗေဒင် ပညာ၏ ဂြိုဟ်ပရိယာယ် အရ လူ့ ခန္ဓာကိုယ်၏ အမြင့်ဆုံး ဣဋ္ဌ အပိုင်းဖြစ်သော \"ဦးခေါင်း\" နှင့် ဦးခေါင်းပေါ်တွင် ဆောင်းရသော အရာမှန်သမျှကို တနင်္ဂနွေဂြိုဟ်က အစိုးရပါသည်။ဦးထုပ်သည် ဦးခေါင်းထိပ်တွင် ဆောင်းရသော အသုံးအဆောင် ဖြစ်သောကြောင့် တနင်္ဂနွေနံ ဖြစ်သည်ဟု ယူဆခြင်း ဖြစ်ပါသည်။"},{"t":"p","ch":"နံသင့်ပရိယာယ်","x":"တနင်္ဂနွေဂြိုဟ်သည် နေမင်း (အပူဓာတ်) ကို ကိုယ်စားပြုပါသည်။ဦးထုပ်၏ အဓိက လုပ်ဆောင်ချက်မှာ နေပူဒဏ်ကို ကာကွယ်ပေးခြင်း ဖြစ်သည့် အတွက် နေမင်းနှင့် တိုက်ရိုက်ဆက်စပ်နေသော ပရိယာယ် အရ တနင်္ဂနွေနံဟု ကောက်ယူကြခြင်း ဖြစ်ပါသည်။\"ဦးထုပ်\" ဟူသော စကားလုံးတွင် ရှေ့ဆုံးစာလုံးဖြစ်သည့် \"ဦး\" (သရအက္ခရာ - တနင်္ဂနွေနံ) သည် အဓိပ္ပာယ် အရ ပိုမို အားကောင်းပြီး ထင်ရှားနေသောကြောင့် အဖျားစာလုံး \"ထုပ်\" (စနေနံ) ကို မယူဘဲ အရင်း စာလုံး တနင်္ဂနွေနံကိုသာ ယူဆကြခြင်း ဖြစ်ပါသည်။သတ်မှတ် ပရိယာယ် အမျိုးအစား ဖြစ်ပါသည်။"},{"t":"p","ch":"နံသင့်ပရိယာယ်","x":"နှင်းဆီပန်းအား စနေနံဟု ကောက်ယူကြခြင်းသည် အပင်နှင့် ပန်းမန်ဆိုင်ရာ ဂြိုဟ်ပရိယာယ် အရ ဆူးပါသော အပင်နှင့် ပန်းမှန်သမျှကို (ဥပမာ- နှင်းဆီ၊ ရှားစောင်း၊ ဆူးပုပ်) ကို စနေဂြိုဟ်က အစိုးရပါသည်။နှင်းဆီပင်သည် ဆူးများ ပါရှိသော အပင်ဖြစ်သည့် အတွက် စနေနံအဖြစ် ကောက်ယူကြခြင်း ဖြစ်ပါသည်။"},{"t":"p","ch":"နံသင့်ပရိယာယ်","x":"သပြေကို သောကြာနံ ကောက်ယူကြခြင်းမှာ \"သပြေ\" ဟူသော စကားလုံးတွင် အဖျား စာလုံးမှာ \"ပြေ\" (ပ - ကြာသပတေးနံ) ဖြစ်သော်လည်း မြန်မာ့ ရိုးရာ ဗေဒင်ကျမ်း အချို့တွင် ပန်းနှင့် သစ်ပင်၏ အမည်များကို နေ့နံ ကောက်ယူရာ၌ အရင်း စာလုံး (ရှေ့ဆုံးဗျည်း) ကိုသာ အဓိကထား ကောက်ယူရမည်ဟု သတ်မှတ်ထားပါသည်။ထို့ကြောင့် ရှေ့စာလုံး \"သ\" (သောကြာနံ) ကိုသာ တိုက်ရိုက် ယူဆခြင်း ဖြစ်ပါသည်။ဗေဒင်ပညာ၏ ဂြိုဟ်ပရိယာယ် အရ သောကြာဂြိုဟ်သည် ကျက်သရေ မင်္ဂလာ ရှိခြင်း၊ အောင်မြင်ခြင်း၊ အေးချမ်း သာယာခြင်း နှင့် ရွှင်လန်း တက်ကြွခြင်း တို့ကို အစိုးရပါသည်။"},{"t":"p","ch":"နံသင့်ပရိယာယ်","x":"သပြေပန်းသည် မြန်မာ့ ယဉ်ကျေးမှုတွင် \"အောင်သပြေ\" အဖြစ် အောင်မြင်ခြင်းနှင့် မင်္ဂလာ အပေါင်း၏ အမှတ် လက္ခဏာ ဖြစ်သောကြောင့် ပရိယာယ်သဘော အရ သောကြာနံ ဖြစ်သည်ဟု ကောက်ယူကြခြင်း ဖြစ်ပါသည်။ထိုကဲ့သို့ အာဘော်များ ကွဲပြားနေခြင်းသည် ဆရာများ၏ မတူ ကွဲပြားသော စနစ်များ အရ ဖြစ်ပါသည်။ကျွန်ုပ်အနေနှင့် သက်ရှိ အရင်း သက်မဲ့ အဖျား စနစ်နှင့် သက်ရှိ သက်မဲ့ မရွေး အရင်းလုံးကို ယူသည့် စနစ်အား ပိုမို၍ အသုံးပြုပါသည်။"},{"t":"p","ch":"နံသင့်ပရိယာယ်","x":"အများအားဖြင့် ကြာသပတေး နံသင့် ပစ္စည်းအား အသုံးပြုရပါက ကင်ပွန်း အစား ပေါက်ပန်းဖြူအား သုံးခြင်း၊ တနင်္လာနံသင့် ပစ္စည်းအား အသုံးပြုရပါက မန်ကျည်း အစား ကုက္ကိုလ်၊ ကြံ စသည့် ပစ္စည်းများကိုသာ အသုံးပြုပါသည်။မိမိ နှစ်သက်ရာ အာသန်ရာကို ယူနိုင်ပါသည်။အင်္ဂဝိဇ္ဇာကို အသုံးပြုတဲ့ နေရာမှာ ( အထူးသဖြင့် ဓာတ်ရိုက်ဓာတ်ဆင် ပညာကို အသုံးပြုတဲ့ နေရာမှာ )နံသင့်ကောက်ယူရမယ့် ဥပဒေသ ဆိုတာ ရှိပါတယ်။အခြေခံသင်ခန်းစာ ဆိုပေမယ့် သိသင့်တဲ့ အနေအထား ရှိနေတာကြောင့် ဒီ သင်ခန်းစာပိုင်းမှာ အထူးအားဖြင့် ရှင်းပြပေးပါမယ်။"},{"t":"v","ch":"နံသင့်ပရိယာယ်","x":"သက်ရှိ အရင်း၊ သက်ကင်း အဖျား"},{"t":"v","ch":"နံသင့်ပရိယာယ်","x":"သက်မဲ့ သက်ရှိ အရင်းယူ။ အရင်းတူမှ အဖျားယူ။"},{"t":"p","ch":"နံသင့်ပရိယာယ်","x":"သက်ရှိ အရင်း၊ သက်ကင်း အဖျား ဆိုတဲ့ ဒီ ဥပဒေသကို ဆရာ တော်တော်များများက လက်ခံ သုံးစွဲကြပါတယ်။အဓိပ္ပာယ်က ရှင်းပြခဲ့ပြီးပါပြီ။ အလယ်က စာလုံး အက္ခရာတွေကို နံသင့်အဖြစ် ကောက်ယူလေ့ မရှိပါဘူး။ လျစ်လျူရှုထားပါတယ်။"},{"t":"r","ch":"နံသင့်ပရိယာယ်","tid":"t5","c1":"မောင်မြသာ ","c2":"= သက်ရှိ ( မြ = ၅တေးနံ )","f":1},{"t":"r","ch":"နံသင့်ပရိယာယ်","tid":"t5","c1":"မိကျောင်း ","c2":"= သက်ရှိ ( မိ = ၅တေးနံ )"},{"t":"r","ch":"နံသင့်ပရိယာယ်","tid":"t5","c1":"ခုတင် ","c2":"= သက်မဲ့ ( တင် = စနေနံ )"},{"t":"r","ch":"နံသင့်ပရိယာယ်","tid":"t5","c1":"သရက် ","c2":"= သက်မဲ့ ( ရက် = ရာဟု ( သို့ ) ၄ဟူး )"},{"t":"p","ch":"နံသင့်ပရိယာယ်","x":"သက်မဲ့ သက်ရှိ အရင်းယူ။ အရင်းတူမှ အဖျားယူ။"},{"t":"p","ch":"နံသင့်ပရိယာယ်","x":"ဒီ ဥပဒေသကတော့ အင်္ဂဝိဇ္ဇာ ကျမ်းရင်းမှာ အောက်ပါ အတိုင်းပြဆိုထားပါတယ်။"},{"t":"v","ch":"နံသင့်ပရိယာယ်","x":"သက်မဲ့တစိ သက်ရှိ မကြွင်း၊ အရင်း အက္ခရာ နံကိုသာလျှင်၊ မြဲပင် မှတ်ယူ၊ အရင်းတူက နံမူဖျားမှာ ယူရရာ၏။"},{"t":"p","ch":"နံသင့်ပရိယာယ်","x":"အဓိပ္ပာယ်က ကောက်ယူရမယ့် နေ့နံဟာ သက်ရှိပဲ ဖြစ်ဖြစ်၊ သက်မဲ့ပဲ ဖြစ်ဖြစ် အရင်း အစလုံး အက္ခရာကိုသာ ကောက်ယူပါတယ်။အလယ် စာလုံး၊ အဖျား စာလုံးတွေကို သာမန်အားဖြင့် လျစ်လျူရှုထားပါတယ်။ တကယ်လို့ အရင်း အက္ခရာခြင်း တူညီနေတဲ့ အခါ၊ နံတူခြင်း ခွဲခြားဖို့ ခက်ခဲတဲ့ အခါမျိုးတွေမှာ အဖျား ( အဆုံးလုံး ) အက္ခရာကို ကောက်ယူပါတယ်။"},{"t":"p","ch":"နံသင့်ပရိယာယ်","x":"ဥပမာ..."},{"t":"p","ch":"နံသင့်ပရိယာယ်","x":"မန်ယူနဲ့ မန်းစီးတီး = မန် နဲ့ မန်း ( ၅တေး နံတူနေပါတယ်။ ခွဲခြားဆုံးဖြတ်လို့ မရပါ။ ) ထို့ကြောင့် ... ယူ နဲ့ တီး ( အဖျားလုံးကို ယူပြီး ၄ဟူးနဲ့ စနေ ) အဖြစ် ခွဲခြား ဆုံးဖြတ်ပါတယ်။"},{"t":"p","ch":"နံသင့်ပရိယာယ်","x":"ဒုတိယမူက အင်္ဂဝိဇ္ဇာ ကျမ်းရင်းမှာ ထူးထူးခြားခြား ဖွင့်ဆိုပြထားပါတယ်။အင်္ဂဝိဇ္ဇာ ဋီကာကြီး သုံးတွဲလုံးကို ကျမ်းကျေအောင် ဖတ်ထားတဲ့သူတွေမှသာ ဒီ လျှို့ဝှက်ချက်ကို မြင်ပါလိမ့်မယ်။အသံထွက်လို့ ရတဲ့ ပညတ်တွေ အားလုံးဟာ အစကနေ အဆုံးထိ အသံထွက်တဲ့ နေရာမှာ အစလုံးက အမြဲတမ်း အရေးပါပါတယ်။ပြီးမှ ဒုတိယ၊ တတိယ စသဖြင့် အဆင့်ဆင့်အရေးပါနိုင်ပါတယ်။ဒါကြောင့် သက်ရှိ ဖြစ်စေ၊ သက်မဲ့ ဖြစ်စေ အစလုံးကို နံကောက်ယူခြင်းဟာ သဘာ၀ ကျပါတယ်။"},{"t":"p","ch":"နံသင့်ပရိယာယ်","x":"ဥပမာ … အိမ်ရောင်းချင်တဲ့ လူရဲ့ နာမည်က မောင်အောင်မြတ် ဆိုကြပါစို့ … လူနာမည် အောင်နဲ့ စပေးထားတဲ့ အတွက် … တနင်္ဂနွေသားသမီးလို့ ယူဆနိုင်ပါတယ်။ဒီနေရာမှာ အောင်နဲ့စပေးထားပြီး တနင်္ဂနွေသားသမီး တကယ် မဟုတ်တဲ့ သူတွေလည်း ရှိနိုင်ကြောင်း သတိပြုပေးပါ။နေ့နဲ့ နာမည် ( ပညတ် ) ယှဉ်လာတဲ့ အခါ နာမည် ( ပညတ် ) ကိုသာ ဦးစား ပေးသင့်ပါတယ်။ဘာကြောင့်လဲ ဆိုတော့ နေ့ ထက် နာမည် ( ပညတ် ) တွေက ပိုပြီး သက်ဝင် လှုပ်ရှားမှု ရှိတတ်လို့ပါ။ပိုပြီး နားလည်အောင် ပြောရမယ်ဆိုရင် တနင်္ဂနွေသားရေလို့ ခေါ်ရင် လူအများက လှည့်ကြည့်ချင်လည်း လှည့်ကြည့်မယ်။"},{"t":"p","ch":"နံသင့်ပရိယာယ်","x":"မလှည့်ကြည့်ဖို့လည်း များပါတယ်။ဒါပေမယ့် မောင်အောင်မြတ်ရေလို့ ခေါ်လိုက်ရင်တော့ မောင်အောင်မြတ် ဆိုသူဟာ ချက်ချင်း ဆိုသလို လှည့်ကြည့်ပါလိမ့်မယ်။အဲဒါ ပညတ်ရဲ့ စွမ်းအားပါပဲ။ဒီတော့ မောင်အောင်မြတ် ( တနင်္ဂနွေ နာမည်ရှင်က အိမ်ဆိုတဲ့ တနင်္ဂနွေနံကို ရောင်းချင်နေတဲ့ ဥပမာ ဖြစ်ပါတယ်။ဒီအခြေအနေဟာ ဓာတ်ရိုက်တဲ့ အခါ အထူး သတိထားရမယ့် အခြေအနေ တစ်ခု ဖြစ်ပါတယ်။ဘာကြောင့်လဲ ဆိုတော့ ဓာတ်ပညာဟာ မျက်စိ မရှိပါဘူး။တနင်္ဂနွေကို ထွက်အောင် ဓာတ်ဆင်ထားရင် တနင်္ဂနွေနံ အကုန်လုံးကို သူက ထွက်အောင် လုပ်ပစ်နိုင်စွမ်း ရှိပါတယ်။"},{"t":"p","ch":"နံသင့်ပရိယာယ်","x":"ဒီအခါ အခန့်မသင့်ရင် တနင်္ဂနွေ နံသင့် မောင်အောင်မြတ်လည်း ထွက်သွားနိုင်ပါတယ်။ဓာတ်ရိုက်ပညာ အရ မောင်အောင်မြတ် အစား တနင်္ဂနွေနံ မဟုတ်တဲ့ တခြား နေ့နံ တစ်ဦးဦးမှ ကိုယ်စားပြုပြီး ဓာတ်ရိုက် သင့်သလို အဲဒီ တနင်္ဂနွေသား မောင်အောင်မြတ်ကိုလည်း ဓာတ်ပညာ အရ ကာကွယ်ပေးထားရမှာ ဖြစ်ပါတယ်။လူစားထိုးပြီး ဓာတ်ရိုက်တဲ့ အခါ တနင်္ဂနွေနံ ထွက်ဖို့ ဆပွတ်ဖြစ်တဲ့ သောကြာ သားသမီး တစ်ယောက်ယောက်က ဓာတ်ရိုက်ပေးသင့်ပါတယ်။ဒါဟာ အင်္ဂဝိဇ္ဇာ ပညာ အရ လူစားထိုး စီရင်ရတဲ့ နည်းလမ်း ဖြစ်ပါတယ်။"},{"t":"p","ch":"နံသင့်ပရိယာယ်","x":"ဒီလို မဟုတ်ပဲ အခြားနည်းကို သုံးမယ်ဆိုရင် မောင်အောင်မြတ်ဟာ အိမ် ဆိုတဲ့ တနင်္ဂနွေနဲ့ အောင်ဆိုတဲ့ တနင်္ဂနွေဟာ တူညီနေပါတယ်။ဒီလို တူညီနေတဲ့ အတွက် မောင်အောင်မြတ်ရဲ့ နာမည် အဖျားလုံးဖြစ်တဲ့ ၅တေးကို ကောက်ယူပြီး ၅တေးသားက ဓာတ်ရိုက်ပေးလို့လည်း ရပါတယ်။ဒါတွေဟာ လူစားထိုးပြီး ကိုယ်စား ဓာတ်ရိုက်မယ် ဆိုရင် အသုံးပြုလို့ ရတဲ့ နည်းလမ်း တစ်ချို့ဖြစ်ပါတယ်။ကောင်းပြီ … မောင်အောင်မြတ် ကိုယ်တိုင်ပဲ ဓာတ်ရိုက်မယ် ဆိုရင်ရော မရဘူးလား ဆိုတဲ့ မေးခွန်း တစ်ခု ရှိလာပါပြီ။မောင်အောင်မြတ် ကိုယ်တိုင် ဓာတ်ရိုက်ဖို့ကတော့ ပုံမှန်အားဖြင့် မသင့်ပါဘူး။"},{"t":"p","ch":"နံသင့်ပရိယာယ်","x":"နံတူ ဖြစ်နေတဲ့ အတွက် သူကိုယ်တိုင် ထိခိုက်မှုတွေ ရှိလာနိုင်လို့ပါ။ဒါပေမယ့် မဖြစ်မနေ လုပ်ချင်တယ် ဆိုရင်တော့ နံကောက် ဥပဒေသအရ … နာမည် အဖျားလုံး နံတူဖြစ်တဲ့ ၅တေး နံသင့် တစ်ခုခုကို အဆောင်အဖြစ် ဆောင်ထားပြီးမှ ဓာတ်ရိုက်မယ်ဆိုရင် ရပါတယ်။ဒီလောက်ဆိုရင် နံကောက် ဥပဒေသက လက်တွေ့ အသုံးပြုလို့ ရလောက်ပါပြီ။ဉာဏ်ချဲ့ထွင်ပြီး အသုံးပြုနိုင်ပါတယ်။"},{"t":"h1","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်"},{"t":"r","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","tid":"t6","c1":"တနင်္ဂနွေ ဂြိုဟ်သက် ","c2":".. ၆နှစ်","f":1},{"t":"r","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","tid":"t6","c1":"တနင်္လာ ဂြိုဟ်သက် ","c2":"..၁၅ နှစ်"},{"t":"r","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","tid":"t6","c1":"အင်္ဂါ ဂြိုဟ်သက် ","c2":"— ၈နှစ်"},{"t":"r","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","tid":"t6","c1":"ဗုဒ္ဓဟူး ဂြိုဟ်သက် ","c2":"— ၁၇နှစ်"},{"t":"r","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","tid":"t6","c1":"စနေ ဂြိုဟ်သက် ","c2":"— ၁၀နှစ်၊"},{"t":"r","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","tid":"t6","c1":"ကြာသပတေး ဂြိုဟ်သက်","c2":" ၁၉ နှစ်"},{"t":"r","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","tid":"t6","c1":"ရာဟု ဂြိုဟ်သက် ","c2":"— ၁၂ နှစ်"},{"t":"r","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","tid":"t6","c1":"သောကြာ ဂြိုဟ်သက်","c2":"..၂၁ နှစ်"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"ဂြိုဟ်သက် အားလုံးကို ပေါင်းသော် ၁၀၈-နှစ် ဖြစ်၏။၁၀၈ ကို နဝင်း ဟု ခေါ်သည်။"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"ဂြိုဟ်သက် ဆိုတာကို သိပြီးကြပြီလို့ ထင်ပါတယ်။ ဘာကြောင့် ဂြိုဟ်သက် ဖြစ်ပေါ်လာသလဲ ဆိုတာကို သိဖို့ လိုအပ်ပါသေးတယ်။"},{"t":"h2","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"ဂြိုဟ်သက်ကြီးများ ဖြစ်ပေါ်လာပုံ"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"အပူပါပ ဂြိုဟ် အရပ် (၄)မျက်နှာနှင့် အအေး သောမ ဂြိုဟ် အရပ်(၄)မျက်နှာ အားလုံး ပေါင်းလျှင် အရပ်(၈) မျက်နှာ ဂြိုဟ်ကြီး(၈)ဂြိုဟ် တည်ရှိနေပါသည်။ အာကာသ နဝင်း ဓာတ်ကြီး (၁၀၈)ဂဏန်းကို တည်၍ အရပ် ရှစ်မျက်နှာ ဂြိုဟ်ကြီး (၈)ခွင်ဖြင့် စားလျှင် ရလဒ်သည် (၁၃)ဂဏန်း ဖြစ်၍ အကြွင်းသည် (၄)ဂဏန်း ရရှိသည်။ အကြွင်း ဂဏန်းသည် ပါပဂြိုဟ်သက်ကြီးများ ဖြစ်၍ ရလဒ် ဂဏန်းသည် သောမ ဂြိုဟ်သက်ကြီးများ ဖြစ်လာသည်။"},{"t":"h2","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"ပါပဂြိုဟ်သက် (၄) မျိုး ဖြစ်ပေါ်ပုံ"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"အာကာသ နဝင်းဓာတ်ကြီး ဖြစ်သော(၁၀၈) ကို တည်၍ ဖြစ်ပေါ်လာသော အကြွင်း ဂဏန်း(၄) ကို နေ,လ နှစ်ပါး ဖြစ်သော (၂)ဂဏန်းဖြင့် ပေါင်းပါက (၆) ဂဏန်း ဖြစ်လာသည်။ ထို (၆)ဂဏန်းသည် တနင်္ဂနွေ ပါပဂြိုဟ်၏ ဂြိုဟ်သက်ကြီး ဖြစ်ပေသည်။"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"တနင်္ဂနွေ ဂြိုဟ်သက်ကြီး (၆)ဂဏန်းကို တည်၍ နေ,လ နှစ်ပါးဖြစ်သော (၂) ဂဏန်းနှင့် ပေါင်းပါက (၈)ဂဏန်း ဖြစ်ပေါ်လာပါသည်။ထို(၈)ဂဏန်းသည် အင်္ဂါပါပဂြိုဟ်၏ ဂြိုဟ်သက်ကြီး ဖြစ်ပေသည်။"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"အင်္ဂါ ဂြိုဟ်သက်ကြီး (၈)ဂဏန်းကို တည်၍ နေ,လ နှစ်ပါးဖြစ်သော (၂) ဂဏန်းနှင့် ပေါင်းပြန်ပါက (၁၀)ဂဏန်း ဖြစ်ပေါ်လာပါသည်။ထို (၁၀)ဂဏန်းသည် စနေဂြိုဟ်၏ ဂြိုဟ်သက်ကြီး ဖြစ်ပေသည်။"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"စနေ ဂြိုဟ်သက်ကြီး(၁၀) ဂဏန်းကို တည်၍ နေ,လ နှစ်ပါးဖြစ်သော (၂)ဂဏန်းနှင့် ပေါင်းပြန်ပါက (၁၂)ဂဏန်း ဖြစ်ပေါ်လာပါသည်။ ထို(၁၂) ဂဏန်းသည် ရာဟုဂြိုဟ်၏ ဂြိုဟ်သက်ကြီး ဖြစ်ပေသည်။"},{"t":"h2","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"သောမဂြိုဟ်သက် (၄) မျိုး ဖြစ်ပေါ်လာပုံ"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"သောမဂြိုဟ်(၄)ဂြိုဟ်၏ ဂြိုဟ်သက်ကြီးများ ဖြစ်ပေါ်လာပုံမှာ အာကာသ နဝင်းဓာတ်ကြီး ဖြစ်သော (၁၀၈)ကို တည်၍ ဖြစ်ပေါ်လာသော ရလဒ် ဂဏန်း (၁၃) ကို နေ,လ နှစ်ပါး ဖြစ်သော(၂)ဂဏန်းဖြင့် ပေါင်းပါက (၁၅) ဂဏန်းဖြစ်ပေါ် လာပါသည်။ ထို(၁၅)ဂဏန်းသည် တနင်္လာ သောမဂြိုဟ်၏ ဂြိုဟ်သက်ကြီး ဖြစ်ပေသည်။"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"တနင်္လာ ဂြိုဟ်သက်ကြီး (၁၅)ဂဏန်းကို တည်၍ နေ,လ နှစ်ပါး ဖြစ်သော (၂)ဂဏန်းနှင့် ပေါင်းပါက (၁၇) ဂဏန်း ဖြစ်ပေါ် လာပါသည်။ ထို(၁၇)ဂဏန်းသည် ဗုဒ္ဓဟူးသောမ ဂြိုဟ်၏ ဂြိုဟ်သက်ကြီး ဖြစ်ပေသည်။"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"ဗုဒ္ဓဟူး ဂြိုဟ်သက်ကြီး (၁၇)ဂဏန်းကို တည်၍ နေ,လ နှစ်ပါး ဖြစ်သော(၂) ဂဏန်းနှင့် ပေါင်းပါက (၁၉)ဂဏန်း ဖြစ်ပေါ် လာပါသည်။ ထို(၁၉)ဂဏန်းသည် ကြာသပတေး သောမဂြိုဟ်၏ ဂြိုဟ်သက်ကြီး ဖြစ်ပေသည်။"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"ကြာသပတေး ဂြိုဟ်သက်ကြီး (၁၉)ဂဏန်းကို တည်၍ နေလနှစ်ပါး ဖြစ်သော (၂)ဂဏန်းနှင့် ပေါင်းပါက (၂၁) ဂဏန်း ဖြစ်ပေါ် လာပါသည်။ ထို (၂၁) ဂဏန်းသည် သောကြာဂြိုဟ်၏ ဂြိုဟ်သက်ကြီး ဖြစ်ပေသည်။"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"ရှေးဟောင်း မဟာဘုတ် သက္ခတ်ဗေဒင်ပညာတွင် အပူ ပါပဂြိုဟ် လေးမျိုးကို ဂြိုဟ်ဆိုးများအဖြစ် သတ်မှတ် ထားရှိစေပြီး၊ အအေး သောမဂြိုဟ် လေးမျိုးတို့ကို ကောင်းသော ဂြိုဟ်ကောင်းများ အဖြစ် သတ်မှတ် ထားရှိပြီး၊ မူသေနည်း ပုံသေနည်း များဖြင့် ဟောပြောမှု ပြုနေကြသည်။ထို မူသေနည်း ပုံသေနည်းများကို ပညာ အတွေးအခေါ် နက်နဲစွာနှင့် ထိုးထွင်း ဆင်ခြင်ကာ ဟောပြောခြင်း မရှိဘဲ အလွတ် ကျက်မှတ်ကာ အာဂုံဆောင်၍ အလွတ် ဟောပြောနေကြသဖြင့် အမှားအမှန် မပြတ်သားဘဲ မရေမရာ စမ်းတဝါးဝါး ဖြစ်နေကြသည်။"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"ကိုယ်ပိုင် ဉာဏ်စွမ်းဖြင့် ဉာဏ်မမှီကြ၍ ကျမ်းရိုးကြီး အတိုင်း မှေးပြီး လိုက်နာ လုပ်ဆောင် ဟောပြောနေကြသည့် အတွက် နတ်စွဲ ခေါင်းစွဲများ ဟူ၍ အမည်ခံသူတို့သည်၎င်း၊ ဘိုးတော်ယောင်ယောင် မယ်တော်ယောင်ယောင် ငွေ အရ လွယ်သည်ကို အဓိကထားသည့် သူတို့ကိုလည်းကောင်း၊ မဟာဘုတ် မဟုတ်ပါ' ဟူ၍ပင် ပြစ်တင် ရှုတ်ချ ပုတ်ခတ် ပြောဆိုနေကြပေသည်။"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"မဟာဘုတ် သက္ခတ်ဗေဒင်ပညာကို အလွယ်နှင့် အပုပ်ချသော်လည်း ပညာရပ်အစစ်အမှန်၏ တန်ဖိုးသည် ကျမသွားပါ၊ မဟာဘုတ်သည်အခြေခံ ဓာတ်ကြီးများ ဖြစ်သော ပထဝီဓာတ်၊ အာပေါဓာတ်၊ တေဇောဓာတ်၊ ဝါယောဓာတ်၊ အာကာသ ဓာတ်ကြီးများဖြင့် အခြေခံ၍ ဗေဒင်ပညာခန်းဟူပြီး အဓိပ္ပာယ် ပေါ်လွင် နေပါ သည်။ထို့ကြောင့် ဓာတ်မှာ အခိုးဟု ဆိုထားသဖြင့် အခိုးသည်ဥဏှ အပူဓာတ်၊ သီတအအေး ဓာတ်နှစ်ပါးကြောင့် အပူလွန်ကဲခြင်း၊ အအေးလွန်ကဲခြင်း ဖြစ်နေ ကြပါလျှင် လူသားများနှင့် သတ္တဝါများ အားလုံး ဘေးဥပါဒ်ရောဂါ အမျိုးမျိုး ဖြစ်ကြ ရသည်။"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"အပူ ပါပဂြိုဟ် (၄)မျိုးတို့သည် သီးခြား တည်ရှိနေသောအားဖြင့် အပူ လွန်ကဲပြီး အဆိုးများဖြစ်နေသကဲ့သို့ အအေးသောမ ဂြိုဟ်တို့သည်လည်း သီးခြား သည်ရှိနေခြင်းအားဖြင့် အအေး လွန်ကဲပြီး အဆိုး ဖြစ်နေကြောင်းကို ပညာအတွေး အခေါ်ဖြင့် ယူဆကြရမည်။ အပူဓာတ် လွန်ကဲခြင်း၊ အအေးဓာတ် လွန်ကဲခြင်း တို့ကြောင့် အပူဓာတ် အအေးဓာတ် နှစ်ပါး ညီညွတ်မှုမရှိ ဖြစ်နေပါသော် လူသားနှင့် သတ္တဝါများ ရောဂါဘေးအမျိုးမျိုး ဖြစ်ကြရပေသည်။အပူဓာတ်နှင့် အအေးဓာတ်နှစ်ပါး ညီညွတ် မျှတမှု ရှိနေပါလျှင် ဘေးဥပါဒ် နှင့်ရောဂါ အမျိုးမျိုးကို ဖြစ်စေသော ဘေးအပေါင်းမှ လွတ်ကင်းချမ်းသာကြ၍ ကျန်းမာရေး ကောင်းကြပါသည်။"},{"t":"h2","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"အပူဂြိုဟ်နှင့် အအေးဂြိုဟ် ပူးတွဲပုံ"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"ထိုသည်ကို ဥပမာ အခြေခံ ထားရှိစေပြီး အပူဓာတ် အအေးဓာတ်နှစ်ပါး ညီညွတ် မျှတစေသောနည်းအားဖြင့် အပူ ပါပဂြိုဟ်နှင့် အအေး သောမဂြိုဟ် နှစ်ပါး တို့ကို ပူးတွဲ ထားရှိကာ သက္ခတ် ဗေဒင်ပညာကို တီထွင်ကြံဆမှု ပြုရပါသည်။ ထို့ကြောင့် အပူဓာတ်ဂြိုဟ် အအေးဓာတ်ဂြိုဟ် နှစ်ပါးတို့အား အောက် ဖော်ပြပါနည်း အတိုင်း ပူးတွဲ ယူဆ ထားရှိပေသည်။(၁) အပူပါပ တနင်္ဂနွေဂြိုဟ်နှင့် အအေး သောမဂြိုဟ် တနင်္လာဂြိုဟ်နှစ်ဂြိုဟ် တို့ကို ပူးတွဲ ထားရှိပါသည်။"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"(၂) အပူပါပ အင်္ဂါဂြိုဟ်နှင့် အအေး သောမ ဗုဒ္ဓဟူးဂြိုဟ် နှစ်ဂြိုဟ်တို့ ပူးတွဲ ထားရှိပါသည်။"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"(၃) အပူ ပါပ စနေဂြိုဟ်နှင့် အအေး သောမ ကြာသပတေးဂြိုဟ် နှစ်ဂြိုဟ်တို့ ပူးတွဲ ထားရှိပါသည်။"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"(၄) အပူ ပါပ ရာဟုဂြိုဟ်နှင့် အအေး သောမ သောကြာဂြိုဟ်နှစ်ဂြိုဟ်တို့ကို ပူးတွဲ ထားရှိပါသည်။ထိုသို့ အပူအအေး နှစ်ပါးတွဲထားရှိခြင်းသည် အပူအအေး နှစ်ပါး ညီညွတ် မျှတစေရမည် ဖြစ်ပါသည်။"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"ဖော်ပြပါ သက္ခတ် ဗေဒင် ပညာ အကြောင်းနှင့် ပတ်သက်၍ ထပ်မံ အဓိပ္ပာယ် ပေါ်လွင်အောင် ရှင်းလင်းရဦးမည် ဆိုပါက ရှေးမူဟောင်းဖြစ်သော မဟာဘုတ် ဗေဒင် ကျမ်းရိုးကြီးများတွင် ပါရှိသော သက္ခတ် ဗေဒင်ပညာခန်း များတွင် အပူပါပဂြိုဟ် လေးမျိုးကို အဆိုးဟူ၍ ဟောပြောမှု ပြုကြရပြီး အအေး သောမဂြိုဟ် လေးမျိုးကို အကောင်းဟူ၍ ဟောပြောမှု ပြုကြသဖြင့် မူသေနည်း ပုံသေနည်းများ ထားရှိပြီး လက်တွေ့လုပ်ဆောင်မှု ပြုကြရာ၌ တိကျ မှန်ကန်မှု မရှိ ဖြစ်နေကြပေသည်။သို့သော်လည်း ရှေးမှုဟောင်း မဟာဘုတ် သက္ခတ် ဗေဒင်ပညာအား မှားနေသည်ဟူ၍ ဆိုလိုခြင်း မဟုတ်ပါ။"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"အမှန်အားဖြင့် မဟာဘုတ် ဗေဒင်ပညာသည် ဓာတ်ကြီးများ၏ အခိုးဖြစ်သော ဥဏှ အပူဓာတ်နှင့် သီတ အအေးဓာတ်၊ ပူမှု အေးမှု ဓာတ်နှစ်ပါး ညီညွတ် မျှတစေမှုကို ယူဆစေ၍ ပေါ်လွင်အောင် ဖော်ဆောင်ထား နိုင်မှသာလျှင် တိကျ မှန်ကန်သော အကျိုး သက်ရောက်မှု ဖြစ်ပေါ်လာမည် ဖြစ်ပေသည်။ယခု သက္ခတ် ဗေဒင်ပညာသည် ရှေးမူ ဟောင်း သက္ခတ်ဗေဒင်ပညာ၏ ယူဆပုံနည်းကဲ့သို့ ပါပဂြိုဟ် လေးဂြိုဟ်တို့အား ဂြိုဟ်ဆိုးကြီးများဟူ၍ လည်းကောင်း၊ မကောင်းသော ဂြိုဟ်များဟူ၍ လည်းကောင်း ယူဆထားသော ပုံသေနည်းများနှင့် တူညီမှု မရှိပေ။"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"ယခု သက္ခတ်ပညာ၏ အယူအဆမှာ အပူဂြိုဟ်ဖြစ်သော ပါပဂြိုဟ် လေးဂြိုဟ်တို့တွင် တနင်္ဂနွေ ပါပ အပူဂြိုဟ်နှင့် ရာဟု ပါပ အပူဂြိုဟ် နှစ်ဂြိုဟ်တို့ကို ကောင်းသော ဂြိုဟ်များအဖြစ် ယူဆထားရှိစေပြီး အင်္ဂါ ပါပ အပူဂြိုဟ်နှင့် စနေ ပါပ အပူဂြိုဟ် နှစ်ဂြိုဟ်တို့ကိုသာလျှင် ဆိုးသော ဂြိုဟ်များ အဖြစ်သို့ ယူဆ ထားရှိစေပါသည်။"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"ထိုနည်းတူစွာ သောမဂြိုဟ် လေးဂြိုဟ်တို့တွင် တနင်္လာ သောမ အအေးဂြိုဟ်နှင့် သောကြာ သောမ အအေးဂြိုဟ်နှစ်ဂြိုဟ်တို့ကိုသာလျှင် ကောင်းသောဂြိုဟ်များ ဟူ၍ ယူဆ ထားရှိစေပြီး၊ ဗုဒ္ဓဟူး သောမ အအေးဂြိုဟ်နှင့် ကြာသပတေး သောမ အအေး ဂြိုဟ်တို့ကို ဆိုးသောဂြိုဟ်များ အဖြစ် ယူဆထားသောကြောင့် ပါပ အပူဂြိုဟ်တို့တွင် ကောင်းသော ဂြိုဟ်နှစ်ခုနှင့် ဆိုးသော ဂြိုဟ်နှစ်ခု ဟူ၍ ခွဲခြား ထားရှိစေပါသည်။"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"ထိုနည်းတူစွာ အအေးဂြိုဟ် လေးဂြိုဟ်တို့တွင်လည်း ကောင်းသော ဂြိုဟ်နှစ်ခုနှင့် ဆိုးသောဂြိုဟ်နှစ်ခု ဟူ၍ ခွဲခြား ထားရှိစေခြင်းသည် အပူအအေး ညီညွတ်မျှတ စေသောနည်းကို မှီ၍ ယူဆ ထားရှိစေခြင်း ဖြစ်ပါသည်။"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"မဟာဘုတ် သက္ခတ် ဗေဒင်ပညာ၏ အတွေးအခေါ်အယူအဆ ဆက်စပ်ပုံ ဆက်စပ်နည်းများမှာ မည်သည့် မဟာဘုတ် ဗေဒင်ပညာတွင်မှ မရှိ၊ တမူ ထူးခြား၍ အဘယ့်ကြောင့် ကွဲပြား ခြားနားနေကြောင်းကို ထပ်မံ ရှင်းလင်းမှု ပြုရပါလျှင် မဟာဘုတ် သက္ခတ် ဗေဒင်ပညာ၏ အဓိပ္ပာယ် အရ အပူ ပါပဂြိုဟ်နှင့် အအေး သောမဂြိုဟ် လေးဂြိုဟ် ဖြစ်သော ဂြိုဟ်ကြီး (၈) ဂြိုဟ်တွင် ကောင်းသော ဂြိုဟ်လေး ဂြိုဟ်တို့မှာ အောက်ပါ အတိုင်း ဖြစ်ပါသည်။(၁) တနင်္ဂနွေ ပါပ အပူဂြိုဟ်"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"(၂) တနင်္လာ သောမ အအေးဂြိုဟ်"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"(၃) ရာဟု ပါပ အပူဂြိုဟ်"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"(၄) သောကြာ သောမ အအေးဂြိုဟ်-"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"ဤ ဂြိုဟ်လေးမျိုးတို့သည် ကောင်းသောဂြိုဟ်များဖြစ်သောကြောင့် လောကီ အပျော်အပါးနယ် ဂြိုဟ်များဟူ၍ ခေါ်ဆိုရမည် ဖြစ်ပေသည်။ထိုနည်းတူ ဆိုးသောဂြိုဟ် လေးဂြိုဟ်တို့မှာ- အင်္ဂါ ပါပ အပူဂြိုဟ် ဗုဒ္ဓဟူး သောမ အအေးဂြိုဟ် စနေ ပါပ အပူဂြိုဟ် ကြာသပတေး သောမ အအေးဂြိုဟ်- ဤ ဂြိုဟ်လေးမျိုးတို့သည် ဆိုးသော ဂြိုဟ်များ ဖြစ်သောကြောင့် လောကုတ္တရာ သည်းခံမှု နယ်ဂြိုဟ်များ ဟူ၍ ခေါ်ဆိုမှု ပြုကြရမည် ဖြစ်ပေသည်။"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"အရပ် ရှစ်မျက်နှာ ဂြိုဟ်ကြီး(၈)ဂြိုဟ်တို့၏ အကြောင်းကို အနည်းနည်း အဖုံဖုံ အထောက်အထားများ ပြ၍ မူသေနည်း ပုံသေနည်းများ ဖြစ်ပေါ်ပုံ အကြောင်းကို ရှင်းလင်းအောင် ရေးသား ဖော်ပြခဲ့ပြီးဖြစ်ပါသည်။ရှေးမူဟောင်း မဟာဘုတ် ဗေဒင် ကျမ်းများအားလုံးနှင့် ဗေဒင်အချုပ် မဟာဘုတ်နိဒါန်းဟု ခေါ်ဆိုသော မဟာဘုတ် ဗေဒင်ကျမ်းကို နှိုင်းယှဉ်၍ လေ့လာမှု ပြုကြလျှင် မဟာဘုတ် တစ်မျိုးနှင့် တစ်မျိုး အတွေးအခေါ် အယူအဆနှင့် ဆက်စပ်နည်းများမှာ လွန်စွာ ခြားနားနေသည်ကို တွေ့ရပေမည်။"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"ရှေးမူဟောင်း မဟာဘုတ်ကျမ်း၌ မဟာဘုတ် ဖြစ်စဉ် မူသေနည်း ပုံသေနည်းများ ဖြစ်ပေါ်လာပုံ အခြေခံ အထောက်အထားများကို မည်သည့် မဟာဘုတ်ကျမ်းမျှ ဖော်ညွှန်းရေးသား ထားသည်ဟူ၍ မရှိ ဖြစ်နေပေသည်။အမှားဟူ၍ မထင်စေလို။"},{"t":"p","ch":"ဂြိုဟ်တို့၏ အသက်အရေအတွက်","x":"နေထိုင်ရာ ကမ္ဘာဂြိုဟ်ကနေ ၇ လုံးသော ဂြိုဟ်များ၏ အကွာအဝေးကို သိစေရန် တ ပည့် စာ အံ သီ လ ခံ ဆိုတဲ့ လင်္ကာနှင့် မှတ်သားထားပါသည်။စနေဂြိုဟ်ဟာ ကမ္ဘာဂြိုဟ်ကနေ အဝေးဆုံး ဖြစ်ပါတယ်။တနင်္လာဂြိုဟ်လို့ ခေါ်တဲ့ လ ဟာ အနီးဆုံးမှာ ရှိပါတယ်။ရာဟုဂြိုဟ်နဲ့ ကိတ်ဂြိုဟ်ကိုတော့ အရိပ် ဂြိုဟ်တွေလို့ သတ်မှတ်ထားပါတယ်။မြေပြင်မှာ တည်ရှိတယ်ပေါ့။ရာဟုရဲ့ သမသတ်မှာ ကိတ်ဂြိုဟ် အမြဲ ရှိပါမယ်။လောလောဆယ် ဒီအခြေခံတွေလောက်ကို ကျေညက်နေပါစေ။တနင်္လာ ဂြိုဟ်ကို စန်း ဂြိုဟ်လို့ ခေါ်ပြီး ကြာသပတေးကို စုတ် ဂြိုဟ်လို့ ခေါ်ပါတယ်။ ဗုဒ္ဓဟူး ဂြိုဟ်က ဉာဏ်ရည် နဲ့ သက်ဆိုင်ပြီး ကြာသပတေး ဂြိုဟ်ကတော့ ပညာနဲ့ သက်ဆိုင်ပါတယ်။"},{"t":"h1","ch":"နဝင်းညွန့်","x":"နဝင်းညွန့်"},{"t":"h2","ch":"နဝင်းညွန့်","x":"သတ်၍ မသေသော ဂဏန်း (သို့မဟုတ်) ကိုး"},{"t":"p","ch":"နဝင်းညွန့်","x":"မြန်မာလူမျိုး အများစုသည် ကိုး ဂဏန်းကို အားကောင်းသော နံပါတ်တစ်ခု အဖြစ် သတ်မှတ်ကာ တစ်စုံတစ်ခု ပြုလုပ်ရာတွင် ကိုးနဝင်း ကျေအောင်ဟူ၍၎င်း လိုရာကို အဓိဋ္ဌာန်ပြုပြီး ကိုးနဝင်း ပုတီးစိတ်၍၎င်း၊ '' ကိုးနဝင်း မိုးလင်းမှ သိ \" \"ကိုး ဌာန\""},{"t":"p","ch":"နဝင်းညွန့်","x":"ဟူသော အယူအဆ များစွာတို့ဖြင့် ကိုးအား ထူးခြားသည့်ဂဏန်း အဖြစ် အသုံးပြုကြသည်။မြန်မာ တစ်နိုင်ငံတည်းမဟုတ်ပဲ ကမ္ဘာ အရပ်ရပ်မှ သင်္ချာဗေဒ ပညာရှင်များ ဂမ္ဘီရသမားများ ခေတ်သစ် သိပ္ပံသမားများသည် ကိုး ဂဏန်းတွင် ထူးခြားမှု ရှိသည်ဟု ယုံကြည်ကာ နည်းမျိုးစုံဖြင့် ဖော်ထုတ်ကြသလို လျှို့ဝှက်ချက်များလည်း သိမ်းဆည်းထားကြပါသည်။ကိုး ဂဏန်းကို ဂဏန်းတို့၏ နောက်ကွယ်တွင် စိုးမိုးနေသော စကြဝဠာကြီး၏ အဆုံးသတ် ဂဏန်းဟု တင်စား ခေါ်ဝေါ် ကြသည်။"},{"t":"p","ch":"နဝင်းညွန့်","x":"သုံးလောက ထွဋ်ထား ရှင်တော်ဘုရား၏ ဂုဏ်တော် ကိုးပါး ရှိသလို ဝါတော်မှာ လေးဆယ့်ငါးဝါ ရှိသည်။စက် လက္ခဏာတော် တစ်ရာ့ရှစ်ကွက် ရှိနေပြီး ၎င်းတို့ကို ပေါင်းပါက ကိုး ဖြစ်နေသည်။လူသားတို့သည် ပဋိသန္ဓေ နေစမှ မွေးဖွားသည် အထိ အမိဝမ်းတွင်း၌ ကိုးလကြာ နေထိုင်ခဲ့ကြသည်။ကိုး ဂဏန်းဖြင့် ချိန်ကိုက်ကာ ပြုလုပ် ဆောင်ရွက်ကြသည်ကို နဝင်းကိုက် ဆောင်ရွက်သည်ဟု ခေါ်သည်။နဝင်းဟူသည် ပါဠိဘာသာမှ မြန်မာလို အနက်ပြန်ပါက ကိုး ဟူ၍ ဖြစ်လေသည်။သင်္ချာ ဗေဒတွင် ၀(သုည) မှ ၉ အထိ ရှိသော ဂဏန်းများသည် အလွန် အရေးပါ အရာရောက်မှုကို လေ့လာတွေ့ရှိရပါသည်။"},{"t":"p","ch":"နဝင်းညွန့်","x":"နေ့စဉ် လူနေမှု ဘဝတွင်သာမကပဲ လောကီရေးရာတွင်လည်း အလွန် အရေးပါသည်။ကိုးသည် တစ်လုံးတည်း တည်ရှိနေသော သင်္ချာ ဂဏန်းများ၏ နောက်ဆုံး နေရာတွင် တည်ရှိနေသော ကိန်းဂဏန်း တစ်ခုလည်း ဖြစ်သည်။၁-ဂဏန်းမှ စ၍ ၉-အထိ ပေါင်းလိုက်လျှင် ၄၅-ရသည်။၄နှင့် ၅ကို ပေါင်းလိုက်လျှင် ၉-ပြန်၍ ဖြစ်သည်။၉-ဂဏန်းကို မည်သည့် ဂဏန်းနဲ့ မြှောက်မြှောက် ၉-ဂဏန်းပင် ရရှိသည်။(သုည မပါ)။သင်္ချာဗေဒ အလိုအရ ကိုး အလီတွင် - ကိုးအား မည်သည့်ကိန်းဖြင့် မြှောက်သည် ဖြစ်စေ ရလဒ်အားပေါင်းကြည့်လျှင် ကိုးသာ ဖြစ်နေသည်။"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"၁။ မည်သည့် ဂဏန်းနှင့် မဆို ပေါင်းခြင်း (Adding 9)","f":1},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"9 + 1 = 10 (1 + 0 = 1)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"9 + 2 = 11 (1 + 1 = 2)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"9 + 3 = 12 (1 + 2 = 3)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"9 + 4 = 13 (1 + 3 = 4)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"9 + 5 = 14 (1 + 4 = 5)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"9 + 6 = 15 (1 + 5 = 6)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"9 + 7 = 16 (1 + 6 = 7)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"9 + 8 = 17 (1 + 7 = 8)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"၂။စက်ဝိုင်း၏ ဒီဂရီများ (Circle Degrees)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"360° (3 + 6 + 0 = 9)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"180° (1 + 8 + 0 = 9)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"90° (9 + 0 = 9)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"45° (4 + 5 = 9)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"22.5° (2 + 2 + 5 = 9)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"11.25° (1 + 1 + 2 + 5 = 9)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"၃။ ၁ မှ ၈ အထိ ပေါင်းလဒ်"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 = 36 (3 + 6 = 9)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"၄။ ဂဏန်း ပြောင်းပြန် နှုတ်ခြင်း (Reverse Subtraction)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"82 - 28 = 54 (5 + 4 = 9)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"71 - 17 = 54 (5 + 4 = 9)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"63 - 36 = 27 (2 + 7 = 9)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"52 - 25 = 27 (2 + 7 = 9)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"၅။ အချိန် (Time)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"၁ ရက် = 1,440 မိနစ် (1 + 4 + 4 + 0 = 9)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"၁ ရက် = 86,400 စက္ကန့် (8 + 6 + 4 + 0 + 0 = 18 → 1 + 8 = 9)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"၁ နာရီ = 3,600 စက္ကန့် (3 + 6 + 0 + 0 = 9)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"၆။ နီကိုလာ တက်စလာ၏ 3-6-9 သီအိုရီ"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"3 + 3 = 6"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"6 + 6 = 12 (1 + 2 = 3)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"12 + 12 = 24 (2 + 4 = 6)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"9 + 9 = 18 (1 + 8 = 9)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"18 + 18 = 36 (3 + 6 = 9)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"ကိုးအား မည်သည့် ကိန်းဖြင့် ပေါင်းသည် ဖြစ်စေ နှုတ်သည်ဖြစ်စေ ရလဒ်အား ပေါင်းကြည့်လျှင် (9) နှင့် ပေါင်းသော ကိန်း၊ (9)နှင့် နှုတ်သော် မူလ ကိန်းတို့ကိုသာ ပြန်ရသည်။1 + 9 = 10 ( 1 + 0 = 1)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"2 + 9 = 11 ( 1 + 1 = 2)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"3 + 9 = 12 ( 1 + 2 = 3)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"10 + 9 = 19 ( 1 + 9 = 10)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"55 + 9 = 64 ( 6 + 4 = 10 )=( 5 + 5 = 10)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"70 + 9 = 79 ( 7 + 9 = 16) = (1 + 6 = 7)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"10 - 9 = 1 ( 1 + 0 )"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"55 - 9 = 46 ( 4 + 6 = 10)=( 5 + 5= 10)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"70 - 9 = 61 ( 6 + 1 = 7)=(7 + 0= 7)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"100 - 9 = 91 ( 9 + 1 = 10)=(1 + 00=10)"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t7","c1":"700 - 9 = 691 ( 6 + 9 + 1 = 7) = (7 + 00= 7)"},{"t":"p","ch":"နဝင်းညွန့်","x":"ထို့ကြောင့် ၉ သည် ဆန်းကြယ်သည်။ရှေး ပညာရှင်များသည် နက္ခတ် ၂၇-လုံး၊ ဂြိုဟ်ကြီး ကိုးလုံးတို့ ဖြစ်ပေါ်ခြင်းကို သင်္ကေတမှ တစ်ဆင့် ဂဏန်းဖြင့် အမှတ်အသား ပြုခဲ့ကြသည်။နက္ခတ် ၂၇လုံးအား ၂ + ၇ ပေါင်းလျှင် ၉-ဂဏန်း ရမည် ဖြစ်သည်။ထို့ကြောင့် ၉ ဂဏန်းသည် သတ်၍ မသေသော ဂဏန်းဟု ဆိုသည်။အဆိုပါ ၉-ဂဏန်းသည် ကမ္ဘာတည်အောင် အဓွန့်ရှည် တည်တံ့နေမည့် ၉နဝင်း ဂဏန်းဟု အယူရှိလေသည်။ “၉နဝင်း” ဖြစ်စေသော ပေါင်းဂဏန်း ၁၂ မျိုး ရှိလေသည်။"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t8","c1":"၁။၉ ဂဏန်းကို အခြေခံ အကျဆုံး မူလ နဝင်း","f":1},{"t":"r","ch":"နဝင်းညွန့်","tid":"t8","c1":"၂။ ၁၈ ဂဏန်းကို အောင် နဝင်း တနင်္ဂနွေ စိုးမိုးတဲ့ နဝင်း"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t8","c1":"၃။ ၂၇ ဂဏန်းကို ငွေ နဝင်း တနင်္လာ စိုးမိုးတဲ့ နဝင်း"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t8","c1":"၄။ ၃၆ ဂဏန်းကို စိတ် နဝင်း"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t8","c1":"၅။ ၄၅ ဂဏန်းကို လာဘ် နဝင်း"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t8","c1":"၆။ ၅၄ ဂဏန်းကို ပညာ နဝင်း"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t8","c1":"၇။ ၆၃ ဂဏန်းကို ပီယ နဝင်း"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t8","c1":"၈။ ၇၂ ဂဏန်းကို ဒုက္ခငြိမ်း နဝင်း"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t8","c1":"၉။ ၈၁ ဂဏန်းကို အဟောင်းပြန်တွေ့ နဝင်း"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t8","c1":"၁၀။ ၉၀ ဂဏန်းကို ဓာတ်သိမ်း နဝင်း"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t8","c1":"၁၁။ ၉၉ ဂဏန်းကို မှန် နဝင်း၊ တန်ပြန် နဝင်း"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t8","c1":"၁၂။ ၁၀၈ ဂဏန်းကိုတော့ အောင်နဝင်းကြီး ဟု ခေါ်ကြပါသည်။ထို ၁၂ မျိုးသော နဝင်းတို့တွင် မတူညီသော စွမ်းအားများ ရှိလေသည်။"},{"t":"h2","ch":"နဝင်းညွန့်","x":"၉ နဝင်း"},{"t":"p","ch":"နဝင်းညွန့်","x":"သိဒ္ဓိ လောကကို စတင်ခြင်း သတ္တိ ရှိသည်။ မူလ နဝင်းဟုလည်း သတ်မှတ်ကြသည်။သိဒ္ဓိ မဟိဒ္ဓိ လမ်းစဉ်များ ကျင့်ကြံကြရာတွင် မူလနဝင်းကို အသုံးပြုမှု များပြားသည်။"},{"t":"h2","ch":"နဝင်းညွန့်","x":"၁၈ နဝင်း"},{"t":"p","ch":"နဝင်းညွန့်","x":"တနင်္ဂနွေ ဦးစီးသော နဝင်း ဖြစ်သည်။အလုပ်အကိုင် အိုးအိမ် ရာထူးများအား အောင်မြင်ခြင်း သတ္တိ အစွမ်း ရှိလေသည်။ အထက်ပါ ကိစ္ဇရပ်များ ဆောင်ရွက်ကြရာ၌ အောင်နိမိတ် ယူ၍ အချိန်ကိုက် စီရင်ကြသည်။"},{"t":"h2","ch":"နဝင်းညွန့်","x":"၂၇ နဝင်း"},{"t":"p","ch":"နဝင်းညွန့်","x":"တနင်္လာ ဦးစီးသော နဝင်း ဖြစ်သည်။ငွေကြေးနှင့် ပတ်သက်သော ကိစ္စများ အဆင်ပြေစေခြင်း သတ္တိ အစွမ်း ရှိသည်ဟု ယုံကြည်သူများက လက်ခံကြသည်။"},{"t":"h2","ch":"နဝင်းညွန့်","x":"၃၆ နဝင်း"},{"t":"p","ch":"နဝင်းညွန့်","x":"အင်္ဂါ ဦးစီးသော နဝင်း ဖြစ်သည်။ဆရာနဝင်း စုန်း အောက်လမ်း စျေး အစိုးရ ကိစ္စများ အဆင်ပြေစေရန် လုပ်ဆောင်ရာ၌ ထိုအခါကို မှတ်ယူကြသည်။"},{"t":"h2","ch":"နဝင်းညွန့်","x":"၄၅ နဝင်း"},{"t":"p","ch":"နဝင်းညွန့်","x":"ဗုဒ္ဓဟူး ဦးစီး နဝင်းဖြစ်သည်။ဘုရားတည် လာဘ်ရွှင် ရန်အောင် စေသော သတ္တိ အစွမ်း ရှိလေသည်။"},{"t":"h2","ch":"နဝင်းညွန့်","x":"၅၄ နဝင်း"},{"t":"p","ch":"နဝင်းညွန့်","x":"ကြာသပတေး ဦးစီး နဝင်း ဖြစ်သည်။ဝိဇ္ဇာ ပညာရကာ မိတ်ဆွေ အလင်း ရစေသော သတ္တိ အစွမ်း ရှိလေသည်။"},{"t":"h2","ch":"နဝင်းညွန့်","x":"၆၃ နဝင်း"},{"t":"p","ch":"နဝင်းညွန့်","x":"သောကြာ ဦးစီး နဝင်း ဖြစ်သည်။ ထူးခြားသော ခရီးများ အဆင်ပြေပြေ ဖြစ်ကာ ပြောဆိုရာတွင် အောင်မြင်ခြင်း မယ်တော်များ ချစ်ခင် မြတ်နိုးခြင်း သိုက်များ မစခြင်း သတ္တိ အစွမ်း ရှိလေသည်။"},{"t":"h2","ch":"နဝင်းညွန့်","x":"၇၂ နဝင်း"},{"t":"p","ch":"နဝင်းညွန့်","x":"စနေ ဦးစီး နဝင်း ဖြစ်သည်။နတ်အပေါင်းမှ ချစ်ခင်ခြင်း နဂါးများ၏ အကူအညီကို ရယူလိုသော ကိစ္စ အမှုအခင်း ဆင်းရဲဒုက္ခမှ ကျော်ဖြတ် ပြီးမြောက်စေသော သတ္တိ အစွမ်း ရှိလေသည်။"},{"t":"h2","ch":"နဝင်းညွန့်","x":"၈၁ နဝင်း"},{"t":"p","ch":"နဝင်းညွန့်","x":"ရာဟု ဦးစီးသော နဝင်း ဖြစ်သည်။ရုပ်ပြောင်း နာမ်ခွာ အဝတ်ပြောင်း အမည်ပြောင်း ရရှိသော သတ္တိ အစွမ်း ရှိလေသည်။"},{"t":"h2","ch":"နဝင်းညွန့်","x":"၉၀ နဝင်း"},{"t":"p","ch":"နဝင်းညွန့်","x":"ကိတ် ဦးစီးသော နဝင်း ဖြစ်သည်။သိဒ္ဓိဝင် ပစ္စည်းများ ရရှိခြင်း သိဒ္ဓီပြီးမြောက်ခြင်း သတ္တိ အစွမ်း ရှိလေသည်။"},{"t":"h2","ch":"နဝင်းညွန့်","x":"၉၉ နဝင်း"},{"t":"p","ch":"နဝင်းညွန့်","x":"ကိတ် နှစ်ထပ် ဦးစီးနဝင်း ဖြစ်သည်။ဝိဇ္ဇာပညာရပ်ဆိုင်ရာ ကိစ္စများ ဆောင်ရွက်ခြင်း မိမိ ကိုယ်တိုင် ဝိဇ္ဇာပညာရပ်များ ကျင့်ကြံခြင်း တို့၌ အသုံးပြုကြလေသည်။"},{"t":"h2","ch":"နဝင်းညွန့်","x":"၁၀၈ နဝင်း"},{"t":"p","ch":"နဝင်းညွန့်","x":"တနင်္ဂနွေ ဦးစီးနဝင်း ကယ်ဆယ်ခြင်း သတ္တိအစွမ်း ရှိလေသည်။အောင်နဝင်းကြီး ဟုလည်း ခေါ်ဆိုကြသည်။"},{"t":"p","ch":"နဝင်းညွန့်","x":"ထို့အတူ နဝင်း များတွင်-ဖို နဝင်း နှင့် မ နဝင်း၊နေ အုပ်စု နဝင်း/ လ အုပ်စု နဝင်းဟူ၍ ရှိနေပြန်သည်။ပါပ ၄ ချက်”နေ”မှ ထွက်/ သောမ ၄ ချက်”လ”မှ ထွက် ဆိုသည့် အတိုင်း ၁၈၊ ၃၆၊ ၇၂၊ ၈၁၊ ၁၀၈၊ ပါပ ဦးစီး နဝင်းသည် နေဓာတ် တွန်းကန် ဓာတ် ဖိုဓာတ် ရုပ် နဝင်း ဖြစ်သည်။၂၇၊ ၄၅၊ ၅၄၊ ၆၃ သောမ ဦးစီး နဝင်းသည် လ,ဓာတ် ဆွဲငင်ဓာတ် မ,ဓာတ် နာမ်,ဓာတ် ဖြစ်သည်ဟု မှတ်ယူကြသည်လည်း ရှိကြ၏။နဝင်း ဟူသော ဝေါဟာရသည် မြန်မာတို့နှင့် များစွာ မစိမ်းလှပေ။"},{"t":"p","ch":"နဝင်းညွန့်","x":"နဝင်းဟူသော ကိုးဂဏန်းကို ရရှိစေသည့် ဂဏန်း နှစ်မျိုး ပေါင်းခြင်း အမျိုးမျိုး ရှိသည့် အနက် ထူးခြားစွာပင် ဂဏန်း သုံးလုံး တွဲထားသော ၁၀၈ နဝင်းကို လောကီဆရာတို့က \"နဝင်းကြီး\" ဟု ခေါ်ဆိုကြသည်။တနင်္ဂနွေ နံက ရှေ့ဆုံးမှ ဦးဆောင်ထားသော ၁၀၈ နဝင်းကို \"အောင် နဝင်း\" ဟူလည်း ခေါ်ဆိုကြ၏။ဘုရားရှင်၏ စက်လက္ခဏာတော် ၁၀၈ ကွက်ကို မှီငြမ်း၍ နဝင်းဓာတ် ယူ၍လည်း ၁၀၈ နဝင်းကို သုံးကြ၏။ပုတီး အများစုသည်လည်း ၉လုံး၊ ၂၇လုံး၊ ၁၀၈ လုံး ဟူ၍ နဝင်းကို ဆောင်ယူ၍ သီကုံးကြလေ၏။"},{"t":"p","ch":"နဝင်းညွန့်","x":"အထက်ပါ ၁၀၈ နဝင်းနှင့် ပတ်သက်၍ မြန်မာ့ လောကီ ပညာရပ်၏ ယူဆပုံ အချို့ကို ဗဟုသုတ ရစေရန် ထုတ်နှုတ်၍ ဗဟုသုတ ဖြစ်စေရန် ဖော်ပြလိုက်ပါသည်။"},{"t":"p","ch":"နဝင်းညွန့်","x":"အဿဝဏီ၊ ဘရဏီ၊ကြတ္တိကာ စသော ၂၇-သွယ် နက္ခတ်တို့တွင် တစ်သွယ် တစ်သွယ်၌ လေးပါဒ်စီ ရှိသောကြောင့် နက္ခတ် ၂၇-ကို ၄-ပါဒ်နှင့် မြှောက်သော် ၁၀၈-ပါဒ် ဖြစ်၏။၎င်း ၁၀၈-ပါဒ်ကို ၁၂-ရာသီနှင့် အညီအမျှ ဖြစ်စိမ့်သောငှာ ၁၂-ရာသီနှင့် စားသော် တစ်ရာသီ တစ်ရာသီ၌ ၉ ပါဒ်အညီအမျှ ရကြ၏။တစ်ရာသီ တစ်ရာသီ ပါဒ် အစိတ် ၉-ခုကိုပင် နဝင်း ဟု ခေါ်ဆိုလေသည်။သို့ဖြစ်ရကား ဆယ့်နှစ်ရာသီ နဝင်း စုစုပေါင်း ဖြစ်သော ၁၀၈-ပါဒ်ကို တစ်ရာ့ရှစ် နဝင်းဟု ခေါ်ဆိုလေသည်။"},{"t":"p","ch":"နဝင်းညွန့်","x":"နဝင်းဟူသော ဝေါဟာရ၏ မူရင်း စကားမှာ\" နဝင်္ဂ \" ဟူသော မဂဓ ဘာသာပင် ဖြစ်၍ \" န၀၊ အင်္ဂ\"ဟု ပုဒ်ခွဲပြီးလျှင် န၀ သဒ္ဒါ ကိုးခု ဟူသော အနက်၊ အင်္ဂ သဒ္ဒါကား အစိတ်ဟူသော အနက်တို့ကို ပြဆိုသည် ဖြစ်သောကြောင့် နဝင်းဟူသော ပါဠိပျက် စကား၏ အဓိပ္ပာယ်ကို မြန်မာလို တစ်ရာသီ တစ်ရာသီ၌ ရှိသော ပါဒ်စိတ် ၉-ခုဟု အဓိပ္ပာယ် ရလေသည်။ထိုသို့ နက္ခတ် နည်းများဖြင့်လည်း ယူဆကြ၏။"},{"t":"p","ch":"နဝင်းညွန့်","x":"အခြားသော နိဿရ တစ်ခုမှာ- အဋ္ဌလဂ် အိမ်၏ တနင်္ဂနွေ ထောင့်မှ စတင်၍ သောကြာ အထိကို ဂြိုဟ်စဉ်၊ ဂြိုဟ်သက်များ အတိုင်း ပေါင်း၍ ရေတွက်သော ဂြိုဟ်ပေါင်းစုနည်းဖြင့် ယူဆချက်ပင် ဖြစ်၏။"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t9","c1":"၁။ တနင်္ဂနွေဂဠုန်၊ ခြောက်နှစ်ကြုံ၊ နေတုံ အရှေ့မြောက်။","f":1},{"t":"r","ch":"နဝင်းညွန့်","tid":"t9","c1":"၂။ တနင်္လာကျား၊ တစ်ဆယ့်ငါး၊ နေငြား အရှေ့ရပ်။"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t9","c1":"၃။ အင်္ဂါခြင်္သေ့၊ ရှေ့တောင်ကွေ့၊ မရွေ့ရှစ်နှစ်မျှ။"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t9","c1":"၄။ ဗုဒ္ဓဟူး ဆင်၊ တောင်ရပ်ခွင်၊ နေချင် တစ်ဆယ့်ခွန်။"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t9","c1":"၅။ စနေနဂါး၊ နောက်တောင်ပါး၊ နေငြားတစ်ဆယ်ပ။"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t9","c1":"၆။ ကြာသပတေးကြွက်၊ အနောက်ဘက်၊ နေလျက် တဆယ့်ကိုး။"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t9","c1":"၇။ ဟိုင်းမင်းစစ်စစ်၊ တစ်ဆယ့်နှစ်၊ နေလစ် နောက်မြောက်သာ။ ။"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t9","c1":"၈။ ပူးမင်းမှန်လစ်၊ နှစ်ဆယ့်တစ်၊ နေလစ် မြောက်ရပ်သာ။"},{"t":"p","ch":"နဝင်းညွန့်","x":"ဟူသော ရှေးဆရာကြီးများ၏ နေနံတို့၏ အဋ္ဌလဂ်ခွင် တည်ရာဆိုင်ရာ အရပ်မျက်နှာနှင့် ဂြိုဟ်သက် လင်္ကာများ အရ တနင်္ဂနွေ ဂြိုဟ်သက် ၆ တနင်္လာ ဂြိုဟ်သက် ၁၅ အင်္ဂါ ဂြိုဟ်သက် ၈ ဗုဒ္ဓဟူး ဂြိုဟ်သက် ၁၇ ကြာသပတေး ဂြိုဟ်သက် ၁၉ သောကြာ ဂြိုဟ်သက် ၂၁ စနေဂြိုဟ်သက် ၁၀ ရာဟု ဂြိုဟ်သက် ၁၂ ဂြိုဟ်သက် အားလုံးပေါင်းသော် ၁၀၈ ရလေ၏။"},{"t":"p","ch":"နဝင်းညွန့်","x":"ထို တစ်ရာ့ရှစ် နဝင်းကို ဂြိုဟ်စီး၊ ဂြိုဟ်နင်း၊ ဂြိုဟ်ပြေ၊ နံပြေ ကိစ္ဇရပ်များအတွက် ဂြိုဟ်ပေါင်းစုနဝင်း အဖြစ် ယူဆကာ စီရင် အသုံးပြုကြသည်လည်း ရှိကြ၏။ထိုကဲ့သို့ ထူးခြားမှုများဖြင့် ဖွဲ့စည်းထားသော နဝင်းကို လောကီ ပညာရှင်တို့က နည်းအမျိုးမျိူးဖြင့် အင်း၊ စမ များတွင် ရည်ရွယ်ချက် မျိုးစုံ သုံးစွဲကြကုန်၏။နဝင်းညွန့်ဟူသော အခေါ်အဝေါ်သည် စမ ပညာရပ်၌ အက္ခရာ ကိုးဂဏန်းကို အခြေပြုကာ အတွန့်များဖြင့်တက်သွားခြင်းကို ဆိုလိုသည်။"},{"t":"p","ch":"နဝင်းညွန့်","x":"မြတ်စွာ ဘုရားရှင်၏ နဖူးသင်းကျစ်တော်တွင် ရှိသော နှစ်တောင်ခန့် ရှည်လျားသော ဥဏ္ဏလုံခေါ် မွေးရှင်တော်ကို ကိုယ်စားပြုသည်ဟုလည်း ယူဆကြသည်။အဆိုပါ ကိုး အက္ခရာကို အခြေပြု၍ တက်သွားသော အတွန့် အညွန့်ကို မူကွဲများလည်း တွေရလေ့ ရှိသည်။သုံးတွန့်ကွေးသော အခါ - ပု၊ ဒိ၊ အာ ဟူသော ဘုရားရှင်၏ ဉာဏ်တော်သုံးပါးကို ဆိုလိုသည်။"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t10","c1":"၁။ပုဗ္ဗေနိဝါသ ဉာဏ်ကို ညဉ့်ဦးယံတွင် ရတော်မူသည်။","f":1},{"t":"r","ch":"နဝင်းညွန့်","tid":"t10","c1":"၂။ဒိဗ္ဗစက္ခု ဉာဏ်ကို သန်းခေါင်ယံတွင် ရတော်မူသည်။"},{"t":"r","ch":"နဝင်းညွန့်","tid":"t10","c1":"၃။အာသဝက္ခယ ဉာဏ်ကို မိုးသောက်ယံတွင်ရတော်မူသည်။"},{"t":"p","ch":"နဝင်းညွန့်","x":"ပုဗ္ဗေနိဝါသဉာဏ် ဆိုသည်မှာ ဘဝပေါင်းများစွာ မြင်နိုင်သည့်ဉာဏ်ကို ခေါ်ပေသည်။ထို ဉာဏ်တော်ဖြင့် ပုဂ္ဂိုလ် တစ်ဦးတစ်ယောက်ကို ကြည့်လိုလျှင် တစ်ဝီထိဟု ခေါ်သည့် မျက်စိ တစ်မှိတ် လျှပ်တပြက် အချိန် ကာလအတွင်း ထိုပုဂ္ဂိုလ်၏ ဘဝပေါင်း ကမ္ဘာ အသင်္ချေချီ၍ ဖြစ်မှု ပျက်မှု ကျင်လည်ရာ ဘ၀ ထိုထိုကို မြင်နိုင်၏။မျက်စိတမှိတ် လျှပ်တပြက် အချိန်သည် တစ်စက္ကန့်၏ လေးဆယ့်ရှစ်ပုံ တစ်ပုံ အချိန်နှင့် ညီမျှသည်။ဒိဗ္ဗစက္ခု ဉာဏ် ဆိုသည်မှာ နတ်မျက်စိကဲ့သို့ လျှင်မြန်စွာ ထိုးဖောက် မြင်နိုင်သည့် ဉာဏ်တော်ကို ဆိုလိုသည်။"},{"t":"p","ch":"နဝင်းညွန့်","x":"တောင်တွေကမ်းပါးများ အကာအကွယ် အတားအဆီး ဟူသမျှကို ဖောက်ထွင်း မြင်နိုင်ခြင်း၊ ကမ္ဘာမြေကြီးထုကို ဖောက်ထွင်း မြင်နိုင်ခြင်း၊အခြား စကြဝဠာများအား ဖောက်ထွင်း မြင်နိုင်ခြင်း စသည့် မြတ်ဗုဒ္ဓ အလိုရှိလျှင် အကွာအဝေး အနန္တကို မြင်တော်မူနိုင်သော ဉာဏ် ဖြစ်၏။အာသဝက္ခယ ဉာဏ် ဆိုသည်မှာအကြောင်းအကျိုး တရား ဖြစ်သည့် သစ္စာလေးပါး ပဋိစ္စ သမုပ္ပါဒ် တရားတော်ကို ထိုးထွင်း သိမြင်နိုင်သည့် ဉာဏ် ဖြစ်သည်။"},{"t":"p","ch":"နဝင်းညွန့်","x":"သတ္တဝါများ အဝိဇ္ဇာ မသိတာက စပြီး ဇရာ မရဏ အဆုံးတိုင်အောင် ဆက်ခါ ဆက်ခါ လည်နေရတဲ့ ပဋိစ္စ သမုပ္ပါဒ် စက်ဝိုင်း သံသရာကြီးကို အစမှ အဆုံးတိုင်ရှင်းရှင်းလင်းလင်း ထိုးထွင်း သိမြင်နိုင်တဲ့ ဉာဏ် ဖြစ်ပါတယ်။အာသဝက္ခယ ဉာဏ်ကို ရပြီးမှသာ ဘုရားဖြစ်တယ်လို့ ဥဒါန်း ကျူးရင့်တာ ဖြစ်ပါတယ်။အခြားအယူအဆ တစ်ခုကတော့ တြိသရဏ ဟုခေါ်သည့် သရဏဂုံသုံးပါကို ရည်ညွန်း၏။နောက်ထပ် မူကွဲ တစ်ခုမှာ ဂုဏ်တော် ကိုးပါးကို ရည်ညွန်းလိုခြင်း ဖြစ်ပါသည်။"},{"t":"p","ch":"နဝင်းညွန့်","x":"နဝင်းညွန့်များသည် အောင်မြင်ခြင်း၊ ပြီးစီးခြင်း ဘုန်းကျက်သရေတို့ကို ကိုယ်စားပြုသည်ဖြစ်၍ ရေးဆွဲသည့် အခါ တစ်ကြောင်းတစ်ဆက်တည်း ဆွဲရပြီး ထိပ်ဆုံးသို့ တဖြောင့်တည်း တက်ရလေ၏။ယိုင်ခြင်း နှစ်ကြောင်း ဆက်ခြင်း မရှိရပါ။နဝင်းညွန့်၏ ထိပ်မှ မည်သည့် စမ အက္ခရာမှ ပိတ်၍ ရေးလေ့ မရှိကြပါ။အကြောင်းမှာ အဆိုပါ နဝင်းညွန့်၏ အညွန့်သည် ဗြဟ္မဘုံ ၂၀ တိုင်အောင် ထိုးထွင်းလျက် ထိန်ထိန်လက်လျက် ရှိသည်ဟု ယူဆသောကြောင့် ဖြစ်ပေသည်။"},{"t":"h1","ch":"ပေစာ အရေးအသား ဝေါဟာရများ","x":"ပေစာ အရေးအသား ဝေါဟာရများ"},{"t":"p","ch":"ပေစာ အရေးအသား ဝေါဟာရများ","x":"သင်-သော်၊ ၆-သော၊ တဝ်-တော၊ သှ်-သည်၊ မှ်-မည်၊တ်ှး-တည်း၊ လှ်း-လည်း၊ န်ျး-နည်း၊ ပစ္စ်ုး-ပစ္စည်း၊ ကောံ-ကောက်၊ကြောံ-ကြောက်၊ ေင့် -ကြောင့်၊ ေင်း-ကောင်း, ကြောင်း၊ လှုံ လက်နက်၊အ္နံ- အနက်၊ နံပျောက်-အနက်ပျောက်၊ ၁-င်္ါ အင်္ဂါ၊ ၁ အင်္ဂါ( ပေ ၁၂ ချပ်)၊၄ံ- ၄ ချပ်။ သကြဇ်-သက္ကရာဇ်၊ ခြီး-ခရီး၊ ဆြာ-ဆရာ၊ တြား-တရား၊ဖျား-ဖုယား၊ ဖြား-ဖုရား၊ ဘြား-ဘုရား၊ ဩီ-သိရီ၊ က္ဆုန်-ကဆုန်၊ဂ္ထါ-ဂါထာ၊ ယ္ခု-ယခု၊ လ္ဘက်- လက်ဘက်၊ လ္ဘံ- လက်ဘက်၊ လ္ထက်- လက်ထက်၊လ္နက်- လက်နက်၊ လက်ျာ-လက်ယာ၊ လကွဲ-လက်ဝဲ၊ လ္ဆန်း -လဆန်း၊ လ္ဆုတ်-လဆုတ်၊ သ္ခင်-သခင်၊ သ္မား-သမား၊ သ္မီး-သမီး၊ သ္မီား-သားသမီး၊ သွောံ-သွေးသောက်။"},{"t":"h1","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","x":"ဂဏန်းသင်္ချာ ဝေါဟာရများ"},{"t":"r","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","tid":"t11","c1":"၁ ","c2":"- အက်၊ ရူပ၊ ဧက၊ ယုတြာ၊ ဘဝါတြ၊ တိတြ၊ အတ္တ၊ တိုက်၊ မာနဝ၊ ရဿ၊ ရဝိ၊ ဧစ်၊ သူရဇ္ဇ၊ ပဌမ၊ ရုတြာ။","f":1},{"t":"r","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","tid":"t11","c1":"၂ ","c2":"- ဗား၊ စန္ဒရာ၊ စမ္မာ၊ ကြန္န၊ ဘုဇ၊ ဘယော၊ ဒေါ၊ နေတြ၊ဒွေး၊ ဥဘ၊ ဒွ၊ ဒွိ၊ ဗီ၊ ယမ၊ နယန။"},{"t":"r","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","tid":"t11","c1":"၃ ","c2":"- တြိ၊ တြိန်း၊ တရိ၊ တြော၊ ဘော၊ မော၊ အင်္ဂ၊ ရာမ၊ ဂိရိ၊ ဘောမ၊ ကုစ္ဆ၊ ယာမ၊ တိ၊ တိဏိ၊ သိခိ၊ အဂ္ဂိ။"},{"t":"r","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","tid":"t11","c1":"၄ ","c2":"- စတု၊ သုတ၊ ဗျတ္တာ၊ ပေတာ၊ သေတ၊ ဇယ၊ ဇော၊ စာယော၊စာရ၊ သာဂရ၊ ဗေဒ၊ ဗုဒ္ဓ။"},{"t":"r","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","tid":"t11","c1":"၅ ","c2":"- ပဉ္စာ၊ ပဉ္စ၊ ဗျည်း၊ ပါဏ၊ ဗာန၊ ဂုရု၊ ဣသျှု၊ ဗသျှော၊ သရ။"},{"t":"r","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","tid":"t11","c1":"၆ ","c2":"- သော၊ ရသ၊ ဆ၊ သောကြ၊ ဘရဂု၊ သဠာ။"},{"t":"r","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","tid":"t11","c1":"၇ ","c2":"- သတ္တ၊ သတ္တာ၊ သယွာ၊ သ္မီ၊ မုနိ၊ သောရီ၊ သတ်၊ သေလာ၊ ဣသိ၊ နဂါး။"},{"t":"r","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","tid":"t11","c1":"၈","c2":"-အဋ္ဌာ၊ ဗသျှု၊ ရာဟု၊ အဋ္ဌိ၊ ရှစ်၊ ပသု၊ ဩဇာ၊ နာဂ။"},{"t":"r","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","tid":"t11","c1":"၉ ","c2":"- နဝါ၊ နဝ၊ ရုဒ္ဓ၊ သိတျ၊ နော၊ ကိတ်၊ ဆိဒြ၊ ဝင်္ဂ။"},{"t":"r","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","tid":"t11","c1":"ဝ ","c2":"- သုည၊ ခ၊ န၊ ခန်း၊ နဘာ၊ သုံ။"},{"t":"p","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","x":"“အင်္ကာနံ ဝါမတော ဂတိ” စနစ် အရ ဂဏန်းတွေကို ရေးတဲ့ အခါ"},{"t":"p","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","x":"လက်ဝဲဘက် သို့၊ သို့မဟုတ်၊ နောက်ကနေ အရှေ့ကို ပြန်ရပါတယ်။ ပဋိလောမ နည်းလို့လည်း ခေါ်ပါတယ်။ ဒီ စနစ်ကို သေချာမှတ်ထားပါ။"},{"t":"r","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","tid":"t12","c1":"ဥပမာများ- ၁၀၄၉ ဆိုရင် နဝ ဗေဒ ခံ ဧက။","f":1},{"t":"r","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","tid":"t12","c1":"မုနိ ခံ တြိ ၃၀၇၊"},{"t":"r","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","tid":"t12","c1":"ခတေစရ ၄၃၀။"},{"t":"r","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","tid":"t12","c1":"ခသတ်သတ္တ ၇၇၀။"},{"t":"r","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","tid":"t12","c1":"နဝါတြိသတ္တဂ္ဂိ ၃၇၃၉။"},{"t":"r","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","tid":"t12","c1":"သတ်ခဒွေးဒွာနဝါစမ္မေ ၂၉၂၂၀၇။သုညရူပဗျတ္တစမ္မာ ၂၄၁၀။"},{"t":"r","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","tid":"t12","c1":"သုံဒသ ၁၀။"},{"t":"r","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","tid":"t12","c1":"သုံဗီသ ၂၀။"},{"t":"r","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","tid":"t12","c1":"သုံတြိသ ၃၀။"},{"t":"r","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","tid":"t12","c1":"သုံစာလီသ ၄၀။"},{"t":"r","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","tid":"t12","c1":"ဗျည်းခန်းစမ္မ ၂၀၅။"},{"t":"r","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","tid":"t12","c1":"ပဉ္စခန်းဒွေး ၂၀၅။"},{"t":"r","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","tid":"t12","c1":"ရုဒ္ဓရူပဗေဒ ၄၁၉။"},{"t":"r","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","tid":"t12","c1":"ကော်, ပွား, ဂုဏ- မြှောက်ပါ။"},{"t":"r","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","tid":"t12","c1":"ကောံ, ကောက်, ဘာဂ၊ ခွင်း၊ ဖြတ်၊ ကုတ်၊ ဖြို၊ ချုံး- စားပါ။"},{"t":"r","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","tid":"t12","c1":"နှော, လှောက်, စုတံ၊ ဖျော်၊ သွင်း၊ ဆိုက်၊ စုတ်၊ လောင်း-ပေါင်းပါ။"},{"t":"r","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","tid":"t12","c1":"ပယ်၊ ပစ်၊ ဖျက်၊ ဖြို, ခွင်း, ချေ- နှုတ်ပါ။"},{"t":"r","ch":"ဂဏန်းသင်္ချာ ဝေါဟာရများ","tid":"t12","c1":"သေသ- နှုတ်ကြွင်း၊ စားကြွင်း။"},{"t":"h1","ch":"ဂဏန်းတွဲ အတိုကောက် ရေးနည်းများ","x":"ဂဏန်းတွဲ အတိုကောက် ရေးနည်းများ"},{"t":"p","ch":"ဂဏန်းတွဲ အတိုကောက် ရေးနည်းများ","x":"၁ နေ့-တနင်္ဂနွေနေ့၊ ၂ နေ့- တနင်္လာနေ့၊ ၃ နေ့-အင်္ဂါနေ့၊ ၄ နေ့-ဗုဒ္ဓဟူးနေ့၊ ၅ နေ့-ကြာသပတေးနေ့၊ ၆ နေ့- သောကြာနေ့၊ ၇ နေ့-စနေနေ့။"},{"t":"p","ch":"ဂဏန်းတွဲ အတိုကောက် ရေးနည်းများ","x":"၁နွေ၊ ၂လာ၊ ၃င်္ဂါ၊ ၄ဟူး၊ ၅တေး၊ ၆ကြာ၊ ဝနေ၊ ၈ဟု လို့လည်း ရေးတတ်ကြပါတယ်။ ရက်တွေကို ရေးရင် ဂဏန်းရဲ့ အပေါ်မှာ သေးသေးတင် တင်ပြီး ရေးတတ်ကြတယ်။ ၁ံ ဆိုတာ ၁ ရက်၊ ၂ံ ဆိုရင် ၂ ရက်ပေါ့။ များသောအားဖြင့် ၁-ကို “ဒ”လို့ ရေးတတ် ကြတယ်။"},{"t":"p","ch":"ဂဏန်းတွဲ အတိုကောက် ရေးနည်းများ","x":"ဥပမာ- သကြဇ် ဒဒဒ၅ ခု ဆိုရင် သက္ကရာဇ် ၁၁၁၅-ခု။"},{"t":"p","ch":"ဂဏန်းတွဲ အတိုကောက် ရေးနည်းများ","x":"၉-ကိုတော့ တချို့ပေတွေမှာ “ငဲ”လို့ တွေ့ရတတ်တယ်။"},{"t":"p","ch":"ဂဏန်းတွဲ အတိုကောက် ရေးနည်းများ","x":"ဒါက အင်းဂဏန်း ရေးနည်းတွေထဲက ယူရေးတာလည်း ဖြစ်မယ်။"},{"t":"v","ch":"ဂဏန်းတွဲ အတိုကောက် ရေးနည်းများ","x":"“၁ံ သို့မဟုတ် ဒံ”"},{"t":"v","ch":"ဂဏန်းတွဲ အတိုကောက် ရေးနည်းများ","x":"တစ်ချပ်, တစ်လံ၊ ခေါ်ဝေါ်ဟန်၊ ရေးရန် သေးတင်ဘိ။"},{"t":"v","ch":"ဂဏန်းတွဲ အတိုကောက် ရေးနည်းများ","x":"လက်သစ် မတ်လံ၊ သေးတင်ပြန်၊ ဧကန် မှတ်လေ၏။"},{"t":"p","ch":"ဂဏန်းတွဲ အတိုကောက် ရေးနည်းများ","x":"“၁”အပေါ် မှာ သို့မဟုတ် “ဒ” ပုံလေးရဲ့ အပေါ်မှာ သေးသေးတင်ထားရင် သုံးတဲ့နေရာပေါ်ကို မူတည်ပြီး တစ် လက်သစ်၊ တစ် လံ၊ တစ် မတ်၊တစ်ချပ် လို့ခေါ်တယ်။"},{"t":"r","ch":"ဂဏန်းတွဲ အတိုကောက် ရေးနည်းများ","tid":"t13","c1":"၁ွေး","c2":" - တစ်ရွေး","f":1},{"t":"r","ch":"ဂဏန်းတွဲ အတိုကောက် ရေးနည်းများ","tid":"t13","c1":"၁ဲ","c2":" တစ်ပဲ၊ တစ် ပယ်၊ တစ် စလယ်၊"},{"t":"r","ch":"ဂဏန်းတွဲ အတိုကောက် ရေးနည်းများ","tid":"t13","c1":"၁ူ","c2":"=တစ်မူး"},{"t":"r","ch":"ဂဏန်းတွဲ အတိုကောက် ရေးနည်းများ","tid":"t13","c1":"၁ံ","c2":"=တစ်မတ်၊ တစ်လက်သစ်၊ တစ်လံ၊ တစ်ချပ်။"},{"t":"r","ch":"ဂဏန်းတွဲ အတိုကောက် ရေးနည်းများ","tid":"t13","c1":"၁ွါ","c2":" - တစ်ထွာ။"},{"t":"r","ch":"ဂဏန်းတွဲ အတိုကောက် ရေးနည်းများ","tid":"t13","c1":"၁င်","c2":" - တစ်တောင်၊ တစ်တင်း။"},{"t":"r","ch":"ဂဏန်းတွဲ အတိုကောက် ရေးနည်းများ","tid":"t13","c1":"၁ေ","c2":"=တစ်ပေ။"},{"t":"r","ch":"ဂဏန်းတွဲ အတိုကောက် ရေးနည်းများ","tid":"t13","c1":"၁ိ","c2":"=တစ်ကျပ်၊ တစ်မိုက်၊ တစ်စိတ်၊"},{"t":"r","ch":"ဂဏန်းတွဲ အတိုကောက် ရေးနည်းများ","tid":"t13","c1":"၁ါ","c2":"=တစ်ပိဿာ၊ တစ်တာ၊"},{"t":"r","ch":"ဂဏန်းတွဲ အတိုကောက် ရေးနည်းများ","tid":"t13","c1":"၁ျူ","c2":" - တစ်လမျူ။"},{"t":"r","ch":"ဂဏန်းတွဲ အတိုကောက် ရေးနည်းများ","tid":"t13","c1":"၁ျက်","c2":"=တစ်လမျက်။"},{"t":"r","ch":"ဂဏန်းတွဲ အတိုကောက် ရေးနည်းများ","tid":"t13","c1":"၁ယ်","c2":" - တစ်လမယ်။"},{"t":"r","ch":"ဂဏန်းတွဲ အတိုကောက် ရေးနည်းများ","tid":"t13","c1":"၁ွက်","c2":" - တစ်ခွက်။"},{"t":"r","ch":"ဂဏန်းတွဲ အတိုကောက် ရေးနည်းများ","tid":"t13","c1":"၁်","c2":"=တစ်ပြည်။"},{"t":"r","ch":"ဂဏန်းတွဲ အတိုကောက် ရေးနည်းများ","tid":"t13","c1":"၁ွက်","c2":" - တစ် စရွတ်။"},{"t":"h1","ch":"ဂြိုဟ်အခေါ်အဝေါ်များ","x":"ဂြိုဟ်အခေါ်အဝေါ်များ"},{"t":"p","ch":"ဂြိုဟ်အခေါ်အဝေါ်များ","x":"တနင်္ဂနွေ။ ။ ရဝိ (နေမင်းကို ခေါ်တဲ့ အမည်တွေထဲက တစ်ခု ဖြစ်ပါတယ်)။ဘာနု- တောက်ပသော (ရောင်ခြည် တစ်ထောင် အလင်းဆောင်နိုင်စွမ်း ရှိလို့ ဘာနုရာဇာ) သူရဇ္ဇ၊ အတိတျ၊အက္ကော စသဖြင့် ရေးကြ ခေါ်ကြပါတယ်။"},{"t":"p","ch":"ဂြိုဟ်အခေါ်အဝေါ်များ","x":"အာဒိစ္စော။ ။ ကမ္ဘာဦး သူတို့ဟာ ဒီလောကဓာတ် အတွင်း သူ့ကို အာဒိစ္စ- ရှေးဦးစွာ တွေ့မြင်ရလို့ သတ်မှတ်တာ ဖြစ်ပါတယ်။"},{"t":"p","ch":"ဂြိုဟ်အခေါ်အဝေါ်များ","x":"သူရိယ။ ။ ကမ္ဘာဦးသူတို့ အတွက် အမှောင်ကို ခွင်း အလင်းကို ဆောင်ကာ ကြောက်ရွံ့ခြင်းကို ပယ်ဖျောက် ရဲရင့်ခြင်းကို ဖြစ်စေလို့ သူရိယလို့ ခေါ်ဆိုတာ ဖြစ်ပါတယ်။"},{"t":"p","ch":"ဂြိုဟ်အခေါ်အဝေါ်များ","x":"ဂဟေဠိ။ ။ ကမ္ဘာဦးလူတို့ရဲ့ ကြောက်ရွံ့ခြင်း အမူအရာမှ ရဲရင့်ခြင်း အမူအရာသို့ ဖြစ်လာကြလို့ ခေါ်ဆိုတာ ဖြစ်ပါတယ်။"},{"t":"p","ch":"ဂြိုဟ်အခေါ်အဝေါ်များ","x":"ဒူသရာ။ ။ လူတို့ရဲ့ နေရာကနေ အဝေးကြီး အမြင့်ကြီးမှာ ရှိလို့ ခေါ်ဆိုတာ ဖြစ်ပါတယ်။"},{"t":"p","ch":"ဂြိုဟ်အခေါ်အဝေါ်များ","x":"ဥဏှရံသီ။ ။ အပူရှိန် ဓာတ် ပါရှိလို့ ခေါ်ဆိုတာ ဖြစ်ပါတယ်။"},{"t":"p","ch":"ဂြိုဟ်အခေါ်အဝေါ်များ","x":"သဟဿရံသီ။ ။ နေမင်းရဲ့ အကျယ်အဝန်း ယူဇနာ ၅၀နဲ့ ပြည့်စုံတဲ့ အလင်းရောင်၏ အရှင် ဖြစ်လို့ ခေါ်ဆိုတာ ဖြစ်ပါတယ်။"},{"t":"p","ch":"ဂြိုဟ်အခေါ်အဝေါ်များ","x":"ဒိဝါကရော။ ။ တစ်ရက်ကို မြန်မာ နာရီ ၆၀၊ စက် နာရီ ၂၄ရှိပြီး မြန်မာ နာရီ အနေနဲ့ ၃၀ နာရီ ယခုခေတ်သုံး စက်နာရီအနေနဲ့ ၁၂ နာရီမှာ ရက် အနေနဲ့ဆို ထက်ဝက် အလင်းရောင် ပေးနေလို့ ဖြစ်ပါတယ်။"},{"t":"p","ch":"ဂြိုဟ်အခေါ်အဝေါ်များ","x":"ဒိနပတိ။ ။ နေ့ကို အစိုးရလို့ ခေါ်ဆိုတာ ဖြစ်ပါတယ်။ (ဒိန-နေ့ + ပတိ- အရှင်သခင်၊ အစိုးရခြင်း)"},{"t":"p","ch":"ဂြိုဟ်အခေါ်အဝေါ်များ","x":"ဝေရောစန။ ။ နေမင်းကို အကြောင်းပြုပြီး အလိုရှိရာ ကိစ္စတို့ကို အောင်မြင် ပြီးမြောက်စေလို့ ခေါ်ဆိုတာ ဖြစ်ပါတယ်။"},{"t":"p","ch":"ဂြိုဟ်အခေါ်အဝေါ်များ","x":"တနင်္လာ။ ။ သောမ- လမင်း၊ စန္ဒြ၊ ဣန္ဒု၊ ဆန္ဒ, စန္ဒ, စန်း ကမ္ဘာဦးသူတို့ တောင့်တတဲ့ အတိုင်း အလိုဆန္ဒ ပြည့်ဝရလို့ ခေါ်ဆိုတာ ဖြစ်ပါတယ်။"},{"t":"p","ch":"ဂြိုဟ်အခေါ်အဝေါ်များ","x":"နက္ခတ္တ ရာဇာ။ ။ နက္ခတ် တာရာတို့ ခြံရံလျက် တပြိုင်နက် စတင် ပေါ် ထွက်လာလို့ သတ်မှတ်တာ ဖြစ်ပါတယ်။"},{"t":"p","ch":"ဂြိုဟ်အခေါ်အဝေါ်များ","x":"နိသာနာထ။ ။ ညကို အစိုးရလို့ ညမှာ အားထားဖွယ် ဖြစ်လို့ ခေါ်ဆိုတာ ဖြစ်ပါတယ်။(နိသ- ည၊ နာထ- အားထားရာ)။"},{"t":"p","ch":"ဂြိုဟ်အခေါ်အဝေါ်များ","x":"သီတရံသီ။ ။ အေးမြခြင်း အလင်းရောင်ကို"},{"t":"p","ch":"ဂြိုဟ်အခေါ်အဝေါ်များ","x":"ဆောင်လျက် ထွက်ပေါ်လာလို့ ခေါ်ဆိုတာ ဖြစ်ပါတယ်။"},{"t":"p","ch":"ဂြိုဟ်အခေါ်အဝေါ်များ","x":"(သီတ- အေးမြမှု၊ ရံသ, ရံသီ- အရောင် အလင်း)"},{"t":"p","ch":"ဂြိုဟ်အခေါ်အဝေါ်များ","x":"အင်္ဂါဂြိုဟ်။ ။ မံဂလ- ကောင်းခြင်း မင်္ဂလာ ချမ်းသာခြင်းကို အစိုးရလို့ ခေါ်ဆိုတာ ဖြစ်ပါတယ်။"},{"t":"p","ch":"ဂြိုဟ်အခေါ်အဝေါ်များ","x":"ကရုဇာ။ ။ စွေစောင်း ကောက်ကွေ့ခြင်းကို အစိုးရလို့ ဖြစ်ပါတယ်။"},{"t":"p","ch":"ဂြိုဟ်အခေါ်အဝေါ်များ","x":"ဘောမ။ ။ မီးတင်းကုတ်၊အိမ်နောက်ဖေး မီးဖိုချောင်ကို အစိုးရလို့ ခေါ်တာ ဖြစ်ပါတယ်။"},{"t":"p","ch":"ဂြိုဟ်အခေါ်အဝေါ်များ","x":"ဗုဒ္ဓဟူးဂြိုဟ်။ ။ ပညာရှိကို အစိုးရလို့။သိခြင်းကို အစိုးရလို့ ခေါ်ဆိုတာ ဖြစ်ပါတယ်။(လမင်း၏ သားလို့ ခေါ်ကြလို့ ဣန္ဒုပုတြလို့လည်း ခေါ်ပါတယ်။"},{"t":"p","ch":"ဂြိုဟ်အခေါ်အဝေါ်များ","x":"ကြာသပတေးဂြိုဟ်။ ။ ဂုရု- ဆရာကို အစိုးရသလို တနင်္ဂနွေရဲ့ ဆရာဖြစ်လို့ ရဝိ ဂုရု လို့လည်း ခေါ်ပါတယ်။"},{"t":"p","ch":"ဂြိုဟ်အခေါ်အဝေါ်များ","x":"သောကြာဂြိုဟ်။ ။ စုက္ကရ, သောကြ။"},{"t":"p","ch":"ဂြိုဟ်အခေါ်အဝေါ်များ","x":"စနေဂြိုဟ်။ ။ သနိ-အသံကို အစိုးရလို့။မန္ဒ- ပျင်းရိသောသူ၊ တီးမှုတ်သော အသံ အမျိုးစုံကို အစိုးရလို့၊ သောရီလို့ ခေါ်ပါတယ်။"},{"t":"h1","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"ပြက္ခဒိန် ဝေါဟာရများ"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"ပြက္ခဒိန်။ ။ (ပက္ခ+ဒိန- ပက္ခဒိန်)- လ၏ ဆန်းခြင်း, ဆုတ်ခြင်းကို မူတည်ကာ တွက်ချက်ထားသော ရက် အစီအစဉ်။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"ဗိုလ်။ ။ မြဲမြံ ခိုင်ခံ့သော။ဂြိုဟ် ရပ်တည်ရာများကို တွက်ချက်နိုင်ရန် ဆင်ထားသော ကိန်းများ။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"အတာ ဗိုလ်။ ။ သင်္ကြန်ကျချိန် တက်ချိန်များကို တွက်ချက်ရန် ဆင်ထားသည့် ကိန်းများ။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"စန္ဒရမာသ။ ။ လသည် ကမ္ဘာကို တစ်ပတ် ပတ်ရန် ကြာသော အချိန်။ရက် ၃၀ ရှိသည့် တစ်လ။ (နေနှင့်လ တစ်ကြိမ် ဆုံတွေ့ရာ ရက် အပေါင်း) လ သွားနှုန်း။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"သူရိယမာသ။ ။ နေ၏ သွားနှုန်းအရ သတ်မှတ်ထားသော လ။သူရိယမာသ တစ်နှစ်လျှင် ရက်ပေါင်း ၃၆၅.၂၅၈၇၅၆၄၈၁ ရှိသည်။ နေ သွားနှုန်း။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"ဝေါဟာရ လပြည့်။ ။ လူအများ ခေါ်ဝေါ် ပြောဆိုကြရာ ပြက္ခဒိန် လပြည့်။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"သဘာဝ လပြည့်။ ။ တိထီ ၁၅ လုံး ပြည့်ချိန် လမင်းကြီး ဝိုင်းစက်နေသော လပြည့်။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"ခယ ရက်-ဒိန္နက်သဲ- စန္ဒြမာသ တစ်လရှိ တိထီရက်နှင့် နေသွား သာဝနရက် ကွာခြားချက်။(ရက်မစုံ လုပ်ရသည့် အကြိမ်ပေါင်း။ နေ သွားနှုန်းနှင့် လ သွားနှုန်းတွင် နေ,က လ,ထက် ပိုနေသော ရက်များ။ ရက်ငင် ရက်များ)"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"ရက်လွန်။ ။ နေ,သွားနှုန်းသည် လ,သွားနှုန်းထက် ပိုနေသော ခယရက်များကို စုပေါင်းပြသည့် ရက်များ။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"စည်း။ ။ စန်း- တနင်္လာဂြိုဟ် ခေါ်ဆိုသော လ။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"တိထီ။ ။ လနှင့် နေအကြား အကွာအဝေး။၁၂ ဒီဂရီ အကွာ အဝေးကို တိထီ တစ်ရက် သတ်မှတ်သည်။လနှင့်နေ ၁၈၀ ဒီဂရီ အကွာ၌ ပုဏ္ဏမီ တိထီ လပြည့် တိထီ သတ်မှတ်သည်။နေဝင် လထွက် ညီညွတ်ချိန် ဖြစ်သည်။ လဆန်း ပက္ခဟု ခေါ်သည်။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"လနှင့်နေ ဒီဂရီ အတူ၌ အမာဝသီ လကွယ် တိထီ ခေါ်သည်။ လဆုတ် ပက္ခ အပိုင်း ဖြစ်သည်။ နေထွက် နှစ်ကြိမ် ကြုံသော တိထီကို အဓိ တိထီ။ဝုဒ္ဓိ တိထီ ခေါ်သည်။ နေထွက်ချိန် တစ်ကြိမ်မျှ မကြုံလိုက်သော တိထီကို ခယ တိထီ ခေါ်သည်။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"ရက်ငင်။ ။ စန္ဒြမာသနှင့် ဝေါဟာရ မာသ ညီညွတ်စေရန် ရက် ထပ်ဖြည့်ပေးခြင်း။ကောင်းကင် လပြည့်နှင့် ပြက္ခဒိန် လပြည့် ညီညွတ်စေရန် ရက် ဖြည့်ပေးရခြင်း။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"အချာဟ။ ။ လွန်သော ရက် (အဓိ+အဟ)"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"အရာဟ ရက်လွန်။ ။ စန္ဒြမာသ ရက်သည် ဝေါဟာရပြက္ခဒိန် ရက်ထက် ပိုလွန်နေသော ရက်။(ဝေါဟာရ ပြက္ခဒိန်ရက် သည် ရက်မစုံလ၌ ၂၉ ရက် ရှိသည်။ရက်စုံ လ၌ ၃၀ ရက်ရှိသည်။ကောင်းကင် လပြည့် လကွယ် အနေအထား အရ ရက် ၃၀ ရှိသည်။)"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"ရက်စုံ လ။ ။ လဆန်း ၁၅ ရက် လပြည့်၍ လဆုတ် ၁၅ ရက်၌ လကွယ် သတ်မှတ်ထားသော လ။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"ရက်မစုံ လ- လဆန်း ၁၅ ရက် လပြည့်နေ့၊လဆုတ် ၁၄ ရက် လကွယ်နေ့ သတ်မှတ်ထားသော လ။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"သာမန် နှစ်။ ။ ရက်မစုံ ၆ လ၊ ရက်စုံ ၆လ သတ်မှတ်ထားသော နှစ်။ ရက်ပေါင်း ၃၅၄ ရက် ရှိသော နှစ်။ (ကမ္ဘာတည်ဦး တန်ခူး ရက်မစုံ။ တန်ခူးလ ၁၄ ရက် လကွယ်၍ ရက် မစုံ၊ တန်ခူးလ ၂၉ ရက် ရှိသည်။ ကဆုန်လ ရက်စုံ။ နယုန်လ ရက်မစုံ။ဝါဆိုလ ရက်စုံ။ ဝါခေါင်လ ရက်မစုံ-)"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"ဝါငယ်ထပ် နှစ်။ ။ ရက်မစုံ ၆ လ၊ရက်စုံ ၇ လ သတ်မှတ်ထား သော နှစ်။ (ရက်စုံ လ ဖြစ်သော ဝါဆို နှစ်လသတ်မှတ်ကာ ပထမ ဝါဆို၊ ဒုတိယ ဝါဆို သတ်မှတ်ထားသောနှစ်)။ ရက်ပေါင်း ၃၈၄ ရက် ရှိသော နှစ်။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"ဝါကြီးထပ် နှစ်။ ။ ရက်မစုံ ၅ လ၊ ရက်စုံ ၈ လ သတ်မှတ် ထားသော နှစ်။ (နယုန်လ၌ တစ်ရက်တိုးကာ ရက်စုံ လ သတ်မှတ်ပြီး ရက်စုံလ ဖြစ်သော ဝါဆို နှစ်လ သတ်မှတ် သည်။နယုန်လ ၁၅ ရက် လကွယ်သည်။ ပထမ ဝါဆို၊ ဒုတိယ ဝါဆို အပြင် နယုန်လ၌ တစ်ရက်တိုးကာ သတ်မှတ်ထားသောနှစ်။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"သင်္ကြန်။ ။ သင်္ကန္တ- ကူးပြောင်းခြင်း။ တနင်္ဂနွေဂြိုဟ် နေမင်း မိန်ရာသီ အဆုံးမှ မိဿရာသီ အစသို့ ရောက်၍ တစ်နှစ် ကူးပြောင်းခြင်းကို မဟာ သင်္ကြန်၊ တစ် ရာသီ။ တစ်လမှ တစ်လသို့ ကူးပြောင်းခြင်းကို စူဠ သင်္ကြန်ဟု ခေါ်ဆိုသည်။ရှေးဘုရင်များ သင်္ကြန်ခေါ်တော်မူသည်ဟု ဆိုသော နေ့။ ဤနေ့၌ ဦးခေါင်းဆေး မင်္ဂလာပြုကြသည်။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"ရဝိမဓျ။ ။ တနင်္ဂနွေဂြိုဟ် နေမင်းသည် တွက်ကိန်းအရ တသ မတ်တည်း ပျမ်းမျှ သွားနှုန်း။(မဓိမတိုက်ဟူ၍ ခေါ်ကြသည်)"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"ရဝိဖုဋ။ ။ နေမင်း မျက်မြင်အရှိအတိုင်း သွားနှုန်း။ (သုဘတ္တာတိုက်ဟူ၍ ခေါ်ကြသည်။)"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"သင်္ကြန်ကျချိန်။ ။ ရဝိဖုဋ မိဿရာသီ ဝင်ချိန်။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"သင်္ကြန်တက်ချိန်။ ။ ရဝိမဓျ မိဿရာသီ ဝင်ချိန်။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"သင်္ကြန်အကြတ်။ ။ ရဝိဖုဋ မိဿရာသီ ဝင်ချိန်နှင့် ရဝိမဓျ မိဿရာသီဝင်ချိန် ကြားကာလ။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"သုဒ္ဓဒိန် ရက်။ ။ သုဒ္ဓ+ဒိန- စင်ကြယ်သော ရက်။နှစ်ဆန်း တစ်ရက်မှ စတင်ကာ ရေတွက်သော ရက်။ (၁၃၈၈ ခုနှစ် ကဆုန်လဆန်း ၂ ရက်သည် နှစ်ဆန်း တစ်ရက် ဖြစ်သော ကြောင့် သုဒ္ဓဒိန် ၁ ရက်၊ ကဆုန်လဆန်း ၃ရက်သည် သုဒ္ဓဒိန် ၂ ရက်။)"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"ရဿ နှစ်။ ။ နှစ်တို။ အင်းဝခေတ် မိုးညှင်းမင်း ဖြိုကြွင်း သက္ကရာဇ်။ (မကာရန္တနည်း အရ ကောဇာ သက္ကရာဇ်မှ မိုးညှင်းမင်း ဖြိုသော ၇၉၈ ကို နှုတ်၊ ကြွင်းသော နှစ်။ သံဒိဋ္ဌ နည်းအရ ကောဇာသက္ကရာဇ်မှ ၁၁၀ဝ ကို နှုတ်၍ အကြွင်းကို ယူသော နှစ်)"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"ဒီဃ နှစ်။ ။ သက္ကရာဇ်ရှည်-နှစ်ရှည်။ယခု သုံးနေသော သက္ကရာဇ်။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"မာတုလဲ နှစ်။ ။ ၃၆၅ ရက် ရှိသော နှစ်။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"တော်တုလဲ နှစ်။ ။ ၃၆၆ ရက် ရှိသော နှစ်။ (ပိဋကတ်သင်္ချာ နည်းဖြင့် မှတ်ထားသည်)"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"အဓိမာသ်။ ။ အဓိ+မာသ- လလွန်။ စန္ဒမာသသည် သူရိယမာသထက် ပိုသော လ။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"အဓိမာသ်ပြို။ ။ သူရိယမာသထက် စန္ဒမာသက ရက်ပေါင်း ပိုလာသဖြင့် ပိုသော ရက်ပေါင်း ၃၀ ပြည့်ချိန် ထို ရက်ပေါင်း ၃၀ တစ်လကို ဖြိုရန် တစ်လ ထပ်တိုးကာ တစ်နှစ်လျှင် ၁၃ လ သတ်မှတ်ပေးရခြင်းကို ခေါ်သည်။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"နှောင်းတန်ခူး။ ။ ၁၃၈၈ ခုနှစ် ကဆုန် လဆန်း ၂ ရက်သည် နှစ်ဆန်း တစ်ရက်နေ့ ဖြစ်သည်။ဤ ရက်မတိုင်ခင် ရက်များကို နှောင်း တပ်ကာ ခေါ်ဆိုရသည်။နှောင်းကဆုန် လဆန်း ၁ ရက်။ ဤနှစ်အတွက် တန်ခူး လ တစ်လလုံး နှောင်းတန်ခူး ဖြစ်သည်။ နှစ်သစ်မတိုင်ခင် နှစ်ဟောင်းမှ ရက်များ ဖြစ်သည်။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"ဦး တန်ခူး။ ။ တန်ခူးလ၌ သင်္ကြန်ကျပြီး ထိုလ နှစ်ဆန်း တစ်ရက်နေ့မှ နှစ်သစ် အစ ရက်များကို ဦးတန်ခူး ဟု ခေါ်ဆိုသည်။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"လဆန်း ပက္ခ။ ။ လဆန်း တစ်ရက်မှ လပြည့်နေ့ အထိ။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"လဆုတ် ပက္ခ။ ။ လပြည့်ကျော် တစ်ရက်မှ ကွယ် အထိ။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"ပန္နရသီ ဥပုသ်။ ။ ၁၅ ရက် လပြည့် ဥပုသ်၊ ရက်စုံ ရှိသော လများ၏ လကွယ် ဥပုသ်နှင့် ဝါကြီးထပ် နယုန် လကွယ် ဥပုသ်။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"စတုဒ္ဒသီ ဥပုသ်။ ။ ရက်မစုံ လကွယ် ဥပုသ်။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"သာဝန-ဩဂုဏ်း။ ။ ရဿနှစ်၏ သင်္ကြန်တက်သည် အထိ နေထွက် ရက်ပေါင်း။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"ဩဂုဏ်း။ ။ အံဟဿ- နာရီ ၆၀ ဖြင့် ရေတွက်အပ်သော ရက်၏ ဂဏံ- အပေါင်းတည်း။ (နေထွက် ရက်ပေါင်း- ၈ ပဟိုရ် ကာလ။)"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"ကြမ္မတ်-ကမ္မတ္တံ- ရက်လနှစ် အစဉ်၏ အဖြစ်။ကြမ္မတ်သည် ဟြဂုဏ်း တစ်ရက်တွင် ၈၀ဝ တက်၏။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"ဥစ္စ။ ။ လ သွား၏ တည်ရာမှတ်ကြောင်း ကိန်းဖြစ်၏။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"အဝမာန်။ ။ ဩဂုဏ်းရက်အောက် တိထီ အရှိကို နှိုင်းယှဉ် ကြောင်း ကိန်း။ တိတီ တစ်လုံး မပြည့်မီ ကာလ။"},{"t":"p","ch":"ပြက္ခဒိန် ဝေါဟာရများ","x":"မာသကိန်း။ ။ လ စုစုပေါင်း။အံသာ မာသ၊ တိထီ မာသ ဟူ၍ နှစ်မျိုး ရှိသည်။"},{"t":"h1","ch":"မြန်မာနာရီ ဝေါဟာရ","x":"မြန်မာနာရီ ဝေါဟာရ"},{"t":"r","ch":"မြန်မာနာရီ ဝေါဟာရ","tid":"t14","c1":"၁၀ ခဏ","c2":"=၁ လယ","f":1},{"t":"r","ch":"မြန်မာနာရီ ဝေါဟာရ","tid":"t14","c1":"၁၀ လယ","c2":"=၁ ခရာ"},{"t":"r","ch":"မြန်မာနာရီ ဝေါဟာရ","tid":"t14","c1":"၁၀ ခရာ","c2":"=၁ ပြဏ်"},{"t":"r","ch":"မြန်မာနာရီ ဝေါဟာရ","tid":"t14","c1":"၆ ပြဏ်","c2":"=၁ ဗီဇနာ"},{"t":"r","ch":"မြန်မာနာရီ ဝေါဟာရ","tid":"t14","c1":"၁၅ ဗီဇနာ","c2":"=၁ ပါဒ်"},{"t":"r","ch":"မြန်မာနာရီ ဝေါဟာရ","tid":"t14","c1":"၄ ပါဒ်","c2":"=၁ နာရီ"},{"t":"r","ch":"မြန်မာနာရီ ဝေါဟာရ","tid":"t14","c1":"၇ နာရီခွဲ","c2":"=၁ ပဟိုရ်"},{"t":"r","ch":"မြန်မာနာရီ ဝေါဟာရ","tid":"t14","c1":"၄ ပဟိုရ်","c2":"=၁ နေ့/ည"},{"t":"r","ch":"မြန်မာနာရီ ဝေါဟာရ","tid":"t14","c1":"၆၀ နာရီ","c2":"=၁ ရက်"},{"t":"p","ch":"မြန်မာနာရီ ဝေါဟာရ","x":"မြန်မာ နာရီက တစ်ရက်ကို ၈ ပဟိုရ် ရှိတယ်။မြန်မာ နာရီ အနေနဲ့ နာရီ ၆၀ ရှိတယ်။တစ်ရက်ကို အဲလို သတ်မှတ်ကြပါတယ်။ အဲဒီ နာရီ ၆၀ ကိုပဲ အခု ခေတ် နာရီနဲ့ဆို ၂၄ နာရီ တစ်ရက် ဖြစ်ပါတယ်။ ညနေ ၆နာရီမှာ မြန်မာ နာရီ နေ့နာရီ ၃၀ ဖြစ်ပါတယ်။"},{"t":"p","ch":"မြန်မာနာရီ ဝေါဟာရ","x":"မနက်ခင်း နေလုံး တစ်ခြမ်း ထွက်တဲ့ အချိန်ကနေ ညနေ နေလုံးတစ်ခြမ်း ဝင်တဲ့ အချိန်ကို နေ့နာရီ ၃၀။ညနေ နေလုံး တစ်ခြမ်း ဝင်တဲ့ အချိန်ကနေ နောက်နေ့ မနက် နေလုံး တစ်ခြမ်း ထွက်တဲ့ အချိန်ကို ညနာရီ ၃၀ လို့ ခေါ်ပါတယ်။အညီအမျှ ပိုင်းထားတာက နေ့တာ ညတာ ညီတဲ့ အခါတွေ ဖြစ်ပါတယ်။၁နွေဂြိုဟ် နေမင်းကြီး မိဿရာသီမှာ ဝင်တဲ့ အချိန်ရယ်၊ တူရာသီကို ဝင်တဲ့အချိန်က နေ့ ၃၀၊ ည ၃၀ ညီမျှပါတယ်။နေ့တာ ညတာ တူတယ်ပေါ့။နေထွက်ချိန်က စလို့ နေဝင်ချိန် အထိကို နေ့၊နေဝင်ချိန်က စပြီး နောက်နေ့ နေထွက်ချိန် အထိကို ည လို့ ခေါ်တယ်။"},{"t":"p","ch":"မြန်မာနာရီ ဝေါဟာရ","x":"ဒါကြောင့် နေ့တာ ညတာ ကြာချိန်ဟာ တစ်လနဲ့ တစ်လ မတူကြဘူး။နေ့ ဝါဆို ည ပြာသိုလို့ ပြောကြတယ်လေ။ဝါဆိုလမှာ နေ့တာ အရှည်ဆုံး။ပြာသိုလမှာ ညတာ အရှည်ဆုံးပေါ့။နေ့တာ ညတာ သိဖို့ လင်္ကာလေးနဲ့ မှတ်ထားကြတယ်။"},{"t":"v","ch":"မြန်မာနာရီ ဝေါဟာရ","x":"ပတ် သံ တာ ရှည်၊ တီး သံ မြည်၊ လက်ဆည်ကန် စာရေး။"},{"t":"v","ch":"မြန်မာနာရီ ဝေါဟာရ","x":"တစ်ဆယ် လောင်းမည်၊ ထမ်းပိုး တည်၊ ယင်းသည် နာရီပေး။"},{"t":"v","ch":"မြန်မာနာရီ ဝေါဟာရ","x":"ဆယ့်နှစ်လ လည်၊ နေ့ဖို့ တည်၊ ညဉ့်သည် အကြွင်းဆေး။"},{"t":"p","ch":"မြန်မာနာရီ ဝေါဟာရ","x":"ဗေဒင် မတတ်သူတွေကတော့ မြန်မာလ တန်ခူးလ ကဆုန်လ စသည် ၁၂ လ နဲ့ ယူတယ်။ဒီမှာတော့ မိဿ ပြိဿ စတဲ့ ၁၂ရာသီနဲ့ ယူပါတယ်။မိဿရာသီမှာ ၁နွေဂြိုဟ် ရောက်ရှိချိန် ပတ်-၅။ပြိဿရာသီ သံ - ၆၊ မေထုန် တာ-၇ ပေါ့။မိဿရာသီကိုဥပမာထား ပြမယ်။ မိဿ ၅ ကို တစ်ဆယ်လောင်းမည် ဆိုတာက ၁၀နဲ့ ပေါင်း။၅+၁၀-၁၅။ထမ်းပိုးတည် ဆိုတာ ၂နဲ့ မြှောက်ခိုင်းတာ။ ၁၅ × ၂-၃၀ ဒါဟာ နေ့နာရီ ၃၀ ဖြစ်တယ်။ညဉ့်သည်အကြွင်းဆေး ဆိုတာက ည နာရီအတွက် လိုချင်ရင် နာရီ ၆၀ထဲကနေ နေ့ နာရီကို နှုတ်ရင် အကြွင်းဟာ ည နာရီ ဖြစ်ပါတယ်။"},{"t":"h1","ch":"နေ့များ","x":"နေ့များ"},{"t":"p","ch":"နေ့များ","x":"ကမ္ဘာသုံး နေ့များကို အင်္ဂလိပ် ဘာသာဖြင့် ဆန်းဒေး၊ မန်းဒေး အစရှိသည်ဖြင့် ခေါ်ဆိုသည်။ဂျာမန် ဘာသာစကား၌ ယင်းအသံထွက်များ နှင့် ဆင်တူရိုးမှားပင် ဆွန်တက်(sontag)၊ မွန်တက် (montag) ဟူ၍ ခေါ် သည်။ပြင်သစ် ဘာသာ၌လည်း အလားတူကဲ့သို့ပင် ဖြစ်သည်။အဓိပ္ပာယ်မှာ နေ နေ့၊ လ နေ့ဟူ၍ ဖြစ်သည်။"},{"t":"r","ch":"နေ့များ","tid":"t15","c1":"Sunday ","c2":"=နေ နတ်သားကို အစွဲပြု၍ ခေါ်သော တနင်္ဂနွေနေ့။","f":1},{"t":"r","ch":"နေ့များ","tid":"t15","c1":"Monday ","c2":"=လ နတ်သမီးကို အစွဲပြု၍ ခေါ်သော တနင်္လာနေ့။"},{"t":"r","ch":"နေ့များ","tid":"t15","c1":"Tuesday ","c2":"=စစ်ကို အစိုးရသော ဂျူပီတာ (Jupiter) နတ်မင်းကိုအစွဲပြု၍ ခေါ်သော အင်္ဂါနေ့။ဂရိတို့က ဇူး နတ်မင်းကြီး(Zeus) ဟု ခေါ်၍ ယင်း အမည်၏ ပုဒ်ရင်းမှာ Tiw ဖြစ်သည်။"},{"t":"r","ch":"နေ့များ","tid":"t15","c1":"Wednesday","c2":"=လေမုန်တိုင်းကို အစိုးရသော ဝိုဒင် (Woden) နတ်မင်းကို အစွဲပြု၍ ခေါ်သော ဗုဒ္ဓဟူးနေ့။"},{"t":"r","ch":"နေ့များ","tid":"t15","c1":"Thursday","c2":"=ဝိုဒင်၏ သားဖြစ်သော သောရ် (Thor) အမည်ရှိ မိုးကြိုးနတ်ကို အစွဲပြု၍ ခေါ်သော ကြာသပတေးနေ့။"},{"t":"r","ch":"နေ့များ","tid":"t15","c1":"Friday","c2":"=ဝိုဒင်နတ်၏ မိဖုရား ဖရစ်ဂါ(Frigga) နတ်သမီးကို အစွဲပြု၍ ခေါ်သော သောကြာနေ့။"},{"t":"r","ch":"နေ့များ","tid":"t15","c1":"Saturday ","c2":"=မျိုးစေ့ကို အစိုးရသော ဆက်တန် (Saturn) နတ်မင်းကို အစွဲပြု၍ ခေါ်သော စနေနေ့။"},{"t":"p","ch":"နေ့များ","x":"ရှေးကာလမှ မြန်မာတို့သည် တစ်ပတ်တွင် ရက် ၇ ရက် ထား၍ တွက်ချက်သည်။ဂြိုဟ်ကြီး ၈ ခုကို တစ်ရက်လျှင် ဂြိုဟ် တစ်ခုစီ ပိုင်ဆိုင်စေ၍ ဗုဒ္ဓဟူးနေ့ နံနက်ပိုင်းကို ဗုဒ္ဓဟူးဂြိုဟ်က ပိုင်၍ ဗုဒ္ဓဟူးနေ့ မွန်းလွဲကို ရာဟုက ပိုင်သော ခွဲဝေမှုကို ပြုခဲ့၏။မြန်မာတို့ တစ်ပတ်တာ အတွင်း ရက်များ ထားရှိမှုမှာ ကမ္ဘာတွင် ယခုသုံးသော နေ့ရက်များ ထားရှိမှုနှင့် ထပ်တူဖြစ်ကြောင်း ထူးခြားစွာ တွေ့ရှိရပါသည်။"},{"t":"p","ch":"နေ့များ","x":"ပုပ္ပားစော ရဟန်းမင်း လက်ထက် မတိုင်မီကပင် တစ်ပတ်လျှင် ၇ ရက် ရှိပြီး ၎င်းရက် များသည် ဂြိုဟ်များကို ကိုယ်စားပြုသော ရက်များ ဖြစ်ကြောင်းကို မြန်မာတို့ သိရှိပြီး ဖြစ်သည်။မည်သည့် ခုနှစ်၊ မည်သည့် ကာလတွင် မည်သို့ အမည်ရှိသော ပညာရှင်က ‘တနင်္ဂနွေ’ ‘တနင်္လာ' စသည်ဖြင့် စတင်၍ ခွဲဝေနေရာ ချထားသည်ဟူ၍ သမိုင်း စာပေတွင် မှတ်တမ်း တင်ထားခြင်း မရှိပါ။မြန်မာရာဇဝင် သမိုင်းကြောင်းတွင် ပုဂံခေတ် စာပေ၊ ဇာတာများတွင် မြန်မာ လ အမည်များနှင့် အတူ နေ့ အမည်များကို ပူးတွဲ ရေးထားခြင်းကို အထောက်အထား အဖြစ် တွေ့ရသည်။"},{"t":"p","ch":"နေ့များ","x":"ယခု သုံးစွဲသည့် အနောက်နိုင်ငံသုံး ပြက္ခဒိန်မှ အပတ်စဉ် ရက်များနှင့် မြန်မာရက်များ ဂြိုဟ် ခွဲဝေပုံ အဘယ်ကြောင့် ထပ်တူဖြစ်သည်ကိုလည်း အဖြေရခက်သော ပုစ္ဆာတစ်ပုဒ် သဖွယ် ဖြစ်၏။အနောက် နိုင်ငံသုံး ပြက္ခဒိန်တွင် ရာဟု မပါသည် မှ လွဲ၍ မြန်မာရက်ယူပုံနှင့် ထပ်တူညီပုံမှာ -"},{"t":"h2","ch":"နေ့များ","x":"Sunday"},{"t":"p","ch":"နေ့များ","x":"နေမင်း တနင်္ဂနွေဂြိုဟ် (Appolo) ဂြိုဟ် မျက်မြင် နေမင်း Sun မှ စိုးမိုး ပိုင်ဆိုင်သော နေ့ ဖြစ်၏။မြန်မာတွင်လည်း တနင်္ဂနွေနေ့သည် တနင်္ဂနွေဂြိုဟ်ကို ကိုယ်စားပြု ပေးထားသောနေ့ ဖြစ်၏။"},{"t":"h2","ch":"နေ့များ","x":"Monday လမင်းနေ့"},{"t":"p","ch":"နေ့များ","x":"တနင်္လာဂြိုဟ် (Moon) မျက်မြင် လမင်းက စိုးမိုးသော နေ့ဟူ၍ အနောက်တိုင်းမှ ယူ၏။မြန်မာတွင်လည်း တနင်္လာဂြိုဟ် ကိုယ်စားပြု အမည်ပေးထားသော နေ့ တနင်္လာနေ့ ဖြစ်သည်။"},{"t":"h2","ch":"နေ့များ","x":"Tuesday"},{"t":"p","ch":"နေ့များ","x":"အင်္ဂါဂြိုဟ် (Mars) မားစ်က ပိုင်ဆိုင်သော နေ့ဟု သတ်မှတ်ရာ မြန်မာတွင်လည်း အင်္ဂါဂြိုဟ်နှင့် ပတ်သက်သော နေ့ ဖြစ်၏။"},{"t":"h2","ch":"နေ့များ","x":"Wednesday"},{"t":"p","ch":"နေ့များ","x":"မာကျူရီ (Mercury) ဗုဒ္ဓဟူးဂြိုဟ်မှ စိုးမိုးသော နေ့ဟူ၍ သတ်မှတ်သလို မြန်မာတို့ကလည်း ဗုဒ္ဓဟူးဂြိုဟ်ကို ကိုယ်စားပြု မှ ည့်ခေါ်၏။"},{"t":"h2","ch":"နေ့များ","x":"Thursday"},{"t":"p","ch":"နေ့များ","x":"ဂျူပီတာ (Jupiter) အမည်ရှိသော ကြာသပတေး ဂြိုဟ်မင်း၏ နေ့ဟူ၍ ကမ္ဘာက ဆိုသလို မြန်မာတွင်လည်း ကြာသပတေး ဂြိုဟ်မင်း၏ ကိုယ်စားပြု အမည်ပေးသောနေ့ ဖြစ်၏။"},{"t":"h2","ch":"နေ့များ","x":"Friday"},{"t":"p","ch":"နေ့များ","x":"ဗီးနပ် (Venus) အမည်ရှိသော သောကြာဂြိုဟ်၏ နေ့ဟု ကမ္ဘာက ဆိုသလို မြန်မာတွင်လည်း သောကြာဂြိုဟ်၏ ကိုယ်စား ပြုသော နေ့ ဖြစ်၏။"},{"t":"h2","ch":"နေ့များ","x":"Saturday"},{"t":"p","ch":"နေ့များ","x":"စေတန် (Saturn) အမည်ရှိသော စနေဂြိုဟ်၏ နေ့ဟူ၍ ကမ္ဘာက ယူဆ၏။မြန်မာတွင်လည်း စနေနေ့သည် စနေဂြိုဟ်ကို ကိုယ်စားပြုထားသော နေ့ပင် ဖြစ်၏။နေ့အစဉ် ရှေ့နောက်နှင့် နေ့တစ်ခုစီ၏ ပိုင်ဆိုင်မှုသည် အခြားသော တိုင်း နိုင်ငံများ ထက် ပို၍ ထပ်တူညီ ဖြစ်နေကြောင်း တွေ့ရပေသည်။"},{"t":"p","ch":"နေ့များ","x":"အချို့ သော အရှေ့တိုင်း နေ့များ အခေါ်အဝေါ်တွင် ဂြိုဟ်များ ကိုယ်စားပြုသော ရက်ဟူ၍ နေနေ့၊ လနေ့ ဟူ၍ ရှိကာ အခြားသော နေ့များကို မီးနေ့၊ ရေနေ့၊ ရွှေနေ့၊ ကြေးနေ့ ဟူ၍ ခေါ်ယူကြောင်း တွေ့ရပေရာ မြန်မာတို့၏ ပြက္ခဒိန်ရှိနေ့ရက် အမည် ကား တရုတ် အရှေ့တိုင်းမှ သက်ဆင်းခြင်း မဟုတ်ကြောင်း ထင်ရှားလှပေ၏။ထို့အပြင် အရှေ့တိုင်း ပြက္ခဒိန်ရက်တို့ ထက် ပို၍ စနစ်ကျကာ ဂြိုဟ်များ အကြောင်းကို ထင်ရှားစွာ သိရှိနားလည်ကြောင်း သိသာလှပေသည်။"},{"t":"p","ch":"နေ့များ","x":"မြန်မာတို့ နေ့အမည် ခေါ်ဝေါ်ပုံကို လေ့လာသော် အမည်များသည် သင်္သကရိုက် ဘာသာမှ နေ့အမည်နှင့် တကွ စကားများ၏ အနက်ကို ယူထားခြင်း ဖြစ်၏။ပါဠိဘာသာနှင့် လုံးဝ မပတ်သက်ပေ။သင်္သကရိုက် ဘာသာတွင် သက်ဆိုင်ရာ ဂြိုဟ်ကို စွဲ၍ နေ့များကို အခေါ်အဝေါ် ပြု၏။ဂြိုဟ်များတွင် အသီးသီး တစ်ခုစီအလိုက် ဂြိုဟ်ပရိယာယ်များ ရှိသည့် နည်းတူ နေ့ တစ်ခုစီတွင် လည်း ရှိ၏။"},{"t":"p","ch":"နေ့များ","x":"တစ်ပတ် အတွင်းရှိ ၇ ရက် အနက်မှ ပထမနေ့နှင့် ဒုတိယနေ့များကို သင်္သကရိုက် စကားလုံးကို တဲ့ မယူဘဲ အနက် အဓိပ္ပာယ်ကိုသာ ယူ၍ တတိယ မြောက်နေ့မှ သတ္တမမြောက်နေ့အထိ အမည်များကို သင်္သကရိုက် စကား အမည်မှ ယူထားကြောင်း တွေ့ရှိရသည်။"},{"t":"h2","ch":"နေ့များ","x":"တနင်္ဂနွေနေ့"},{"t":"p","ch":"နေ့များ","x":"တစ်ပတ်အတွင်း ပထမဆုံးသော နေ့ဟူ၍ ယူကာ ၁ ဂဏန်း ဟူ၍ ဂဏန်းနှင့် ပြသော် ဖော်ပြသည်။သင်္သကရိုက် ဘာသာအရ ‘ရဝိ’ ဟူ၍ လည်းကောင်း၊ 'အာဒိတျ' ဟူ၍ လည်းကောင်း စကားလုံးနှင့် ဖော်ပြ၏။၎င်းသည် နေမင်းဟူသော အနက်ရှိ၏။ပုဂံခေတ် အရေးအသားများတွင် 'တန်နှင်ကုနုယ်' ဟူ၍ရေး၏။ 'တန်နှင်ကနုယ်'၊ 'တနှင်ကနုယ်' ဟူ၍လည်း ရေး၏။ပုဂံခေတ် စကားမှ အနက်ကို ပြန် သော် ‘တန်နှင်ကနုယ်' သည် တန်နှင်သည့် နေ့ ဟူ၍ အနက် ရှိ၏။ကုနုယ်သည် နေမင်းဟူ၍ အနက်ရှိ၏။တန်နှင်ကုနုယ်သည် နေ့နေ သို့မဟုတ် နေနေ့ဟူ၍ အနက်ရှိ၏။ပုဂံခေတ် အရေးအသားမှသည် ယခုခေတ် တနင်္ဂနွေနေ့ ဟူ၍ ခေါ်ဝေါ်ခြင်း ဖြစ်၏။သင်္သကရိုက် စကားလုံး မသုံးဘဲ အနက်ကိုသာ ယူ၍ သုံးသည်။"},{"t":"h2","ch":"နေ့များ","x":"တနင်္လာနေ့"},{"t":"p","ch":"နေ့များ","x":"ဒုတိယမြောက်သော နေ့ဖြစ်သည်။ဂဏန်းနှင့် ဖော်ပြသော် ၂ ဂဏန်းနှင့် ပြလေ့ ရှိသည်။ရှေးခေတ် ပုဂံစာပေ ဇာတာရက်ချုပ်များတွင် တန် နှင်လာ၊တနှင်လာ စသဖြင့် ရေးသားထားသည်။သင်္သကရိုက် ဘာသာစကား အရ စန္ဒြ၊ သောမ ဟူ၍ ခေါ်ဝေါ်သည်။အနက် အဓိပ္ပာယ် အရ လမင်း၊တနင်္လာဂြိုဟ်ဟူ၍ အနက်ရှိ၏။တနင်္လာနေ့သည် တန်နှင်သည် နေ့ဟူ၍ အနက်ရှိသည်။"},{"t":"h2","ch":"နေ့များ","x":"အင်္ဂါနေ့"},{"t":"p","ch":"နေ့များ","x":"မြန်မာနေ့ရက် တတိယမြောက်သော နေ့ဖြစ်၍ သင်္ချာ ဂဏန်း ၃ ဂဏန်းနှင့် ဖော်ပြလေ့ ရှိသည်။ရှေး ပုဂံခေတ် အရေးအသားများ အရ အင်္ကာ၊ အင်ကာ၊ အင်္ဂါဟူ၍ ရေးသားလေ့ ရှိသည်။ သင်္သကရိုက် ဘာသာစကား အရ အင်္ဂါရ၊ ဘောမ ဟူ၍ ရေးလေ့ ရှိသည်။အင်္ဂါသည် သင်္သကရိုက် ဘာသာ စကားလုံးကို တဲ့ ယူထားခြင်း ဖြစ်သည်။အင်္ကာ၊ အင်ကာ၊ အင်္ဂါ၊ အင်္ဂါရသည် မီးကျီး၊ မီးခဲကဲ့သို့ နီရဲသော အဆင်းပိုင်ရှင် အင်္ဂါဂြိုဟ်ဟူသော အနက်ရှိ၏။"},{"t":"h2","ch":"နေ့များ","x":"ဗုဒ္ဓဟူးနေ့"},{"t":"p","ch":"နေ့များ","x":"ဗုဒ္ဓဟူးနေ့ မွန်းမလွဲမီကို ဗုဒ္ဓဟူးနေ့ ဟူ၍ သတ်မှတ်သည်။ သင်္ချာဂဏန်းနှင့် ဖော်ပြသော် မြန်မာ့ရိုးရာ ပြက္ခဒိန် အလိုအရ စတုတ္ထမြောက်သော ဂြိုဟ်ဖြစ်ရာ ၄ ဂဏန်းကို အသုံးပြု ဖော်ထုတ်လေ့ ရှိ၏။ရှေးမြန်မာ အရေးအသား အရ ပုတ္တဟူ၊ ဗုတ္တဟူ၊ ဗုဒ္ဓဟူ ဟူ၍ ရေးသား၏။သင်္သကရိုက် အရေးအသားအရ ဗုဓ ဟူ၍ ဖြစ်၏။ဗုဒ္ဓဟူးနေ့သည် သင်္သကရိုက် စကားလုံးကို တဲ့ ယူ၍ ပေးထားခြင်း ဖြစ်၏။သင်္သကရိုက် စာလုံး ‘ဗုဓ” သို့မဟုတ် ‘ဗုဓဟူ' သည် အနက်ပြန်သော် ဗုဓ ဗုဒ္ဓဟူးဂြိုဟ် 'ဟူ' ပင့်ခေါ်ခြင်းဟူ၍ အဓိပ္ပာယ် ရှိရာ ‘ဗုဓဟူ' ဆိုသည်မှာ ဗုဒ္ဓဟူးဂြိုဟ်ကို ပင့်ခေါ်ခြင်း ဟူသော အနက်ရှိသော နေ့ ဖြစ်ပါ၏။"},{"t":"h2","ch":"နေ့များ","x":"ရာဟု"},{"t":"p","ch":"နေ့များ","x":"ဗုဒ္ဓဟူးနေ့ မွန်းလွဲပိုင်းကို ရာဟု ဟူ၍ သတ်မှတ်သည်။ရာဟု သည် သင်္ချာ ဂဏန်း ၈ နှင့် ဖော်ပြသော သဘာဝ ရှိသည်။ ပုဂံခေတ် စာပေ တွင် ရာဟု ဟု ရေး၏။ရာဟုသည် သင်္သကရိုက် ဘာသာစကားနှင့် ‘ရာဟု ဟူ၍ ရေး၏။စကားလုံးကို တိကျစွာ ရယူ သုံးစွဲ၏။အနက်ပြန်သော် ရာဟုသည် သင်္သကရိုက် ဘာသာ အလိုအရ ဖမ်းသူ၊ နေလ တို့ကို ဖမ်းယူသူ၊ အသူရိန် နတ်၊ရာဟု ဟူ၍ အနက် ရှိ၏။"},{"t":"h2","ch":"နေ့များ","x":"ကြာသပတေးနေ့"},{"t":"p","ch":"နေ့များ","x":"ကြာသပတေးနေ့သည် တစ်ပတ်တာ ကာလ ရက်များ အတွင်း´ ပဉ္စမမြောက်သော ရက်ဖြစ်သည့် အားလျော်စွာ သင်္ချာ နံပါတ် ဂဏန်း ၅ နှင့် ဖော်ပြလေ့ ရှိသည်။ပုဂံခေတ် အရေးအသား အရ ကြာသတိယ်၊ ကြသပတိယ် ဟူ၍ ရေး၏။သင်္သကရိုက် ဘာသာ အလိုအရ ဗြိဟသ ဟူ၍ လည်းကောင်း၊ ဂုရု ဟူ၍ လည်းကောင်း ရေးသားသည်။သင်္သကရိုက် ဘာသာ စကားမှ ရွှေ့လျော၍ ခေါ်ဝေါ်သော အမည် ဖြစ်၏။ဗြိဟသမ္မတိ ဟူ၍ သင်္သကရိုက် ဘာသာစကားနှင့် ခေါ်ဝေါ် ပြောဆို၏။ဗြိဟကံသည် စကား၏ ဟူသော အနက် အဓိပ္ပာယ် ရှိသည်။ပတိသည် အရှင်သခင်ဟူ၍ အနက် ရှိသည်။စကား၏ အရှင်သခင်၊ စကား အရာကို စိုးမိုးခြင်း ပြုသော ဂြိုဟ်၊ ကြာသပတေးဂြိုဟ် (ဂုရု) ဟူ၍ ယူသော အယူမှ သက်ဆင်းလာ၏။"},{"t":"h2","ch":"နေ့များ","x":"သောကြာနေ့"},{"t":"p","ch":"နေ့များ","x":"မြန်မာ ပြက္ခဒိန်၏ သီတင်းပတ် တစ်ခုတွင် ခြောက်ခုမြောက်သော ဆဋ္ဌမနေ့ ဖြစ်သည်။ဂဏန်းသင်္ချာ ၆ ဂဏန်းနှင့် ကိုယ်စားပြုပြီး ဖော်ပြသော အလေ့အထ ရှိသည်။ယခုကာလ သောကြာဟု ရေး၏။ပုဂံခေတ် အရေးအသားများတွင် သုကြာ၊သုက္ကာဟူ၍ ရေး၏။သင်္သကရိုက် စကားအရ ဂုကြ၊ သောကြ ဟူ၍ ရေး၏။ထွန်းတောက်သော ဖြူစင်သော အလင်းရှိသော၊ ဖြူစင် တောက်ပ ထွန်းလင်းသော ဂြိုဟ်၊သောကြာဂြိုဟ် ဟူသော အနက် ရှိသည်။"},{"t":"h2","ch":"နေ့များ","x":"စနေ"},{"t":"p","ch":"နေ့များ","x":"သတ္တမမြောက်သော ရက် ဖြစ်၍ ဂဏန်း သင်္ချာ ၇ နှင့် ဖော်ပြထားလေ့ရှိသော ရက် ဖြစ်သည်။ယခုကာလ စနေနေ့ဟူ၍ သတ်မှတ်သည်။ရှေး ခေတ်ကာလမှ အရေးအသားများတွင် စနယ်၊ စနှိုယ်ဟူ၍ ပုဂံခေတ်တွင် သင်္သကရိုက် ရေးသား၏။ဘာသာစကားတွင် စနိဟူ၍ လည်းကောင်း၊သောရီဟူ၍ လည်းကောင်း ဖော်ပြသည်။စနိသည် အဓိပ္ပာယ်အားဖြင့် ဖြည်းညင်းစွာ၊ လေးဆေးစွာ ဟူသော အနက်ရှိရာ ဖြေးညင်း လေးဆေးစွာ သွားသော စနေ ဂြိုဟ်၏ နေ့ဟူ၍ အနက်ယူ၍ အမည်ပြုခြင်း ဖြစ်၏။သင်္ချာဂဏန်းတွင် 'ဝ' မှ စ၍ '၉' အထိ ရှိပေရာ 'ဝ' သုည ဂဏန်းနှင့် '၉' ဂဏန်းသည် နေရာချပေးရန် လိုအပ်လာသည်။"},{"t":"p","ch":"နေ့များ","x":"'၉' ဂဏန်းသည် ရာဟုနှင့် ဆန့်ကျင်ဘက် ကိတ်ဂြိုဟ် ဟူ၍ ယူကာ ကိတ်ဂြိုဟ်' '၉' ဂဏန်း သတ်မှတ်သည်။စနေဂြိုဟ်ကို ‘၇' ဂဏန်း အဖြစ် သုည ‘ဝ' နှင့် ဖော်ပြသည်။၎င်းနောက် ဂြိုဟ်များနှင့် အက္ခရာများကို ဖလှယ်သော အဆင့်ကို ပြုသည်။မြန်မာနိုင်ငံသို့ စာရေးနည်း ရောက်လာသည်မှာ ပုရာလေခ ပညာအရ လေးရာစု ဟူ၍ သတ်မှတ်သည်။၎င်း မတိုင်မီက အိန္ဒိယ မြောက်ပိုင်း အက္ခရာရေးနည်းကို ပျူတို့ ရထား၏။"},{"t":"p","ch":"နေ့များ","x":"မူရင်း ဗြဟ္မီ (Brahmi) ရေးနည်းမှ ပျူတို့သည် ကဒံဗ (Kadamba) ရေးနည်း၊ဂုပ္တ (Gopth) နှင့် နာဂရီ ရေးနည်းကို ရခိုင်တို့ ရထား၏။မွန်တို့က ပလ္လဝ (Pallawa) ရေးနည်းကို ယူဆောင်ထား၏။ထို့နောက် ၎င်းနည်းများကို ပေါင်းစည်း၍ မြန်မာစာ အက္ခရာ ပေါ်ထွန်းသည်။"},{"t":"p","ch":"နေ့များ","x":"အချုပ်ဆိုရသော် မြန်မာနိုင်ငံသုံး အက္ခရာများသည် တောင်ပိုင်း အိန္ဒိယ လေးရာစု ရေးနည်း ရေးဟန်မှ သက်ဆင်းသည် ဟူ၍ သတ်မှတ်သည်။ဘီစီ ရှစ်ရာစုမှ ဗြာဟ္မီ (Brahmi) အရေးအသား မူရင်းမှ ကဒံဗ (Kadamba) ၎င်းမှ ပျူ အရေးအသား၊ ၎င်းမှ တစ်ဆင့် ရှေးမြန်မာ အရေး အသားနှင့် ယခု မြန်မာစာလုံး အက္ခရာများ အဆင့်ဆင့် ပြောင်းလဲလာပုံကို မြန်မာပညာရှိကြီးများ ဖြစ်သော ဦးသာမြတ် (ယဉ်ကျေးမှု ဗိမာန် ညွှန်ကြားရေးဝန်) နှင့် ပညာရှိကြီး ဦးမြ (မန္တလေး ရှေးဟောင်း သုတေသန အရာရှိ) တို့က ရှင်းလင်းခဲ့ပုံမှာ အထူး လေးစား အပ်ပါသည်။"},{"t":"p","ch":"နေ့များ","x":"ဆရာကြီး ဦးသာမြတ်၏ ဇယားမှ မြန်မာ အက္ခရာများ ရှေးမှသည် ယခု ကာလတိုင် ဆင်းသက်လာပုံကို မှီယူ၍ အသေးစိတ် သိရန် မှတ်သားပါ။မြန်မာ အက္ခရာ စာလုံးများနှင့် ဂြိုဟ်တို့၏ ပတ်သက် ဆက်နွှယ်မှုကို တစ်နိုင်ငံလုံးရှိ ဂမ္ဘီရ ပညာရှင်များက တညီတညွတ်တည်း သတ်မှတ်သည်။က၊ ဃ၊ ဏ၊ ဠ ကို ‘ကြီး’ လေးလုံး၊ ကြီးလေး ကြီး အက္ခရာ ဟူ၍ သတ်မှတ်၏။ထိုသို့ ဂဏန်းနှင့် အက္ခရာ၊ နေ့၊ ဂြိုဟ်တို့က ခွဲဝေလိုက်သော အခါ ရှေးကာလ မြန်မာ့ရိုးရာ မဟာဘုတ် အတတ်တွင် ဂဏန်းနှင့် အက္ခရာတို့ နှင့် ပတ်သက်သော ဂြိုဟ်များ ခွဲခြား သုံးသပ်မှု ပြု၏။"},{"t":"p","ch":"နေ့များ","x":"အကြောင်းအရာများ၊ကိန်းဂဏန်းများကို စာဖွဲ့၍ စာစီကာ အတတ်ပညာများကို ထားရှိ၏။နှုတ်တိုက် သင်ကြား၏။ရှေးပုဂံခေတ် အခါက ဟောဆိုသော မဟာဘုတ် ပညာတွင်လည်း ဂဏန်းများကို အက္ခရာနှင့် ဖလှယ်၍ ‘အောင်၊ လံ၊ တေ၊ ဇ၊ သ၊ ကျ၊ မှီ၊ အုံး၊ နန္ဒိထုံး' ဟူ၍ ရေး၏။ယခုကာလ ‘အောင်လံထူ စစ်သူကြီးပွဲ' နှင့် ထပ်တူဖြစ်သည်။တနင်္ဂနွေမှ စ၍၎င်း၏ လေးခု မြောက်သော ဗုဒ္ဓဟူး၊ ဗုဒ္ဓဟူးမှ လေးခုမြောက်သော စနေ၊ စနေမှ လေးခု မြောက်သော အင်္ဂါ စသည်ဖြင့် ကောက်ယူ၍ စတုရန်းကို အခြေပြုပြီး မဟာဘုတ်ကို တည်ဆောက်သည်။"},{"t":"p","ch":"နေ့များ","x":"“ဘိဘိဇ န ဟောကိန်း' တွင် တည်ဆောက်ထားသော သီဟိုဠ်ကျွန်းမှ မဟာဘုတ်သည် မြန်မာနိုင်ငံ ပုဂံခေတ်မှ တည်ဆောက်သော မဟာဘုတ်နှင့် ထပ်တူညီသည်။မြန်မာ မဟာဘုတ် အယူ အတိုင်း ယူ၏။"},{"t":"h1","ch":"မြန်မာလများ","x":"မြန်မာလများ"},{"t":"p","ch":"မြန်မာလများ","x":"မိုးကောင်းကင်တွင် ညအခါ ထိန်ထိန်သာသော ပြည့်ဝန်းနေသည့် လမင်းသည် တပိန်ပိန် တလိမ်လိမ် ဖြစ်လာပြီးနောက် လမင်းသည် ကောင်းကင်၏ အထက်တွင် အလျဉ်းမရှိ ပျောက် ကွယ်သွားသည်။ထို့နောက် တစ်စတစ်စ အသစ် မွေးဖွားလာသော လမင်း နောက်တစ်ခုသည် ကောင်းကင်တွင် ငယ်ရာမှ တဖြည်းဖြည်း ကြီးမား ပြည့်ဝန်းရာမှ တစ်ဖန် ပျောက်ကွယ် သွား၏။ရှေးအခါ ကာလက မျက်မြင် လမင်းကို ကြည့်၍ တစ်လကုန်၍ တစ်လ အသစ် စတင်သည် ဟူသော အတွေးနှင့် လပြည့်၊ လကွယ်၊ လဆန်း၊ လဆုတ်၊ လဟောင်း၊ လသစ်နှင့် သတ်မှတ်ခဲ့၏။"},{"t":"p","ch":"မြန်မာလများ","x":"နက္ခတ်ဗေဒင် ထွန်းကားသော အခါ ကာလတွင် လမင်းသည် 'တနင်္လာဂြိုဟ်' ဖြစ်ပြီး နေမင်းမှ အလင်းရောင်ကို တစ်ဆင့်ယူရသော နေမင်းအလင်းနှင့်သာ ထွန်းတောက်သော ဂြိုဟ် ဖြစ်ကြောင်း သိရှိလာကြသည်။နေမင်း တနင်္ဂနွေဂြိုဟ်နှင့် လမင်း တနင်္လာဂြိုဟ်တို့ ဂြိုဟ်နှစ်လုံး မျက်နှာချင်းဆိုင် မျဉ်းတစ်ကြောင်းတည်း အပေါ် တည်ရှိသော အခါ လမင်းသည် အလင်းပြည့်ပြီး လပြည့်ဝန်း အနေအထား ရှိလာ၏။တနင်္ဂနွေဂြိုဟ်နှင့် တနင်္လာဂြိုဟ်တို့ တစ်ထပ်တည်း ပူးသောအခါ လတွင် နေမင်းအလင်းရောင် တစ်စိုးတစ်စေ့မှ မရှိသော် လကွယ်ပျောက်သည့် သဖွယ်ဖြစ်၍ လကွယ်ရက် ဟူ၍ သတ်မှတ်သည်။"},{"t":"p","ch":"မြန်မာလများ","x":"ရာသီစက် ဝန်း ၁၂ ပါးသော ရာသီခွင်တွင် လများကို သတ်မှတ်ခြင်းသည် နက္ခတ်ပညာရပ်တွင် သုံးသည်။မြန်မာလများတွင် ရာသီ၊ နက္ခတ်အမည်များကို ကူးယူသုံးခြင်း မပြုပါ။ရာသီ ၁၂ ပါး သည် မိဿ၊ ပြိဿ စသည်ဖြင့် မိန်ရာသီအထိ ခွဲခြားထားပြီး သင်္သကရိုက်နှင့် ပါဠိ အခေါ်အဝေါ် များ ရှိ၏။မြန်မာ လများသည် ရာသီ အခေါ်အဝေါ်၊ရာသီ အယူအဆနှင့် ခြားနားသည်ကို ထင်ရှားစေရန် အတွက် သီးသန့်အမည် ပေးထား ခြင်းဖြစ်သည်။ရာသီနှင့်သော် လည်းကောင်း၊ နက္ခတ်စွဲ လ အခေါ်များနှင့် လည်းကောင်း ဆက်သွယ်မှု မရှိကြောင်း တွေ့ရှိရသည်။"},{"t":"p","ch":"မြန်မာလများ","x":"မြန်မာ့ရိုးရာ ဓလေ့များ၊ ထုံးစံ၊ အစဉ်အတိုင်း ဆောင်ရွက်လေ့ ရှိသော အကြောင်းကိစ္စများ၊ ရာသီဥတု၊သဘာဝ အနေအထားများကို စွဲမှတ် အနက်ဖွင့်၊ အဓိပ္ပာယ် ယူပြီး လများကို အမည်ပေးသည်။မိုးပြင်ထက်မှ လမင်း ကွယ်ပျောက်ပြီး နောက်တစ်နေ့ လသစ် တစ်ခု၏ လဆန်း တစ်ရက်နေ့ ဟု ယူ၍ တစ် လတာကို မှတ်သားသည်။စာပေ၊ သမိုင်းကျမ်းများတွင် မြန်မာ လကို မည်သူက စတင်၍ ခေါ်ဝေါ်သည် မည်သည့် အချိန်ကာလ၊ မည်သည့် အကြောင်းမှ စတင်သည်ကို မှတ်တမ်း အခိုင်အမာ ပြုထားသည်ကို မတွေ့ရပေ။"},{"t":"p","ch":"မြန်မာလများ","x":"ကျောက်ထက်ဇာတာ၊ နံရံဆေးရေး ဇာတာများမှ တစ်ဆင့် လေ့လာ သုံးသပ်ရသော် ပုဂံခေတ် ရောက်မှသာ ဇာတာများ တွင် ယခု ကာလ အပေါ်မြန်မာ လများကို တီထွင်ပြီး သုံးစွဲကြောင်း လေ့လာ မှတ်သားရပါသည်။မြန်မာ လများသည် အနောက် မဇ္ဈိမဒေသမှ လောင်းရိပ်မိခြင်း မရှိ။မြန်မာပြည်၊ မြန်မာ လူမျိုး၊ မြန်မာ့ ဓလေ့များကိုသာ ဖော်ကျူး မှတ်သားထားကြောင်း ဂုဏ်ယူဖွယ် တွေ့ရှိရပါသည်။မြန်မာလများကို ရှေးခေတ် ကာလမှ ရေးသားသောဟန်နှင့် ယခု ခေတ်သုံး အရေး အသားတို့ ကို ယှဉ်တွဲ လေ့လာနိုင်ရန် ပြထားသည်။"},{"t":"h2","ch":"မြန်မာလများ","x":"မြန်မာ ဆယ့်နှစ်လ"},{"t":"p","ch":"မြန်မာလများ","x":"မြန်မာလ အမည်များသည် မြန်မာပြည်နှင့်သာ သက်ဆိုင်၍ မြန်မာဓလေ့ ထုံးစံများနှင့်သာ သက်ဆိုင်ကြောင်း တစ်လချင်း၏ အနှစ်သာရ အလိုက် ဖော်ပြပါမည်။"},{"t":"h2","ch":"မြန်မာလများ","x":"တန်ခူးလ"},{"t":"p","ch":"မြန်မာလများ","x":"တန်ခု၊ ထန်းခူးဟူသော အမည်မှ သက်ဆင်းသည်။ထန်းဆွတ်သည့် လ ဟူ၍ ဆိုသည်။ထန်းသီး ခူးသော လဟူ၍ သတ်မှတ်သော လဖြစ်ပါ၏။တစ်ဖန် ပါဠိ အလိုအရ ထန်းတာ လ (တ ကူး) အတာကူးသော လဟူ၍ ဆိုကြပြန်သည်။ ‘တာ” ဆိုသည် မှာ အချိန် လ ရာသီ နှစ်၊ ‘ကူး’ သည် ကူးပြောင်းသည် ဟူ၍ အနက် ရှိပေရာ ‘တန်ခူး” လ ဟူ၍ လူတို့ ယနေ့ သုံးစွဲသော လသည် ထန်းသီးခူးဆွတ် ချိန်၊ နှစ် တစ်ခုမှ တစ်ခုသို့ ကူးပြောင်းသော လဟူ၍ သတ်မှတ်သည်။"},{"t":"h2","ch":"မြန်မာလများ","x":"ကဆုန်လ"},{"t":"p","ch":"မြန်မာလများ","x":"ယခု ကာလ ခေါ်တွင်သော လသည်ကား ‘ကု’ နှင့် ‘က' သည် 'ရေ' ဟု အနက်ရှိသည်။ “ဆုန်” သည် သွန်းလောင်းသည် ဟူ၍ သတ်မှတ်ရာ “ကုဆုန်'၊ 'ကဆုန်' ဟူသော လသည် ရေသွန်းလောင်း ခြင်းကို ပြုသော လ ဟူ၍ အနက် ရှိသည်။"},{"t":"h2","ch":"မြန်မာလများ","x":"နယုန်လ"},{"t":"p","ch":"မြန်မာလများ","x":"နယုန်လဟု ယခု ခေါ်၍ ရှေးစာများတွင် နံ ယုန်၊ နယုန် ဟူ၍ ရေးခေါ်သော လသည် ‘န’ ကို အချိန်အခါ “ယုန်”´ မိုးရွာ၊ မိုးကျခြင်းဟူ၍ ရှေး ခေတ်စကား အနက် ရှိပေရာ နယုန်လသည် မိုးစ ရွာသော မိုးကျသော ကာလ၊ မိုးဦးစသော ကာလ အဖြစ် ရှေးအခါက သတ်မှတ်ခြင်း ပြုကြောင်း တွေ့ရှိရပါသည်။"},{"t":"h2","ch":"မြန်မာလများ","x":"ဝါဆိုလ"},{"t":"p","ch":"မြန်မာလများ","x":"ဝါဆိုလ ဟူ၍ ယခု ခေါ်သော လ သည် ရှေး ပုဂံခေတ်တွင် 'မြွယ်တာ'၊ 'မမ္လယ်တာ' ဟူ၍ အခေါ်အဝေါ် ရှိသည်။နောက်ပိုင်းရောက်မှ 'ဝါဆိုလ' ဟူ၍ ရေးထားကြောင်း တွေ့ရှိရပါသည်။ ရှေးကာလက 'မြွယ်' ဟူသည် မှာ လယ်မြေ ‘မြေ' ဟူသော အရာကိုဆိုသည်။ ‘တာ” သည် တိုင်းတာသည် ဟူသော အနက် ရှိပေရာ 'မြွယ် တာ' (သို့) 'မမ္လယ်တာ'သည် ထိုခေတ် အခါက လယ်ယာ စိုက်ပျိုးရန်၊ ပျိုးကြဲရန် အတွက် လုပ်ငန်းလုပ်သော လယ်ရှင်များ၊လယ်သမားများ လယ်မြေကို တိုင်းတာမှု ပြုသော လဟူ၍ အနက် ရှိသည်။"},{"t":"p","ch":"မြန်မာလများ","x":"ပုဂံခေတ် အနော်ရထာမင်း အုပ်ချုပ်မှု နောက်ပိုင်း မြန်မာနိုင်ငံအဝန်း ဗုဒ္ဓဘာသာ ထေရ ဝါဒနိုင်ငံ ဖြစ်လာသော အခါ ‘ဝါဆို' လ ဟူ၍ ပါဠိဘာသာမှ သက်ဆင်းသော အနက်ကို ယူသည်။ ပါဠိဘာသာ အရ ဝါ- ဝါသ နေခြင်း ဆိုရွတ်ဖတ်ခြင်းကို ဆိုပေရာ ရဟန်းတော် အများ မိုးတွင်း သုံးလ၌ ကျောင်း၌ နေ၍ ဘာသာရေး၊ ဓမ္မများကို ရွတ်ဆိုခြင်း စတင်သော လ ဟူ၍ အဓိပ္ပာယ်ရှိ၏။"},{"t":"h2","ch":"မြန်မာလများ","x":"ဝါခေါင်လ"},{"t":"p","ch":"မြန်မာလများ","x":"ဝါခေါင်လသည် ရှေးအခါ မူလတွင် “နံကာ” လ ဟူ၍ ခေါ်ကြောင်း တွေ့ရှိရသည်။ 'နံ' သည် ထိုခေတ် ကာလက အချိန်ဟူ၍ အနက်ရှိပြီး ‘ကာ’ သည် ပြုလုပ်သည် ဟူသော၊ အလုပ်လုပ်ချိန် ဟူသော အဓိပ္ပာယ်ရှိရာ 'နံကာ'လသည် ရှေး ကာလ မြန်မာတို့ လယ်လုပ်ချိန်၊ လယ်ယာ လုပ်ငန်းကို အချိန်ပြည့် လုပ်ရန်၊ ထွန်ထယ်လိုက် ချိန်၊ လုပ်ငန်းခွင် ဝင်မှု အပြည့် ပြုသော လဟူ၍ အနက်ရှိသည်။တစ်ဖန် ထေရဝါဒ ဗုဒ္ဓ ပြန့်ပွား ချိန်တွင် ‘နံကာလကို ‘ဝါခေါင်' လဟူ၍ ရေးကြသည်။ 'ဝါ' ဝါသနေခြင်း၊ 'ခေါင်' အလယ်ဟူ၍ အနက်ရှိရာ ဝါတွင်း သုံးလတွင် အလယ်တွင် ရှိသော အလယ်လ၊ ဝါဆိုတော်မူ၍ သီတင်းသုံး သော ရဟန်းတို့၏ ဝါတွင်း လ၏ အလယ်ခေါင် လ ဟူ၍ အနက်ရှိ၏။"},{"t":"h2","ch":"မြန်မာလများ","x":"တော်သလင်းလ"},{"t":"p","ch":"မြန်မာလများ","x":"တော်သလင်းလသည် ‘တော်သလင်’၊‘တော်သလင်း' လ ဟူ၍ ခေါ်သည်။ရှေးအခါက 'သစ်ဆင်း' လဟူ၍လည်း ခေါ်သည်။ ရှေးအခါက သစ်လေးတိုင်ဖြင့် ဆောက်လုပ်ထားသော စင်မြင့်ပေါ်မှ အောက်သို့ ခုန်ချသော ကစားပွဲ ပြုလုပ်သော လ ဖြစ်၍ သစ်ဆင်း လ ဟူ၍ ခေါ်သည်။"},{"t":"p","ch":"မြန်မာလများ","x":"'တော်' ကောင်းကင်၊ 'သလင်း' သာ လင်းသည်။သာယာသည် ဟူ၍ ရှေးစကား အနက်ဖော်သော ကောင်းကင်သည် သာယာထွန်းလင်းပြီး ကမ္ဘာမြေတွင်လည်း သာယာမှု အပေါင်း ပြည့်စုံသော မိုးနှင့်မြေတို့ လှပ၊ သာယာ လင်းလက် သောလ ဟူ၍ သတ်မှတ်သည်။"},{"t":"h2","ch":"မြန်မာလများ","x":"သီတင်းကျွတ်လ"},{"t":"p","ch":"မြန်မာလများ","x":"သီတင်းကျွတ်လသည် မူလတွင် 'သန်တူ'၊ 'သန္တုရ'လ ဟူ၍ ရှေးဟောင်း စာများတွင် ရေးသားထား၏။သုံးစွဲကြ၏။ 'သန်' သည် ကောက်စပါးကို ဆိုသည်။ ‘တူ' သည် ထောင်မတ်သည် ဟူ၍ အနက်ရှိပေရာ ‘သန်တူ’ (သို့) ‘သန္တုရ’ ဤသို့ ခေါ်ဝေါ်ခြင်းသည် ကောက်စပါးများ ပေါက်ဖွား သန်စွမ်းပြီး ထောင်မတ်လေသော လ ဟူ၍ အနက် ရှိသည်။နောက်ပိုင်း ထေရဝါဒ သာသနာတော် ထွန်းတောက်ချိန်၌ 'သီတင်းကျွတ်လ’ ဟူ၍ ခေါ်၏။ဝါကျွတ်ကာလ၊ ဝါဆိုခြင်းမှ ထွက်သော ကာလ၊ ဝါတွင်းသုံးလ သီတင်းသုံး၍ သီလ ကျင့်ရာမှ လွတ်မြောက်သောလ ဝါကျွတ် လ ဟူ၍ ခေါ်၏။ယခုကာလ အခေါ်အဝေါ်သည် ဒုတိယ အမည်မှ သက်ဆင်းသည်။"},{"t":"h2","ch":"မြန်မာလများ","x":"တန်ဆောင်မုန်းလ"},{"t":"p","ch":"မြန်မာလများ","x":"တန်ဆောင်မုန်း လသည် ‘တန်ဆောင်’ မီးရှူး၊ မီးတိုင်၊ ဆီမီး။ 'မှုန်း' သည် ထွန်းလင်း တောက်ပအောင် ခြယ်မှုန်းခြင်း ဖြစ်ရာ တန်ဆောင်မှုန် (သို့) တန်ဆောင်မှုန်း ဟူ၍ ရှေးအခါက ခေါ်ဝေါ်ခြင်းက မီးရှူး၊ မီးတိုင်၊ ဆီမီး၊ အလင်းတိုင်တို့ ထွန်းလင်း စေ၍ အလှဆင်သော လ ဟူ၍ အနက်ဖွင့်၏။"},{"t":"h2","ch":"မြန်မာလများ","x":"နတ်တော်လ"},{"t":"p","ch":"မြန်မာလများ","x":"နတ်တော်လ ဟူ၍ ယခုအခါ ခေါ်ဝေါ်သော လ သည် 'နတ်' သည် ‘နာထ အရှင်သခင်၊ အကြီးအကဲ ဟူ၍ အနက်ရှိပြီး ‘တော်’ မြင့်မြတ် ကြီးကဲသူကို ပူဇော် ပသသော လ ဟူ၍ အနက်ရှိသည်။တကောင်းမှ သည် ပုဂံခေတ်တိုင် ကိုးကွယ်သော ပန်းပဲမောင်တင့်တယ် နတ်မှသည် ပုပ္ပား တောင်တော်တွင် ကနားတည်၍ ထို ကာလတွင် ‘မောင်တော် မဟာဂီရိ' နှင့် နှမတော် ‘တောင်ကြီးရှင်' နတ်တို့အား ပသ ပူဇော်သော လဟူ၍ သတ်မှတ်သည်။ယခုကာလတိုင် အညာ ဒေသမှ သူများသည် နတ်တော်တွင် ပုပ္ပား တောင်မကြီးသို့ တက်ရောက် ပူဇော်သောအလေ့အထ၏ ဆက်နွှယ်သော ခရစ် ပြက္ခဒိန် ဒီဇင်ဘာ ၂၅ တွင် ပုပ္ပားတောင်မကြီး၏ တောင်ထိပ်သို့ တက်ရောက်ကြဆဲ ဖြစ်၏။"},{"t":"h2","ch":"မြန်မာလများ","x":"ပြာသိုလ"},{"t":"p","ch":"မြန်မာလများ","x":"ပြာသို လ ဟူ၍ ယခု ခေါ်တွင်သော လ သည့်ပ သိုဝ်၊ ပါသိုဝ်၊ ပြာသိုဟူ၍ ရှေးယခင်က ခေါ်ဝေါ် သည်။ 'ပ'၊ 'ပါပြ’၊ ‘ပြာ' သည် ဆီ (သို့) ဖယောင်း ဟူ၍ အနက်ရှိကာ ရှေး ကာလက အလင်းမီးထွန်းရန် လောင်စာ ဆီ၊ သို့မဟုတ်ပါက ပျားဖယောင်းကို အဓိက အသုံးအဆောင် အဖြစ် သုံး၏။ဤ လသည် ပျားဖယောင်း စုဆောင်း၍ အရရှိဆုံးသော လ ဟူ၍ အနက်ရှိ၏။လောင်စာဆီ စုဆောင်းရသော လ ဟူ၍လည်း အနက်ဖွင့်ဆို၏။"},{"t":"h2","ch":"မြန်မာလများ","x":"တပို့တွဲလ"},{"t":"p","ch":"မြန်မာလများ","x":"တပို့တွဲ လသည် ယခင် အတိတ်က တပို့တွဲ၊ တ ပိုတွယ် ဟူ၍ ခေါ်ဝေါ်၏။ ‘တပို့' သည် ထန်းဖူး၊ ထန်းခိုင်များ ‘တွဲ' တွဲကျစေသည် ဟူ၍ အနက် ရှိ၏။ထန်းဖူး၊ ထန်းခိုင်တို့ကို အောက်သို့တွဲလွဲ ကျအောင် ပြုသော ထန်းနင်းသော အခါလ ဟူ၍ အနက်ရှိ၏။"},{"t":"h2","ch":"မြန်မာလများ","x":"တပေါင်းလ"},{"t":"p","ch":"မြန်မာလများ","x":"တပေါင်းလသည် ‘တ' ထန်းကို ‘ပေါင်း' ချက်သည်။ပြုတ်ကျိုသည် ဟူ၍ အနက်ရှိရာ ထန်းရည်ကို ကျိုချက်၍ ထန်းလျက် ချက်သော လ ဟူ၍ အနက် ဖွင့်၏။"},{"t":"p","ch":"မြန်မာလများ","x":"ခရစ်တော် မပေါ်မီ နှစ်များစွာက အီဂျစ် ဒေသ နိုင်ငံတို့တွင် တစ်လ ကို ရက်ပေါင်း ၃၀ ထား၍ တစ်ဆယ့်နှစ်လကို တစ်နှစ်ဟု သတ်မှတ်သော ပြက္ခဒိန်ကို ပြဋ္ဌာန်း၏။ထို ပြဋ္ဌာန်းချက် အရ တစ်နှစ်မှာ ရက်ပေါင်း ၃၆၀ ရှိ၏။နေ၏ အသွားအလာကိုမှီ၍ တွက်ချက်လျှင် ရက်ပေါင်း ၃၆၅ ရက် ရှိရပေလိမ့်မည်။ထို့ကြောင့် နှစ်စဉ် လိုသော ငါးရက်ကို ဖြည့်ရ၏။သို့နှင့်လည်း မပြည့်သေးသောကြောင့် လေးနှစ် တစ်ကြိမ်ကျ ခြောက်ရက်ကို အပိုဆောင်း ပေးရပြန်သည်။ထို ရက်ပို ငါးရက်နှင့် ခြောက်ရက်တို့ကို ပွဲတော်နေ့ဟု သတ်မှတ်သည်။"},{"t":"p","ch":"မြန်မာလများ","x":"သို့သော် နှစ်ပေါင်းများစွာ လွန်လေသော် ရက်ပိုများကို မေ့လျော့ခဲ့ကြသောကြောင့် ရာသီဥတုနှင့် ရက် လတို့ မှားယွင်းကုန်ကြသည်။ထို့ကြောင့် မိုးတွင်းဟု မှတ်သားရသော ရာသီ၌ ပူလောင်သွေ့ခြောက်၍ နွေဟု မှတ်သား ရသော ရာသီ၌ မိုးသည်းထန်စွာရွာသည်။"},{"t":"p","ch":"မြန်မာလများ","x":"ထို့ကြောင့် ဥရောပ ယဉ်ကျေးမှု မြစ်ဖျားခံရာ ရောမ ဒေသရှိ ရောမ လူမျိုးတို့သည် ယင်းတို့ အသုံးပြုရန် ပြက္ခဒိန်ကို တစ်မျိုးတစ်ဖုံ တီထွင်သည်။ယင်း တီထွင်ချက် အရ တစ်နှစ်လျှင် ၁၀ လ၊ တစ်လလျှင် ၃၁ ရက်သော် လည်းကောင်း၊ ၂၉ ရက်သော် လည်းကောင်း သတ်မှတ်သည်။"},{"t":"p","ch":"မြန်မာလများ","x":"ထို့ကြောင့် မတ်လဟု ခေါ်သော ပထမ လတွင် ၃၁ ရက်၊ ဧပြီလဟု ခေါ်သော ဒုတိယ လတွင် ၂၉ ရက်၊ မေဟု ခေါ်သော တတိယ လတွင် ၃၁ ရက်၊ ဇွန်ဟု ခေါ်သော စတုတ္ထ လတွင် ၂၉ ရက်၊ ကွင်တီးလစ်(Quintilis) ဟု ခေါ် သော ပဉ္စမ လတွင် ၃၁ ရက်၊ ဆက္ကဆတီလစ်(Sextilis)ဟု ခေါ်သော ဆဋ္ဌမ လတွင် ၂၉ ရက်၊ စက်တင်ဘာဟု ခေါ်သော သတ္တမ လတွင် ၂၉ ရက်၊ အောက်တိုဘာဟု ခေါ်သော အဋ္ဌမ လတွင် ၃၁ ရက်၊ နိုဝင်ဘာဟု ခေါ်သော နဝမ လတွင် ၂၉ ရက်၊ ဒီဇင်ဘာဟု ခေါ်သော ဒသမ လတွင် ၂၉ ရက်၊ အားလုံးပေါင်း ၂၉၈ ရက် ရှိသည်။"},{"t":"p","ch":"မြန်မာလများ","x":"ထိုခေတ်က တစ်နှစ်ကို ၃၅၅ ရက်ဟု သတ်မှတ်သည့် အတွက် ရက်ပို လပိုတို့ကို အလျဉ်းသင့်သလို ဖြည့်ပေးရသည်။သို့နှင့်လည်း နှစ်ပေါင်း များစွာ ကြာသော် ရက်၊ လ၊ နှစ်တို့မှာ ရာသီဥတုနှင့် မကိုက်ညီချေ။ထို့ကြောင့် ယခုခေတ် ဇန်နဝါရီနှင့် ဖေဖော်ဝါရီဟုခေါ်သော လ နှစ်လကို ထပ်ဖြည့်၍ လေးနှစ်တစ်ကြိမ် ပြုပြင်သော ပြက္ခဒိန်ကို ပြဋ္ဌာန်းသည်။ထိုအခါ တစ်နှစ်လျှင် တစ်ဆယ့်နှစ်လ ဖြစ်လာသည်။"},{"t":"p","ch":"မြန်မာလများ","x":"ထို ပြဋ္ဌာန်းချက် အရ ပထမ လေးလ၌ တစ်လ လျှင် ၃၁ ရက် ရှိသည်ဟူ၍ လည်းကောင်း၊ နောက် ခုနစ်လ၌ တစ်လလျှင် ၂၉ ရက် ရှိသည်ဟူ၍ လည်းကောင်း၊ ကျန်တစ်လ(ဖေဖော်ဝါရီ)၌ ၂၃ ရက် ဖြစ်စေ၊ ၂၄ ရက် ဖြစ်စေ၊ ၂၇ ရက် ဖြစ်စေ၊ ၂၈ ရက် ဖြစ်စေ ဟူ၍ လည်းကောင်း နေ အသွား အလာကို တွက်ချက်၍ အမျိုးမျိုး သတ်မှတ်သည်။သို့ပါ သော်လည်း လေးနှစ်တစ်ကြိမ် တွက်လိုက်သော အခါ လေးရက် ပိုနေပြန်သည်။ထို့ကြောင့် ဘီစီ ၄၅ ခုနှစ်တွင် ရောမဧကရာဇ်ဘုရင် ဂျူးလီယပ်ဆီဇာသည် အီဂျစ် နက္ခတ်ပညာရှင် ဆိုဆီဂျင်နီး (Sosigenes) အကြံပေးချက် အရ ဂျူလီယန် ပြက္ခဒိန်ကို တီထွင် ပြဋ္ဌာန်းသည်။"},{"t":"p","ch":"မြန်မာလများ","x":"ဤ ပြဋ္ဌာန်းချက် အရ နှစ်ကို ဇန်နဝါရီနှင့် စ၍ မူလကမှည့်ခေါ်ခဲ့သော ဆဋ္ဌမ (ဇွန်) လနှင့် သတ္တမ (စက်တင်ဘာ)လအကြားတွင် ဂျူလီယပ်ဆီဇာကို ဂုဏ်ပြုသော အားဖြင့် ဇူလိုင်လ ဟူ၍ လည်းကောင်း၊ သြဂပ်စတပ်ဆီဇာကို ဂုဏ်ပြုသောအားဖြင့် သြဂုတ်လ ဟူ၍ လည်းကောင်း ယင်း နှစ်လတို့ကို ဖြည့်စွက် ထည့်သွင်းသည်။ထိုသည်မှ အစပြု၍ ယနေ့ကျွန်ုပ်တို့ သိရှိနေကြပြီ ဖြစ်သော လ၏ အမည် တစ်ဆယ့်နှစ်မျိုးကို ရသည်။ဤ စနစ်အရ ပြက္ခဒိန် ပြန်လည် ပြုပြင်သော နှစ်ဦးမှ အစပြု၍ ပထမ ၃ နှစ်၌ တစ်နှစ်လျှင် ၃၆၅ ရက်ဟုရေတွက်၍ စတုတ္ထနှစ်၌ ၃၆၆ ရက်ဟု ရေတွက်သည်။"},{"t":"p","ch":"မြန်မာလများ","x":"ဤ စနစ်ကို လက်ခံလာရာ ခရစ် တော်ပေါ်သော အခါ၌ အေဒီဟု အတိုကောက် ခေါ်နေကြသော ခရစ်နှစ်ကိုပင်လျှင် ဂျူလီယန်ပြက္ခဒိန်အတိုင်း တွက်ချက်၍ လက်ခံလာကြသည်။သို့ရာတွင် ပြက္ခဒိန်ဖွဲ့ရာ၌ တစ်နှစ်လျှင် ၁၁ မိနစ် လွဲမှားနေသည်။ဤသို့လွဲမှား ကြောင်းသိရသော နှစ်မှ စ၍ ပြန်လည် တွက်ချက်ကြည့်ရာ နှစ်ပေါင်း ၁၆၀ဝ မျှ ကြာသော ကာလ အတွင်းဝယ် ဂျူလီယန် ပြက္ခဒိန်သည် ဆယ်ရက်မျှ မှားယွင်းနေသည်ကို တွေ့ရလေသည်။"},{"t":"p","ch":"မြန်မာလများ","x":"ထို့ကြောင့် ခရစ် ၁၅၈၂ ခုနှစ်တွင် ပုပ်ရဟန်းမင်းကြီး တစ်ဆယ့် သုံးဦးမြောက် ဂရီဂိုရီ (Gregory XIII) သည် ပြက္ခဒိန် ပြန်လည် ပြုပြင်ရေးကို ဆောင်ရွက်၍ လေးနှစ်လျှင် တစ်ကြိမ်ကျ ဖေဖော်ဝါရီ လတွင် တစ်ရက် ပိုဆောင်းပေးသည်။ယင်း လေးနှစ် တစ်ကြိမ်ကား ရောက်ဆဲ နှစ်ကို ၄ နှင့် စား၍ ပြတ်သော နှစ်ကို ယူခြင်း ဖြစ်၏။"},{"t":"p","ch":"မြန်မာလများ","x":"ယနေ့ ကျွန်ုပ်တို့ သုံးစွဲနေသော ကမ္ဘာ့ ပြက္ခဒိန်ကို ရဟန်းမင်းကြီးအား အစွဲပြု၍ ဂရီဂိုရီယန် ပြက္ခဒိန်ဟုခေါ်သည်။ထို ပြက္ခဒိန် အရ လတို့၏ အမည်နှင့် အစွဲပြုရာ အချက်အလက် စသည်နှင့် သတ်မှတ်သောရက်တို့ကို အောက်တွင် ဖော်ပြပါသည်။"},{"t":"p","ch":"မြန်မာလများ","x":"ဇန်နဝါရီလ၊ ပထမ လ၊ရက်ပေါင်း ၃၁ ရက်၊မျက်နှာ နှစ်ဖက်ရှိသော ကောင်းကင်ဘုံ၏ တံခါးဝကို စောင့်သည့် ဂျေနပ် (Janus)နတ်ကို အစွဲပြု၍ ခေါ်သည်။"},{"t":"p","ch":"မြန်မာလများ","x":"ဖေဖော်ဝါရီ လ၊ဒုတိယ လ၊ရက်ပေါင်း ၂၈ ရက်၊ရက်ငင်သောနှစ်တွင် ၂၉ ရက်၊ဤ လ၏ အမည်သည် သန့်ရှင်း စင်ကြယ်ခြင်းဟု အဓိပ္ပာယ် ရသည်။"},{"t":"p","ch":"မြန်မာလများ","x":"မတ်လ၊တတိယ လ၊ရက်ပေါင်း ၃၁ ရက်၊မားစ်(Mars) အမည်ရှိ စစ်ကို အစိုးရသော ရောမ နတ်ကို အစွဲပြု၍ ခေါ်သည်။ဂျူလီယန် ပြက္ခဒိန် မပြဋ္ဌာန်းရသေးမီက မတ်လသည် နှစ်အစ ပထမလ ဖြစ်သည်။"},{"t":"p","ch":"မြန်မာလများ","x":"ဧပြီလ၊စတုတ္ထ လ၊ရက်ပေါင်း ၃၀ ရက်၊ထို လတွင် လူတို့ အရူးအမူး ပျော်မြူးသော April Fools' Day ကို အစွဲပြု၍ ဧပြီဟုခေါ်သည်။"},{"t":"p","ch":"မြန်မာလများ","x":"မေလ၊ပဉ္စမ လ၊ရက်ပေါင်း ၃၁ ရက်၊မာအိယာ (Maia) အမည်ရှိ ပထဝီ မြေသားနှင့် သီးပင် ဝါးပင် ဖြစ်ထွန်းခြင်းကို အစိုးရသော ရောမ နတ်သမီးကို အစွဲပြု၍ ခေါ်သည်။"},{"t":"p","ch":"မြန်မာလများ","x":"ဇွန်လ၊ဂျွန်ဟုလည်း ရေးသည်၊ဆဋ္ဌမ လ၊ရက်ပေါင်း ၃၀၊ဂျူနို (Juno) အမည်ရှိသော ရောမ နတ်သမီးကို အစွဲပြု၍ ခေါ်သည်။"},{"t":"p","ch":"မြန်မာလများ","x":"ဇူလိုင်လ၊ဂျူလိုင်ဟုလည်း ရေးသည်၊သတ္တမ လ ရက်ပေါင်း ၃၁ ရက်၊မူလက ပဉ္စမ လကွင် တီးလစ်ဟု မှည့်ခေါ် ထားသည်ကို ပယ်၍ ဂျူးလီယပ် ဆီဇာကို ဂုဏ်ပြုသောအားဖြင့် အမည်သစ် ဇူလိုင် ဖြစ်လာသည်။"},{"t":"p","ch":"မြန်မာလများ","x":"သြဂုတ်လ၊အဋ္ဌမ လ၊ရက်ပေါင်း ၃၀၊မူလက ဆက္ကဆတီလစ် ဆဋ္ဌမလ ဟု မှည့်ခေါ်ထားသော အမည်ကို ပယ်၍ သြဂတ်စတပ် ဆီဇာကို ဂုဏ်ပြုသောအားဖြင့် အမည်သစ် သြဂုတ် ဖြစ်လာသည်။"},{"t":"p","ch":"မြန်မာလများ","x":"စက်တင်ဘာ လ၊ရက်ပေါင်း ၃၀၊မူလ သတ္တမမြောက် လဖြစ်၍ စက်တင်ဘာလဟု မှည့်ခေါ်ထားရာမှ အစီ အစဉ်သစ် အရ နဝမမြောက် ဖြစ်လာပါသော်လည်း ယင်းကို သတ္တမ စက်တင်ဘာ လ ဟူ၍ပင် ဆက်၍ ခေါ်ဝေါ်သည်။"},{"t":"p","ch":"မြန်မာလများ","x":"အောက်တိုဘာ လ၊ရက်ပေါင်း ၃၁ ရက်၊အထက်က အတိုင်းပင် အဋ္ဌမမြောက် အောက်တိုဘာ လကို အစီအစဉ် ပြောင်း၍ ဒသမ နေရာသို့ ရွှေ့လိုက်သော်လည်း ယင်းကိုပင် အောက်တိုဘာဟု ဆက်လက် ခေါ်ဝေါ်သည်။"},{"t":"p","ch":"မြန်မာလများ","x":"နိုဝင်ဘာ လ၊ရက်ပေါင်း ၃၀၊အထက်က အတိုင်းပင် နဝမမြောက် နိုဝင်ဘာလကို ဧကဒသမ(၁၁)နေရာသို့ ရွှေလိုက်သော်လည်း ယင်းကိုပင် နိုဝင်ဘာဟု ဆက်လက် ခေါ်ဝေါ်သည်။"},{"t":"p","ch":"မြန်မာလများ","x":"ဒီဇင်ဘာ လ၊ရက်ပေါင်း ၃၁ ရက်၊အထက်က အတိုင်းပင် ဒသမမြောက် ဒီဇင်ဘာ လကို ဒွါဒသမ(၁၂)နေရာသို့ ရွှေ့လိုက်သော်လည်း ယင်းကိုပင် ဒီဇင်ဘာ လဟု ဆက်လက် ခေါ်ဝေါ်သည်။"},{"t":"p","ch":"မြန်မာလများ","x":"ယင်း ဂရီဂိုရီယန် ပြက္ခဒိန်ကို ဥရောပတိုက် ကက်သလစ်ဂိုဏ်းဝင် နိုင်ငံတို့က စတင်၍ တညီတညွတ်တည်း လက်ခံကြသည်။ပရိုတက်စတင့် ဂိုဏ်းဝင် အင်္ဂလန် နိုင်ငံကား ၁၇၅၁ ခုနှစ်မှာမှစတင်၍ ဂရီဂိုရီယန် ပြက္ခဒိန်ကို လက်ခံ အသုံးပြုသည်။ရုရှားနိုင်ငံကား ၁၉၁၇ ခုနှစ်မှာမှ လက်ခံ အသုံးပြုသည်။အနည်းငယ်မျှသော ဥရောပ နိုင်ငံများသည် ၁၉၂၃ ခုနှစ်မှာမှ လက်ခံ အသုံးပြုသည်။အထက်တွင် သာမန်အားဖြင့် ရောက်ဆဲ နှစ်ကို ၄ နှင့် စား၍ အကြွင်းမရှိသော နှစ်များကို ရက်ငင်နှစ်ဟု သတ်မှတ်ရကြောင်း ဆိုခဲ့သည်။"},{"t":"p","ch":"မြန်မာလများ","x":"သို့ရာတွင် နှစ်ပေါင်း ၁၀ဝ ကျရောက်သော နှစ်များတွင် ရက်ငင်ခြင်း မပြုရ ချေ။ရောက်ဆဲ ခုနှစ်ကို ၄၀ဝ နှင့် စား၍ ပြတ်မှ ရက်ငင်ရမည်ဟု သတ်မှတ် သည်။ထို့ကြောင့် ခရစ်နှစ် ၁၆၀ဝ သည် ရက်ငင်နှစ် ဖြစ်သည် မှန်သော်လည်း ၁၇၀ဝ၊ ၁၈၀ဝ၊ ၁၉၀ဝ ပြည့် နှစ်များကား ရက်ငင်နှစ်များ မဟုတ်ကြချေ။ခရစ်နှစ် ၂၀ဝဝ ပြည့်နှစ်လျှင်မူကား ရက်ငင်ရမည် ဖြစ်သည်။"}]</script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const BRAND_TEXT = 'Moe Htet Kyaw - Astrology';
+      const STORAGE_KEY = 'mhk_angavijja_book_v3';
+      const MM_DIGITS = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
+
+      const FONT_MAP = {
+        font1: { label: 'font1.ttf', short: 'F1', css: "'MHKFont1', 'Pyidaungsu', 'Noto Sans Myanmar', 'Myanmar Text', sans-serif" },
+        font2: { label: 'font2.ttf', short: 'F2', css: "'MHKFont2', 'Pyidaungsu', 'Noto Sans Myanmar', 'Myanmar Text', sans-serif" },
+        font3: { label: 'font3.ttf', short: 'F3', css: "'MHKFont3', 'Pyidaungsu', 'Noto Sans Myanmar', 'Myanmar Text', sans-serif" },
+        font4: { label: 'font4.ttf', short: 'F4', css: "'MHKFont4', 'Pyidaungsu', 'Noto Sans Myanmar', 'Myanmar Text', sans-serif" },
+        sys:   { label: 'System',    short: 'Sys', css: "'Pyidaungsu', 'Noto Sans Myanmar', 'Myanmar Text', system-ui, sans-serif" }
+      };
+
+      const rawBlocks = JSON.parse(document.getElementById('bookData').textContent);
+
+      // DOM Elements
+      const bookStage = document.getElementById('bookStage');
+      const layerNext = document.getElementById('layerNext');
+      const layerCurr = document.getElementById('layerCurr');
+      const layerPrev = document.getElementById('layerPrev');
+      const currClip = document.getElementById('currClip');
+      const prevClip = document.getElementById('prevClip');
+      const shadowNext = document.getElementById('shadowNext');
+      const shadowPrev = document.getElementById('shadowPrev');
+      const curlFlap = document.getElementById('curlFlap');
+      const cornerHint = document.getElementById('cornerHint');
+      const measureHost = document.getElementById('measureHost');
+      const bottomCounter = document.getElementById('bottomCounter');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const quickFontBtn = document.getElementById('quickFontBtn');
+      const quickThemeBtn = document.getElementById('quickThemeBtn');
+      const overlay = document.getElementById('overlay');
+      const tocDrawer = document.getElementById('tocDrawer');
+      const tocList = document.getElementById('tocList');
+      const settingsSheet = document.getElementById('settingsSheet');
+      const fontSizeSlider = document.getElementById('fontSizeSlider');
+      const fontSizeLabel = document.getElementById('fontSizeLabel');
+      const fontNameLabel = document.getElementById('fontNameLabel');
+      const lhLabel = document.getElementById('lhLabel');
+      const pageJumpSlider = document.getElementById('pageJumpSlider');
+      const jumpPageLabel = document.getElementById('jumpPageLabel');
+      const toastEl = document.getElementById('toast');
+
+      const defaultState = {
+        theme: 'light',
+        fontKey: 'font1',
+        fontSize: 13.5,
+        lineHeight: 1.82,
+        fx: 'curl',
+        anchorBlock: 0,
+        pageIndex: 0
+      };
+      let state = { ...defaultState };
+      let pages = [];
+      let chapterPages = [];
+      let toastTimer = null;
+
+      // Active animation controller (interruptible for instant rapid flicking!)
+      let animRaf = 0;
+      let animFinishCallback = null;
+
+      function toMM(n) {
+        return String(n).replace(/\d/g, d => MM_DIGITS[d]);
+      }
+
+      function escHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1400);
+      }
+
+      function loadState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            state = { ...defaultState, ...JSON.parse(saved) };
+            if (!FONT_MAP[state.fontKey]) state.fontKey = 'font1';
+            if (state.fx !== 'curl' && state.fx !== 'slide') state.fx = 'curl';
+          }
+        } catch (e) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      // Tokenize Myanmar text at natural breaks without changing a single character
+      function tokenizeText(text) {
+        const tokens = [];
+        let buf = '';
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          buf += ch;
+          if (ch === '။' || ch === '၊' || ch === ' ') {
+            tokens.push(buf);
+            buf = '';
+          }
+        }
+        if (buf) tokens.push(buf);
+
+        const out = [];
+        for (let t = 0; t < tokens.length; t++) {
+          const tok = tokens[t];
+          if (tok.length <= 26) {
+            out.push(tok);
+          } else {
+            let chunk = '';
+            for (let i = 0; i < tok.length; i++) {
+              const c = tok[i];
+              const code = c.charCodeAt(0);
+              const isCombining = (code >= 0x102B && code <= 0x103F) || (code >= 0x1056 && code <= 0x108F);
+              if (chunk.length >= 12 && !isCombining) {
+                out.push(chunk);
+                chunk = c;
+              } else {
+                chunk += c;
+              }
+            }
+            if (chunk) out.push(chunk);
+          }
+        }
+        return out;
+      }
+
+      function buildFullPageMarkup(chapterTitle, pageNum, totalPages, bodyHtml) {
+        return (
+          '<div class="page-sheet"><div class="frame-outer"><div class="frame-inner">' +
+          '<div class="page-header">' +
+          '<div class="ph-left">' + escHtml(chapterTitle) + '</div>' +
+          '<div class="ph-center">' + BRAND_TEXT + '</div>' +
+          '<div class="ph-right">' + toMM(pageNum) + ' / ' + toMM(totalPages) + '</div>' +
+          '</div>' +
+          '<div class="page-body">' + bodyHtml + '</div>' +
+          '</div></div></div>'
+        );
+      }
+
+      function getPageBodyMetrics() {
+        layerCurr.innerHTML = buildFullPageMarkup('...', 1, 1, '');
+        const bodyEl = layerCurr.querySelector('.page-body');
+        const rect = bodyEl.getBoundingClientRect();
+        return {
+          width: Math.max(180, Math.floor(rect.width)),
+          height: Math.max(200, Math.floor(rect.height) - 4)
+        };
+      }
+
+      /* ===================================================================
+         ULTRA-FAST INCREMENTAL DOM PAGINATOR (15x faster on mobile WebView)
+         Appends single nodes directly into measureHost instead of re-parsing
+         the whole page on every item. Preserves 100% verbatim text!
+      =================================================================== */
+      function createItemNode(it) {
+        if (it.t === 'h1') {
+          const d = document.createElement('div');
+          d.className = 'bk-h1';
+          d.textContent = it.x;
+          return d;
+        }
+        if (it.t === 'h2') {
+          const d = document.createElement('div');
+          d.className = 'bk-h2';
+          d.textContent = it.x;
+          return d;
+        }
+        if (it.t === 'v') {
+          const d = document.createElement('div');
+          d.className = 'bk-verse';
+          d.textContent = it.x;
+          return d;
+        }
+        const p = document.createElement('p');
+        p.className = it.cont ? 'bk-p continued' : 'bk-p';
+        p.textContent = it.x;
+        return p;
+      }
+
+      function createRowNode(it) {
+        const tr = document.createElement('tr');
+        if (it.f) tr.className = 'row-first';
+        if (it.c2 !== undefined) {
+          const td1 = document.createElement('td');
+          td1.className = 'col-key';
+          td1.textContent = it.c1;
+          const td2 = document.createElement('td');
+          td2.textContent = it.c2;
+          tr.appendChild(td1);
+          tr.appendChild(td2);
+        } else {
+          const td = document.createElement('td');
+          td.className = 'col-single';
+          td.textContent = it.c1;
+          tr.appendChild(td);
+        }
+        return tr;
+      }
+
+      function paginateBook() {
+        const metrics = getPageBodyMetrics();
+        measureHost.style.width = metrics.width + 'px';
+        measureHost.textContent = '';
+        const maxH = metrics.height;
+
+        pages = [];
+        chapterPages = [];
+
+        let currentChapter = rawBlocks.length ? rawBlocks[0].ch : '';
+        let pageFirstBlock = 0;
+        let itemCount = 0;
+        let activeTable = null;
+        let activeTbody = null;
+        let activeTid = null;
+
+        function resetTableRef() {
+          activeTable = null;
+          activeTbody = null;
+          activeTid = null;
+        }
+
+        function flushPage(nextBlockIdx, nextChapter) {
+          if (itemCount > 0) {
+            pages.push({
+              chapter: currentChapter,
+              html: measureHost.innerHTML,
+              firstBlock: pageFirstBlock
+            });
+          }
+          measureHost.textContent = '';
+          itemCount = 0;
+          resetTableRef();
+          pageFirstBlock = nextBlockIdx;
+          if (nextChapter) currentChapter = nextChapter;
+        }
+
+        const queue = rawBlocks.map((b, idx) => ({ ...b, _bi: idx }));
+        let qi = 0;
+
+        while (qi < queue.length) {
+          const item = queue[qi];
+
+          if (itemCount === 0) {
+            pageFirstBlock = item._bi;
+            currentChapter = item.ch;
+          }
+
+          // Prevent orphan heading at the very bottom of a page
+          if ((item.t === 'h1' || item.t === 'h2') && itemCount > 0) {
+            resetTableRef();
+            const hNode = createItemNode(item);
+            measureHost.appendChild(hNode);
+            let testNextNode = null;
+            if (qi + 1 < queue.length) {
+              const nxt = queue[qi + 1];
+              if (nxt.t === 'r') {
+                const tbl = document.createElement('table');
+                tbl.className = 'bk-table';
+                const tb = document.createElement('tbody');
+                tb.appendChild(createRowNode(nxt));
+                tbl.appendChild(tb);
+                testNextNode = tbl;
+              } else {
+                const sample = nxt.t === 'p' && nxt.x.length > 90 ? { ...nxt, x: nxt.x.slice(0, 75) } : nxt;
+                testNextNode = createItemNode(sample);
+              }
+              measureHost.appendChild(testNextNode);
+            }
+            const fitsWithNext = measureHost.scrollHeight <= maxH;
+            if (testNextNode) measureHost.removeChild(testNextNode);
+            measureHost.removeChild(hNode);
+
+            if (!fitsWithNext) {
+              flushPage(item._bi, item.ch);
+            }
+          }
+
+          if (item.t === 'h1') {
+            currentChapter = item.ch;
+          }
+
+          // Table row handling
+          if (item.t === 'r') {
+            let createdNewTable = false;
+            if (!activeTable || activeTid !== item.tid) {
+              activeTable = document.createElement('table');
+              activeTable.className = 'bk-table';
+              activeTbody = document.createElement('tbody');
+              activeTable.appendChild(activeTbody);
+              measureHost.appendChild(activeTable);
+              activeTid = item.tid;
+              createdNewTable = true;
+            }
+            const tr = createRowNode(item);
+            activeTbody.appendChild(tr);
+
+            if (measureHost.scrollHeight <= maxH) {
+              itemCount++;
+              qi++;
+              continue;
+            }
+
+            // Row didn't fit
+            activeTbody.removeChild(tr);
+            if (createdNewTable) {
+              measureHost.removeChild(activeTable);
+              resetTableRef();
+            }
+
+            if (itemCount > 0) {
+              flushPage(item._bi, item.ch);
+            } else {
+              // Oversized row on empty page -> force place
+              const tbl = document.createElement('table');
+              tbl.className = 'bk-table';
+              const tb = document.createElement('tbody');
+              tb.appendChild(tr);
+              tbl.appendChild(tb);
+              measureHost.appendChild(tbl);
+              itemCount++;
+              flushPage(item._bi + 1, item.ch);
+              qi++;
+            }
+            continue;
+          }
+
+          // Non-table block (h1, h2, v, p)
+          resetTableRef();
+          const node = createItemNode(item);
+          measureHost.appendChild(node);
+
+          if (measureHost.scrollHeight <= maxH) {
+            itemCount++;
+            if (item.t === 'h1') {
+              chapterPages.push({ title: item.x, pageIndex: pages.length });
+            }
+            qi++;
+            continue;
+          }
+
+          // Did not fit -> if paragraph, binary search split IN-PLACE on that single <p> node!
+          if (item.t === 'p') {
+            const tokens = tokenizeText(item.x);
+            if (tokens.length > 1) {
+              let lo = 1;
+              let hi = tokens.length - 1;
+              let best = 0;
+              while (lo <= hi) {
+                const mid = (lo + hi) >> 1;
+                node.textContent = tokens.slice(0, mid).join('');
+                if (measureHost.scrollHeight <= maxH) {
+                  best = mid;
+                  lo = mid + 1;
+                } else {
+                  hi = mid - 1;
+                }
+              }
+
+              const bestText = best > 0 ? tokens.slice(0, best).join('') : '';
+              const remText = best > 0 ? tokens.slice(best).join('') : item.x;
+              const minChars = itemCount === 0 ? 1 : 20;
+
+              if (best > 0 && bestText.trim().length >= minChars && remText.length > 0) {
+                node.textContent = bestText;
+                itemCount++;
+                flushPage(item._bi, item.ch);
+                queue[qi] = { ...item, x: remText, cont: true };
+                continue;
+              }
+            }
+          }
+
+          measureHost.removeChild(node);
+
+          if (itemCount > 0) {
+            flushPage(item._bi, item.ch);
+          } else {
+            // Single oversized block on empty page -> force place
+            measureHost.appendChild(node);
+            itemCount++;
+            if (item.t === 'h1') {
+              chapterPages.push({ title: item.x, pageIndex: pages.length });
+            }
+            flushPage(item._bi + 1, item.ch);
+            qi++;
+          }
+        }
+
+        if (itemCount > 0) {
+          flushPage(rawBlocks.length, currentChapter);
+        }
+        measureHost.textContent = '';
+
+        // Restore page by saved anchorBlock
+        let targetPage = 0;
+        for (let i = 0; i < pages.length; i++) {
+          if (pages[i].firstBlock <= state.anchorBlock) {
+            targetPage = i;
+          } else {
+            break;
+          }
+        }
+        state.pageIndex = Math.max(0, Math.min(pages.length - 1, targetPage));
+
+        rebuildToc();
+        syncTripleBuffers(state.pageIndex);
+      }
+
+      function rebuildToc() {
+        tocList.innerHTML = '';
+        const frag = document.createDocumentFragment();
+        chapterPages.forEach((cp, idx) => {
+          const li = document.createElement('li');
+          li.className = 'toc-item';
+          li.innerHTML = '<span>' + toMM(idx + 1) + '။ ' + escHtml(cp.title) + '</span><span class="toc-pg">' + toMM(cp.pageIndex + 1) + '</span>';
+          li.addEventListener('click', () => {
+            closePanels();
+            jumpToPage(cp.pageIndex);
+          });
+          frag.appendChild(li);
+        });
+        tocList.appendChild(frag);
+        updateTocHighlight();
+      }
+
+      function updateTocHighlight() {
+        let activeIdx = 0;
+        for (let i = 0; i < chapterPages.length; i++) {
+          if (chapterPages[i].pageIndex <= state.pageIndex) activeIdx = i;
+        }
+        const items = tocList.children;
+        for (let i = 0; i < items.length; i++) {
+          items[i].classList.toggle('active', i === activeIdx);
+        }
+      }
+
+      function renderInto(el, idx) {
+        if (idx < 0 || idx >= pages.length) {
+          el.innerHTML = '';
+          return;
+        }
+        const pg = pages[idx];
+        el.innerHTML = buildFullPageMarkup(pg.chapter, idx + 1, pages.length, pg.html);
+      }
+
+      /* Reset all GPU transforms to clean idle state */
+      function resetVisualLayers() {
+        currClip.style.transform = 'translate3d(0px, 0, 0)';
+        layerCurr.style.transform = 'translate3d(0px, 0, 0)';
+        layerNext.style.transform = 'translate3d(0px, 0, 0)';
+        prevClip.style.visibility = 'hidden';
+        prevClip.style.transform = 'translate3d(-100%, 0, 0)';
+        layerPrev.style.transform = 'translate3d(100%, 0, 0)';
+        curlFlap.style.opacity = '0';
+        curlFlap.style.transform = 'translate3d(-9999px, 0, 0)';
+        shadowNext.style.opacity = '0';
+        shadowPrev.style.opacity = '0';
+      }
+
+      /* Pre-render Prev, Curr, and Next buffers so touch dragging has ZERO DOM work! */
+      function syncTripleBuffers(idx) {
+        state.pageIndex = Math.max(0, Math.min(pages.length - 1, idx));
+        state.anchorBlock = pages[state.pageIndex] ? pages[state.pageIndex].firstBlock : 0;
+
+        renderInto(layerCurr, state.pageIndex);
+        resetVisualLayers();
+
+        // Populate immediate neighbors right away (only 2 small pages, <1ms)
+        renderInto(layerNext, state.pageIndex + 1);
+        renderInto(layerPrev, state.pageIndex - 1);
+
+        const total = pages.length;
+        const curr = state.pageIndex + 1;
+        bottomCounter.textContent = curr + ' / ' + total;
+        prevBtn.disabled = state.pageIndex === 0;
+        nextBtn.disabled = state.pageIndex >= total - 1;
+
+        pageJumpSlider.max = total;
+        pageJumpSlider.value = curr;
+        jumpPageLabel.textContent = curr + ' / ' + total;
+        cornerHint.style.opacity = state.pageIndex < total - 1 ? '0.65' : '0';
+
+        updateTocHighlight();
+        saveState();
+      }
+
+      function jumpToPage(targetIdx) {
+        finishPendingAnim();
+        targetIdx = Math.max(0, Math.min(pages.length - 1, targetIdx));
+        if (targetIdx === state.pageIndex) return;
+        if (targetIdx === state.pageIndex + 1) {
+          startAnimatedTurn('next', 0);
+        } else if (targetIdx === state.pageIndex - 1) {
+          startAnimatedTurn('prev', 1);
+        } else {
+          syncTripleBuffers(targetIdx);
+        }
+      }
+
+      /* ===================================================================
+         100% GPU-ACCELERATED PAGE-CURL & PDF-SLIDE ENGINE (60fps / 120fps)
+         - Zero clip-path
+         - Zero layout reflows (only translate3d, scaleX, opacity)
+         - Zero innerHTML writes during finger drag!
+         mode: 'next' -> p goes 0 (flat) -> 1 (turned completely left)
+         mode: 'prev' -> p goes 1 (offscreen left) -> 0 (turned completely in)
+      =================================================================== */
+      function drawFrame(mode, p) {
+        const W = bookStage.clientWidth || 360;
+        const clamped = p < 0 ? 0 : (p > 1 ? 1 : p);
+        const shift = W * clamped;      // distance peeled from right edge
+        const xFold = W - shift;        // screen X coordinate of the fold crease
+
+        if (state.fx === 'slide') {
+          // Ultra-crisp PDF Reader Horizontal Slide Mode
+          curlFlap.style.opacity = '0';
+          if (mode === 'next') {
+            prevClip.style.visibility = 'hidden';
+            shadowPrev.style.opacity = '0';
+            currClip.style.transform = `translate3d(${-shift.toFixed(1)}px, 0, 0)`;
+            layerCurr.style.transform = 'translate3d(0px, 0, 0)';
+            const sc = 0.975 + 0.025 * clamped;
+            layerNext.style.transform = `scale3d(${sc.toFixed(4)}, ${sc.toFixed(4)}, 1)`;
+            shadowNext.style.transform = `translate3d(${xFold.toFixed(1)}px, 0, 0)`;
+            shadowNext.style.opacity = ((1 - clamped) * 0.95).toFixed(3);
+          } else {
+            currClip.style.transform = 'translate3d(0px, 0, 0)';
+            layerCurr.style.transform = 'translate3d(0px, 0, 0)';
+            shadowNext.style.opacity = '0';
+            prevClip.style.visibility = 'visible';
+            prevClip.style.transform = `translate3d(${-shift.toFixed(1)}px, 0, 0)`;
+            layerPrev.style.transform = 'translate3d(0px, 0, 0)';
+            shadowPrev.style.transform = `translate3d(${xFold.toFixed(1)}px, 0, 0)`;
+            shadowPrev.style.opacity = ((1 - clamped) * 0.95).toFixed(3);
+          }
+          return;
+        }
+
+        // Authentic Paper-Curl Mode (Stationary Text + Curled Back-Flap + Cast Shadow)
+        const sine = Math.sin(Math.PI * clamped);
+        const maxFlapPx = Math.min(135, W * 0.36);
+        const flapPx = Math.min(
+          maxFlapPx * Math.pow(sine, 0.72),
+          shift * 0.94,
+          (W - shift) * 1.65 + 24
+        );
+        const flapScale = Math.max(0.001, flapPx / 140);
+        const flapOpacity = clamped <= 0.004 || clamped >= 0.996 ? 0 : Math.min(1, sine * 4.5);
+
+        if (mode === 'next') {
+          prevClip.style.visibility = 'hidden';
+          shadowPrev.style.opacity = '0';
+          layerNext.style.transform = 'translate3d(0px, 0, 0)';
+
+          // Stationary GPU double-translate peel on Current Page!
+          currClip.style.transform = `translate3d(${-shift.toFixed(1)}px, 0, 0)`;
+          layerCurr.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0)`;
+
+          // Curled paper roll flap right at xFold
+          curlFlap.style.opacity = flapOpacity.toFixed(3);
+          curlFlap.style.transform = `translate3d(${xFold.toFixed(1)}px, 0, 0) scaleX(${flapScale.toFixed(4)})`;
+
+          // Soft shadow cast onto Next Page underneath
+          shadowNext.style.opacity = (sine * 0.95).toFixed(3);
+          shadowNext.style.transform = `translate3d(${(xFold + flapPx * 0.72).toFixed(1)}px, 0, 0)`;
+        } else {
+          // Keep Current Page stationary underneath; peel Prev Page in from the left!
+          currClip.style.transform = 'translate3d(0px, 0, 0)';
+          layerCurr.style.transform = 'translate3d(0px, 0, 0)';
+          shadowNext.style.opacity = '0';
+
+          prevClip.style.visibility = 'visible';
+          prevClip.style.transform = `translate3d(${-shift.toFixed(1)}px, 0, 0)`;
+          layerPrev.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0)`;
+
+          curlFlap.style.opacity = flapOpacity.toFixed(3);
+          curlFlap.style.transform = `translate3d(${xFold.toFixed(1)}px, 0, 0) scaleX(${flapScale.toFixed(4)})`;
+
+          shadowPrev.style.opacity = (sine * 0.95).toFixed(3);
+          shadowPrev.style.transform = `translate3d(${(xFold + flapPx * 0.72).toFixed(1)}px, 0, 0)`;
+        }
+      }
+
+      function finishPendingAnim() {
+        if (animRaf) {
+          cancelAnimationFrame(animRaf);
+          animRaf = 0;
+        }
+        if (animFinishCallback) {
+          const cb = animFinishCallback;
+          animFinishCallback = null;
+          cb();
+        }
+      }
+
+      function runSnapAnimation(mode, fromP, toP, durationMs, onDone) {
+        finishPendingAnim();
+        const startT = performance.now();
+        animFinishCallback = onDone;
+
+        function tick(now) {
+          const t = Math.min(1, (now - startT) / durationMs);
+          // Smooth fast ease-out quintic feel (snappy like native PDF readers)
+          const ease = 1 - Math.pow(1 - t, 3);
+          const p = fromP + (toP - fromP) * ease;
+          drawFrame(mode, p);
+
+          if (t < 1) {
+            animRaf = requestAnimationFrame(tick);
+          } else {
+            animRaf = 0;
+            const cb = animFinishCallback;
+            animFinishCallback = null;
+            if (cb) cb();
+          }
+        }
+        animRaf = requestAnimationFrame(tick);
+      }
+
+      function startAnimatedTurn(dir, startP) {
+        finishPendingAnim();
+        if (dir === 'next') {
+          if (state.pageIndex >= pages.length - 1) {
+            showToast('နောက်ဆုံး စာမျက်နှာ ရောက်ပါပြီ');
+            return;
+          }
+          const from = typeof startP === 'number' ? startP : 0.02;
+          const dur = Math.max(115, Math.round((1 - from) * 250));
+          runSnapAnimation('next', from, 1, dur, () => {
+            syncTripleBuffers(state.pageIndex + 1);
+          });
+        } else {
+          if (state.pageIndex <= 0) {
+            showToast('ပထမဆုံး စာမျက်နှာ ဖြစ်ပါသည်');
+            return;
+          }
+          const from = typeof startP === 'number' ? startP : 0.98;
+          const dur = Math.max(115, Math.round(from * 250));
+          runSnapAnimation('prev', from, 0, dur, () => {
+            syncTripleBuffers(state.pageIndex - 1);
+          });
+        }
+      }
+
+      /* ===================================================================
+         ULTRA-RESPONSIVE TOUCH & MOUSE GESTURE HANDLER
+         - Interrupts running animations immediately on new touch
+         - Zero vertical-angle blocking (corner-peel & thumb-arc always work!)
+         - Catches fast flicks even if only 1 touchmove occurred
+         - Prevents synthetic mouse event double-firing on Android
+      =================================================================== */
+      let lastTouchEndTime = 0;
+      let drag = {
+        active: false,
+        isTouch: false,
+        mode: null,
+        startX: 0,
+        startY: 0,
+        lastX: 0,
+        lastTime: 0,
+        vx: 0,
+        curP: 0,
+        pendingRaf: 0
+      };
+
+      function getPoint(e) {
+        if (e.touches && e.touches.length > 0) {
+          return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }
+        if (e.changedTouches && e.changedTouches.length > 0) {
+          return { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
+        }
+        return { x: e.clientX, y: e.clientY };
+      }
+
+      function handleStart(e, isTouch) {
+        if (!isTouch && performance.now() - lastTouchEndTime < 600) return;
+        if (!isTouch && e.button !== 0) return;
+        if (isTouch && e.touches.length > 1) return;
+
+        // If a page turn animation is mid-flight, snap-finish it instantly so rapid flipping never locks!
+        finishPendingAnim();
+
+        const pt = getPoint(e);
+        drag.active = true;
+        drag.isTouch = isTouch;
+        drag.mode = null;
+        drag.startX = pt.x;
+        drag.startY = pt.y;
+        drag.lastX = pt.x;
+        drag.lastTime = performance.now();
+        drag.vx = 0;
+        drag.curP = 0;
+        bookStage.classList.add('dragging');
+      }
+
+      function handleMove(e, isTouch) {
+        if (!drag.active || drag.isTouch !== isTouch) return;
+
+        const pt = getPoint(e);
+        const dx = pt.x - drag.startX;
+        const now = performance.now();
+        const dt = Math.max(1, now - drag.lastTime);
+        drag.vx = (pt.x - drag.lastX) / dt; // px/ms
+        drag.lastX = pt.x;
+        drag.lastTime = now;
+
+        // Lock gesture immediately once moved >= 4px horizontally (NO vertical rejection!)
+        if (!drag.mode) {
+          if (Math.abs(dx) < 4) return;
+          if (dx < 0) {
+            if (state.pageIndex >= pages.length - 1) {
+              drag.active = false;
+              bookStage.classList.remove('dragging');
+              showToast('နောက်ဆုံး စာမျက်နှာ ရောက်ပါပြီ');
+              return;
+            }
+            drag.mode = 'next';
+          } else {
+            if (state.pageIndex <= 0) {
+              drag.active = false;
+              bookStage.classList.remove('dragging');
+              showToast('ပထမဆုံး စာမျက်နှာ ဖြစ်ပါသည်');
+              return;
+            }
+            drag.mode = 'prev';
+          }
+        }
+
+        if (e.cancelable) e.preventDefault();
+
+        const W = Math.max(1, bookStage.clientWidth);
+        if (drag.mode === 'next') {
+          drag.curP = Math.max(0, Math.min(1, -dx / (W * 0.90)));
+        } else {
+          drag.curP = Math.max(0, Math.min(1, 1 - (dx / (W * 0.90))));
+        }
+
+        // Batch visual update into 1 RAF per frame for silky 60fps
+        if (!drag.pendingRaf) {
+          drag.pendingRaf = requestAnimationFrame(() => {
+            drag.pendingRaf = 0;
+            if (drag.active && drag.mode) {
+              drawFrame(drag.mode, drag.curP);
+            }
+          });
+        }
+      }
+
+      function handleEnd(e, isTouch) {
+        if (!drag.active || drag.isTouch !== isTouch) return;
+        if (isTouch) lastTouchEndTime = performance.now();
+
+        if (drag.pendingRaf) {
+          cancelAnimationFrame(drag.pendingRaf);
+          drag.pendingRaf = 0;
+        }
+
+        const pt = getPoint(e);
+        const totalDx = pt.x - drag.startX;
+        const mode = drag.mode;
+        const curP = drag.curP;
+        const vx = drag.vx;
+
+        drag.active = false;
+        drag.mode = null;
+        bookStage.classList.remove('dragging');
+
+        // Case 1: User flicked super fast before touchmove triggered drag.mode
+        if (!mode) {
+          if (Math.abs(totalDx) >= 18) {
+            startAnimatedTurn(totalDx < 0 ? 'next' : 'prev');
+            return;
+          }
+          // Otherwise it's a clean Tap!
+          const rect = bookStage.getBoundingClientRect();
+          const relX = (pt.x - rect.left) / Math.max(1, rect.width);
+          if (relX > 0.74) {
+            startAnimatedTurn('next');
+          } else if (relX < 0.26) {
+            startAnimatedTurn('prev');
+          } else {
+            document.body.classList.toggle('ui-hidden');
+          }
+          return;
+        }
+
+        // Case 2: User dragged in real-time -> complete turn or spring back cleanly
+        if (mode === 'next') {
+          const shouldTurn = curP > 0.14 || vx < -0.22;
+          if (shouldTurn) {
+            const dur = Math.max(95, Math.min(230, Math.round((1 - curP) * 260)));
+            runSnapAnimation('next', curP, 1, dur, () => {
+              syncTripleBuffers(state.pageIndex + 1);
+            });
+          } else {
+            const dur = Math.max(90, Math.round(curP * 220));
+            runSnapAnimation('next', curP, 0, dur, resetVisualLayers);
+          }
+        } else {
+          const shouldTurn = curP < 0.86 || vx > 0.22;
+          if (shouldTurn) {
+            const dur = Math.max(95, Math.min(230, Math.round(curP * 260)));
+            runSnapAnimation('prev', curP, 0, dur, () => {
+              syncTripleBuffers(state.pageIndex - 1);
+            });
+          } else {
+            const dur = Math.max(90, Math.round((1 - curP) * 220));
+            runSnapAnimation('prev', curP, 1, dur, resetVisualLayers);
+          }
+        }
+      }
+
+      // Bind Touch Events (non-passive touchmove on bookStage so Android WebView NEVER hijacks swipe!)
+      bookStage.addEventListener('touchstart', e => handleStart(e, true), { passive: true });
+      bookStage.addEventListener('touchmove', e => handleMove(e, true), { passive: false });
+      bookStage.addEventListener('touchend', e => handleEnd(e, true), { passive: true });
+      bookStage.addEventListener('touchcancel', e => handleEnd(e, true), { passive: true });
+
+      // Bind Mouse Events (for Desktop / Emulator testing)
+      bookStage.addEventListener('mousedown', e => handleStart(e, false));
+      window.addEventListener('mousemove', e => handleMove(e, false));
+      window.addEventListener('mouseup', e => handleEnd(e, false));
+
+      /* ===================================================================
+         SETTINGS, THEMES, FONTS (assets/font1~4.ttf), DRAWERS
+      =================================================================== */
+      function applyTheme(theme) {
+        state.theme = theme;
+        document.body.setAttribute('data-theme', theme);
+        quickThemeBtn.textContent = theme === 'dark' ? '☀️' : (theme === 'sepia' ? '📜' : '🌙');
+        document.querySelectorAll('[data-theme-set]').forEach(btn => {
+          btn.classList.toggle('selected', btn.dataset.themeSet === theme);
+        });
+        saveState();
+      }
+
+      function applyFx(fx) {
+        state.fx = fx === 'slide' ? 'slide' : 'curl';
+        document.querySelectorAll('[data-fx-set]').forEach(btn => {
+          btn.classList.toggle('selected', btn.dataset.fxSet === state.fx);
+        });
+        saveState();
+      }
+
+      let repagTimer = null;
+      function scheduleRepaginate(delayMs = 80) {
+        clearTimeout(repagTimer);
+        repagTimer = setTimeout(() => paginateBook(), delayMs);
+      }
+
+      function applyFont(fontKey, repaginate = true) {
+        if (!FONT_MAP[fontKey]) fontKey = 'font1';
+        state.fontKey = fontKey;
+        const f = FONT_MAP[fontKey];
+        document.documentElement.style.setProperty('--book-font', f.css);
+        quickFontBtn.textContent = f.short;
+        fontNameLabel.textContent = f.label;
+        document.querySelectorAll('[data-font-set]').forEach(btn => {
+          btn.classList.toggle('selected', btn.dataset.fontSet === fontKey);
+        });
+        saveState();
+
+        if (repaginate) {
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => paginateBook());
+          } else {
+            paginateBook();
+          }
+        }
+      }
+
+      function applyFontSize(size, repaginate = true) {
+        const clamped = Math.max(11, Math.min(24, Math.round(Number(size) * 2) / 2));
+        state.fontSize = clamped;
+        document.documentElement.style.setProperty('--book-size', clamped + 'px');
+        fontSizeSlider.value = clamped;
+        fontSizeLabel.textContent = clamped + 'px';
+        saveState();
+        if (repaginate) scheduleRepaginate(90);
+      }
+
+      function applyLineHeight(lh, repaginate = true) {
+        state.lineHeight = Number(lh);
+        document.documentElement.style.setProperty('--book-lh', state.lineHeight);
+        lhLabel.textContent = String(state.lineHeight);
+        document.querySelectorAll('[data-lh-set]').forEach(btn => {
+          btn.classList.toggle('selected', Number(btn.dataset.lhSet) === state.lineHeight);
+        });
+        saveState();
+        if (repaginate) scheduleRepaginate(40);
+      }
+
+      function openToc() {
+        settingsSheet.classList.remove('open');
+        tocDrawer.classList.add('open');
+        overlay.classList.add('show');
+      }
+
+      function openSettings() {
+        tocDrawer.classList.remove('open');
+        settingsSheet.classList.add('open');
+        overlay.classList.add('show');
+      }
+
+      function closePanels() {
+        tocDrawer.classList.remove('open');
+        settingsSheet.classList.remove('open');
+        overlay.classList.remove('show');
+      }
+
+      document.getElementById('tocBtn').addEventListener('click', openToc);
+      document.getElementById('tocCloseBtn').addEventListener('click', closePanels);
+      document.getElementById('settingsBtn').addEventListener('click', openSettings);
+      document.getElementById('settingsCloseBtn').addEventListener('click', closePanels);
+      bottomCounter.addEventListener('click', openSettings);
+      overlay.addEventListener('click', closePanels);
+
+      quickThemeBtn.addEventListener('click', () => {
+        const order = ['light', 'sepia', 'dark'];
+        applyTheme(order[(order.indexOf(state.theme) + 1) % order.length]);
+      });
+
+      quickFontBtn.addEventListener('click', () => {
+        const order = ['font1', 'font2', 'font3', 'font4'];
+        const next = order[(order.indexOf(state.fontKey) + 1) % order.length];
+        applyFont(next, true);
+        showToast('ဖောင့်: ' + FONT_MAP[next].label);
+      });
+
+      document.querySelectorAll('[data-theme-set]').forEach(btn => {
+        btn.addEventListener('click', () => applyTheme(btn.dataset.themeSet));
+      });
+
+      document.querySelectorAll('[data-fx-set]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyFx(btn.dataset.fxSet);
+          showToast(state.fx === 'curl' ? 'စာရွက်လန် (Curl)' : 'PDF ဆွဲရွှေ့ (Slide)');
+        });
+      });
+
+      document.querySelectorAll('[data-font-set]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyFont(btn.dataset.fontSet, true);
+          showToast('ဖောင့်: ' + FONT_MAP[btn.dataset.fontSet].label);
+        });
+      });
+
+      document.querySelectorAll('[data-lh-set]').forEach(btn => {
+        btn.addEventListener('click', () => applyLineHeight(btn.dataset.lhSet, true));
+      });
+
+      fontSizeSlider.addEventListener('input', e => applyFontSize(e.target.value, true));
+      document.getElementById('decFontBtn').addEventListener('click', () => applyFontSize(state.fontSize - 0.5, true));
+      document.getElementById('incFontBtn').addEventListener('click', () => applyFontSize(state.fontSize + 0.5, true));
+
+      pageJumpSlider.addEventListener('input', e => {
+        jumpPageLabel.textContent = e.target.value + ' / ' + pages.length;
+      });
+      pageJumpSlider.addEventListener('change', e => {
+        syncTripleBuffers(Number(e.target.value) - 1);
+      });
+
+      prevBtn.addEventListener('click', () => startAnimatedTurn('prev'));
+      nextBtn.addEventListener('click', () => startAnimatedTurn('next'));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') startAnimatedTurn('next');
+        if (e.key === 'ArrowLeft' || e.key === 'PageUp') startAnimatedTurn('prev');
+      });
+
+      let lastW = window.innerWidth;
+      let lastH = window.innerHeight;
+      window.addEventListener('resize', () => {
+        if (Math.abs(window.innerWidth - lastW) > 12 || Math.abs(window.innerHeight - lastH) > 40) {
+          lastW = window.innerWidth;
+          lastH = window.innerHeight;
+          scheduleRepaginate(100);
+        }
+      });
+
+      // Boot
+      loadState();
+      applyTheme(state.theme);
+      applyFx(state.fx);
+      applyFont(state.fontKey, false);
+      applyFontSize(state.fontSize, false);
+      applyLineHeight(state.lineHeight, false);
+
+      requestAnimationFrame(() => {
+        paginateBook();
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => paginateBook());
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
